@@ -58,7 +58,7 @@
       category: 'Frontend Development',
       image: ClearTask,
       technologies: ['React', 'Tailwind', 'Framer Motion'],
-      link: 'https://cleartask-ms.netlify.app/',
+      link: 'https://cleartask-todo.netlify.app/',
       description: 'The Simple To-Do App is a lightweight, user-friendly task management tool designed to help users stay organized and productive.',
       detailedDescription: 'The Simple To-Do App is a lightweight, user-friendly task management tool designed to help users stay organized and productive. With an intuitive interface, users can easily add, edit, mark as completed, and delete tasks. The app ensures smooth interaction and quick updates, making it ideal for personal daily planning or basic project tracking.',
       features: [
@@ -105,7 +105,7 @@
       category: 'Frontend Development',
       image: GrosryStore,
       technologies: ['Vite.js', 'framer-motion'],
-      link: 'https://freshmart-grocerystore.netlify.app/',
+      link: 'https://freshmart-ms.netlify.app/',
       description: 'An e-commerce platform for grocery shopping with a modern UI, smooth animations, and an intuitive shopping experience.',
       detailedDescription: 'Fresh Mart is a modern e-commerce platform designed specifically for grocery shopping. It features a clean, intuitive interface that makes online grocery shopping as easy as visiting a physical store.',
       features: [
@@ -177,7 +177,7 @@
       category: 'Frontend Development',
       image: HospitalManagementSystem,
       technologies: ['Figma', 'Vite', 'Tailwind CSS'],
-      link: 'https://hms-medicare.netlify.app/',
+      link: 'https://hospital-medicare.netlify.app/',
       description: 'A comprehensive hospital management system with patient records, appointment scheduling, and medical staff management features.',
       detailedDescription: 'HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.',
       features: [
