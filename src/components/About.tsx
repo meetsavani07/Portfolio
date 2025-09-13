@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { Code, Palette, Brain, Zap, Target, Heart } from 'lucide-react';
 import { getProjectStats } from '../data/projects';
+import { skills } from '../data/journey';
 
 const About = () => {
   const projectStats = getProjectStats();
 
-  const skills = [
+  const skill = [
     {
       icon: <Code size={28} />,
       title: 'Development',
@@ -53,7 +54,8 @@ const About = () => {
       detail: `${projectStats.inProgressProjects} currently in progress`
     },
     { 
-      number: `${projectStats.technologiesCount}+`, 
+      // number: `${projectStats.technologiesCount}+`, 
+      number: `${skills.length}+`, 
       label: "Technologies", 
       description: "Modern frameworks and tools mastered",
       detail: `Across ${projectStats.categoriesCount} different categories`
@@ -101,7 +103,7 @@ const About = () => {
 
         {/* Skills Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {skills.map((skill, index) => (
+          {skill.map((skill, index) => (
             <motion.div
               key={skill.title}
               initial={{ y: 20, opacity: 0 }}

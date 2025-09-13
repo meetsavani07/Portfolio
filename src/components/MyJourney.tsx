@@ -17,101 +17,15 @@ import {
   X,
   Briefcase,
 } from 'lucide-react';
-import reactImg from '../assets/Image/react.png';
-import jsImg from '../assets/Image/javascript.png';
-import tsImg from '../assets/Image/typescript.png';
-import nodejsImg from '../assets/Image/nodejs.png';
-import UIUXImg from '../assets/Image/figma.png';
+import { skills, experience, education, certifications, personalInfo } from '../data/journey';
 import myresume from '../assets/meet_resume.pdf';
+
 
 const MyJourney = () => {
   const [showPDFModal, setShowPDFModal] = useState(false);
 
-  const skills = [
-    { name: 'JavaScript', icon: jsImg, color: 'from-yellow-400 to-yellow-600' },
-    { name: 'TypeScript', icon: tsImg, color: 'from-blue-400 to-blue-600' },
-    { name: 'React.JS', icon: reactImg, color: 'from-cyan-400 to-cyan-600' },
-    { name: 'Node.js', icon: nodejsImg, color: 'from-green-400 to-green-600' },
-    { name: 'UI/UX Design', icon: UIUXImg, color: 'from-pink-400 to-pink-600' },
-  ];
-
   // Duplicate skills array for infinite scroll effect
   const infiniteSkills = [...skills, ...skills, ...skills];
-
-  const experience = [
-    {
-      title: 'Frontend Developer',
-      company: 'REJOICE Inc.',
-      period: '2023 - 2025',
-      location: 'OnSite',
-      description:
-        'Led the frontend development team in creating modern web applications using React and TypeScript.',
-      achievements: [
-        'Developed responsive web applications',
-        'Collaborated with design team',
-        'Implemented modern UI/UX practices',
-      ],
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Git'],
-    },
-    {
-      title: 'Freelancer',
-      company: 'Self-Employed',
-      period: '2025 - Present',
-      location: 'Remote',
-      description:
-        'Offering freelance services specializing in Frontend Development, UI/UX Design, API Development, and AI Agent integration for modern web applications.',
-      achievements: [
-        'Delivered custom web solutions for diverse industries',
-        'Transformed UI/UX designs into functional interfaces',
-        'Integrated APIs and built intelligent frontend experiences',
-      ],
-       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Git', 'OpenAI API', 'Botpress', 'N8N'],
-    },
-  ];
-
-  const education = [
-    {
-      degree: 'Bachelor of Computer Application',
-      school: 'Bhagawan Mahavir University',
-      period: '2022 - 2025',
-      description:
-        'Major in Computer Application with focus on modern web technologies.',
-      gpa: '8.3/10',
-      courses: [
-        'Data Structures',
-        'Web Development',
-        'Database Management',
-        'Ui/UX Design'
-      ],
-    },
-  ];
-
-  const certifications = [
-    {
-      name: 'React JS',
-      issuer: 'Meta',
-      date: '2022',
-      icon: '🏆',
-      color: 'from-blue-500 to-cyan-500',
-    },
-    {
-      name: 'UI/UX Design',
-      issuer: 'Google',
-      date: '2022',
-      icon: '🎨',
-      color: 'from-pink-500 to-purple-500',
-    },
-  ];
-
-  const personalInfo = {
-    name: 'Meet Savani',
-    title: 'Frontend Developer & UI/UX Designer',
-    email: 'savanimeet11@gmail.com',
-    phone: '+91 98243 57565',
-    location: 'Surat, Gujarat, India',
-    summary:
-      'Passionate frontend developer with a creative mindset and dedication to crafting exceptional user experiences. Skilled in modern web technologies and design principles.',
-  };
 
   const handleViewPDF = () => {
     setShowPDFModal(true);
@@ -563,9 +477,9 @@ const MyJourney = () => {
                   <span className="text-blue-400 font-medium">
                     🚀 Continuously Learning
                   </span>
-                  <span className="text-purple-400 font-medium">
+                  {/* <span className="text-purple-400 font-medium">
                     {skills.length}+ Technologies
-                  </span>
+                  </span> */}
                 </div>
               </motion.div>
             </div>
