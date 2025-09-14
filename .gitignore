@@ -13,6 +13,7 @@ dist-ssr
 *.local
 info.txt
 info.tsx
+AntiScreenshot.tsx
 
 # Editor directories and files
 .vscode/*

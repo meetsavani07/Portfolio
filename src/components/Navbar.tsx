@@ -18,7 +18,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-slate-800/50">
+    <nav className="fixed w-full z-50 bg-black/20 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -49,14 +49,14 @@ const Navbar = () => {
                   to={link.path}
                   className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
                     location.pathname === link.path
-                      ? 'text-purple-400 bg-purple-500/10'
-                      : 'text-gray-300 hover:text-white hover:bg-slate-800/50'
+                      ? 'text-purple-400 bg-white/10 backdrop-blur-sm border border-white/20'
+                      : 'text-gray-300 hover:text-white hover:bg-white/5 hover:backdrop-blur-sm hover:border hover:border-white/10'
                   }`}
                 >
                   {location.pathname === link.path && (
                     <motion.span
                       layoutId="activeTab"
-                      className="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-lg border border-purple-500/30"
+                      className="absolute inset-0 bg-gradient-to-r from-purple-600/30 to-pink-600/30 rounded-lg border border-white/20 backdrop-blur-sm"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     />
                   )}
@@ -75,7 +75,7 @@ const Navbar = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-all duration-300"
+              className="text-gray-300 hover:text-white p-2 rounded-lg bg-white/10 backdrop-blur-sm border border-white/10 hover:bg-white/20 hover:border-white/20 transition-all duration-300"
             >
               <AnimatePresence mode="wait">
                 {isOpen ? (
@@ -115,7 +115,7 @@ const Navbar = () => {
             transition={{ duration: 0.3 }}
             className="md:hidden overflow-hidden"
           >
-            <div className="px-4 pt-2 pb-4 space-y-2 bg-black/95 backdrop-blur-md border-t border-slate-800/50">
+            <div className="px-4 pt-2 pb-4 space-y-2 bg-black/30 backdrop-blur-xl border-t border-white/10 shadow-lg shadow-black/20">
               {links.map((link, index) => (
                 <motion.div
                   key={link.path}
@@ -127,16 +127,16 @@ const Navbar = () => {
                     to={link.path}
                     className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ${
                       location.pathname === link.path
-                        ? 'text-purple-400 bg-purple-500/10 border border-purple-500/30'
-                        : 'text-gray-300 hover:text-white hover:bg-slate-800/50'
+                        ? 'text-purple-400 bg-white/10 backdrop-blur-sm border border-white/20'
+                        : 'text-gray-300 hover:text-white hover:bg-white/5 hover:backdrop-blur-sm hover:border hover:border-white/10'
                     }`}
                     onClick={() => setIsOpen(false)}
                   >
                     <div className="flex items-center gap-3">
                       <span className={`w-2 h-2 rounded-full transition-all duration-300 ${
                         location.pathname === link.path 
-                          ? 'bg-purple-400' 
-                          : 'bg-gray-600'
+                          ? 'bg-purple-400 shadow-lg shadow-purple-400/50' 
+                          : 'bg-gray-600/50'
                       }`} />
                       {link.label}
                     </div>
