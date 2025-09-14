@@ -73,7 +73,7 @@ The website does not have a public API. However, the website uses the following 
 * `getRecentProjects`: This API is used to retrieve a list of recent projects, including the project title, description, and image.
 
 ## 👤 Author
-The website was built by [Your Name](https://github.com/your-username).
+The website was built by [Your Name](https://github.com/meetsavani07).
 
 ## 📝 License
 The website is licensed under the [MIT License](https://opensource.org/licenses/MIT).
