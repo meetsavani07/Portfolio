@@ -14,7 +14,7 @@ const Gallery = () => {
     'all',
     'Frontend Development',
     'UI/UX Design',
-    'API Development',
+    'API',
     'AI Agents',
   ];
 

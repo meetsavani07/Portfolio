@@ -1,7 +1,7 @@
   import Portfolio from '../assets/Gallery-Image/Meet-Savani.png';
   import ClearTask from '../assets/Gallery-Image/ClearTask.png';
   import ClimaCast from '../assets/Gallery-Image/ClimaCast.jpg';
-  import GrosryStore from '../assets/Gallery-Image/Fresh-Mart.png';
+  // import GrosryStore from '../assets/Gallery-Image/Fresh-Mart.png';
   import MindMap from '../assets/Gallery-Image/Mind-Map.png';
   import WorldWatch from '../assets/Gallery-Image/WorldWatch.png';
   import HospitalManagementSystem from '../assets/Gallery-Image/HMS-Medicare.png';
@@ -99,30 +99,30 @@
       status: 'completed',
       completedDate: '2024-02-15'
     },
-    {
-      id: 'freshmart',
-      title: 'Grosry Store',
-      category: 'Frontend Development',
-      image: GrosryStore,
-      technologies: ['Vite.js', 'framer-motion'],
-      link: 'https://freshmart-ms.netlify.app/',
-      description: 'An e-commerce platform for grocery shopping with a modern UI, smooth animations, and an intuitive shopping experience.',
-      detailedDescription: 'Fresh Mart is a modern e-commerce platform designed specifically for grocery shopping. It features a clean, intuitive interface that makes online grocery shopping as easy as visiting a physical store.',
-      features: [
-        'Product catalog with categories',
-        'Shopping cart functionality',
-        'Product search and filtering',
-        'Smooth animations and transitions',
-        'Mobile-first responsive design',
-        'Modern checkout process',
-      ],
-      duration: '2.5 weeks',
-      teamSize: '1 (Solo Project)',
-      challenges: 'Implementing smooth animations without affecting performance, creating an intuitive shopping experience',
-      learnings: 'E-commerce UX patterns, performance optimization, advanced Framer Motion techniques',
-      status: 'completed',
-      completedDate: '2024-03-05'
-    },
+    // {
+    //   id: 'freshmart',
+    //   title: 'Grosry Store',
+    //   category: 'Frontend Development',
+    //   image: GrosryStore,
+    //   technologies: ['Vite.js', 'framer-motion'],
+    //   link: 'https://freshmart-ms.netlify.app/',
+    //   description: 'An e-commerce platform for grocery shopping with a modern UI, smooth animations, and an intuitive shopping experience.',
+    //   detailedDescription: 'Fresh Mart is a modern e-commerce platform designed specifically for grocery shopping. It features a clean, intuitive interface that makes online grocery shopping as easy as visiting a physical store.',
+    //   features: [
+    //     'Product catalog with categories',
+    //     'Shopping cart functionality',
+    //     'Product search and filtering',
+    //     'Smooth animations and transitions',
+    //     'Mobile-first responsive design',
+    //     'Modern checkout process',
+    //   ],
+    //   duration: '2.5 weeks',
+    //   teamSize: '1 (Solo Project)',
+    //   challenges: 'Implementing smooth animations without affecting performance, creating an intuitive shopping experience',
+    //   learnings: 'E-commerce UX patterns, performance optimization, advanced Framer Motion techniques',
+    //   status: 'completed',
+    //   completedDate: '2024-03-05'
+    // },
     {
       id: 'mindmap',
       title: 'Mind Map',
@@ -150,7 +150,7 @@
     {
       id: 'worldwatch',
       title: 'World Watch',
-      category: 'Frontend Development',
+      category: 'API',
       image: WorldWatch,
       technologies: ['React.js', 'Prisma', 'zustand', 'react-leaflet'],
       link: 'https://worldwatch-news.netlify.app/',
@@ -198,7 +198,7 @@
     {
       id: 'veggiebite',
       title: 'VeggieBite',
-      category: 'API Development',
+      category: 'API',
       image: VeggieBite,
       technologies: ['Node JS', 'Express', 'MongoDB'],
       link: 'https://veggiebite.netlify.app/',
