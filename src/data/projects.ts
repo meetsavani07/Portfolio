@@ -225,7 +225,7 @@
       category: 'AI Agents',
       image: WebsiteChatBot,
       technologies: ['OpenAI', 'Botpress'],
-      link: 'https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/09/15/12/20250915125608-URIC6SOT.json',
+      link: 'https://cdn.botpress.cloud/webchat/v3.2/shareable.html?configUrl=https://files.bpcontent.cloud/2025/09/15/12/20250915125608-URIC6SOT.json',
       description: 'An AI-powered chatbot platform that enables businesses to create intelligent virtual assistants for customer support and engagement.',
       detailedDescription: 'AI Agents is an advanced chatbot platform that leverages artificial intelligence to create intelligent virtual assistants. These AI agents can handle customer inquiries, provide support, and engage users in natural conversations, enhancing the overall customer experience.',
       features: [

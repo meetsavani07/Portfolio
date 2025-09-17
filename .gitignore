@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 info.txt
-info.tsx
+info1.txt
 AntiScreenshot.tsx
 
 # Editor directories and files
