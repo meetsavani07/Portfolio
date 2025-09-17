@@ -38,7 +38,7 @@ const Services = () => {
     },
     {
       icon: <Layout size={28} />,
-      stages: 'Learning in Progress',
+      stages: 'Learning Complete',
       title: 'Frontend Development',
       description:
         'Modern and responsive frontend implementations with latest frameworks and best practices.',
@@ -56,7 +56,7 @@ const Services = () => {
     },
     {
       icon: <Database size={28} />,
-      stages: 'Starting Soon',
+      stages: 'Learning in Progress',
       title: 'Backend Development',
       description:
         'Robust and scalable server-side solutions for your applications with modern architecture.',

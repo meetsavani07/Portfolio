@@ -2,6 +2,7 @@ import React from 'react';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useProjectStats } from '../hooks/useProjectStats';
+import { skills } from '../data/journey';
 import homeimage from '../assets/Image/home-main.svg';
 import Type from '../assets/code/type';
 import {
@@ -114,7 +115,7 @@ const Home: React.FC = () => {
               >
                 Crafting digital experiences that blend creativity with
                 technical excellence. With {projectStats.completedProjects}+ completed projects
-                and expertise in {projectStats.technologiesCount}+ technologies, let's bring your vision to life.
+                and expertise in {skills.length}+ technologies, let's bring your vision to life.
               </motion.p>
 
               <motion.div
