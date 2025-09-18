@@ -527,6 +527,7 @@ const Contact = () => {
                     onChange={(e) => setAgreedToTerms(e.target.checked)}
                     className="mt-1 w-4 h-4 text-purple-600 bg-slate-700 border-slate-600 rounded focus:ring-purple-500 focus:ring-2"
                     required
+                    name="AgreementOK"
                   />
                   <span className="text-sm text-gray-300 group-hover:text-white transition-colors duration-300">
                     I agree to the{' '}

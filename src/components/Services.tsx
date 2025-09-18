@@ -49,7 +49,6 @@ const Services = () => {
         'Material-UI',
         'Framer Motion',
         'Tailwind UI',
-        'SCSS/SASS',
         'Bootstrap',
       ],
       color: 'from-blue-500 to-cyan-500',
@@ -96,12 +95,10 @@ const Services = () => {
       description:
         'Expert advice on technology stack, architecture decisions, and project optimization.',
       technologies: [
-        'System Architecture',
-        'Cloud Services',
-        'Performance Optimization',
-        'Security',
+        'Code Fixing',
         'Code Review',
-        'Best Practices',
+        'Design Strategy',
+        'Performance Optimization',
       ],
       color: 'from-yellow-500 to-orange-500',
     },

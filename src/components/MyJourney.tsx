@@ -9,8 +9,8 @@ import {
   MapPin,
   User,
   Star,
-  Mail,
-  Phone,
+  // Mail,
+  // Phone,
   ExternalLink,
   ChevronRight,
   Eye,
@@ -101,7 +101,7 @@ const MyJourney = () => {
                   {personalInfo.summary}
                 </p>
 
-                {/* Contact Info Grid */}
+                {/* Contact Info Grid
                 <div className="grid md:grid-cols-2 gap-4">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
@@ -132,7 +132,7 @@ const MyJourney = () => {
                       </p>
                     </div>
                   </motion.div>
-                </div>
+                </div> */}
               </div>
 
               {/* Resume Action Buttons */}

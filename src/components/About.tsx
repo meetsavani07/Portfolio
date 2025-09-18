@@ -266,9 +266,7 @@ const About = () => {
             </h3>
             
             <blockquote className="text-xl text-gray-300 font-mono leading-relaxed max-w-4xl mx-auto">
-              "Great design is not just about how it looks, but how it works. I strive to create
-              digital experiences that are not only visually stunning but also intuitive,
-              accessible, and meaningful to users."
+              "Great design is more than visuals—it’s about purpose and function. I craft digital experiences that blend striking design with clean, responsive, and user-friendly development, ensuring accessibility and impact."
             </blockquote>
             
             <div className="mt-8 flex justify-center">
