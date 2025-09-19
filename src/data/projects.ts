@@ -124,30 +124,6 @@
     //   completedDate: '2024-03-05'
     // },
     {
-      id: 'mindmap',
-      title: 'Mind Map',
-      category: 'Frontend Development',
-      image: MindMap,
-      technologies: ['@reactflow/node-resizer', 'Prisma', 'y-websocket'],
-      link: 'https://mind-map-generator.netlify.app/',
-      description: 'A collaborative mind mapping tool that allows users to create, share, and edit mind maps in real-time.',
-      detailedDescription: 'Mind Map Creator is an innovative collaborative tool that enables users to visualize their thoughts and ideas through interactive mind maps. Built with real-time collaboration features, it allows multiple users to work together seamlessly.',
-      features: [
-        'Real-time collaborative editing',
-        'Drag and drop node creation',
-        'Multiple mind map templates',
-        'Export functionality (PDF, PNG)',
-        'User authentication and sharing',
-        'Responsive canvas interface',
-      ],
-      duration: '4 weeks',
-      teamSize: '1 (Solo Project)',
-      challenges: 'Implementing real-time collaboration, managing complex node relationships, optimizing canvas performance',
-      learnings: 'Real-time technologies, complex data structures, collaborative software patterns',
-      status: 'completed',
-      completedDate: '2024-04-20'
-    },
-    {
       id: 'worldwatch',
       title: 'World Watch',
       category: 'API',
@@ -242,6 +218,30 @@
       learnings: 'AI and machine learning concepts, chatbot design principles, integration techniques with various platforms',
       status: 'completed',
       completedDate: undefined
+    },
+    {
+      id: 'mindmap',
+      title: 'Mind Map',
+      category: 'Frontend Development',
+      image: MindMap,
+      technologies: ['@reactflow/node-resizer', 'Prisma', 'y-websocket'],
+      link: 'https://mind-map-generator.netlify.app/',
+      description: 'A collaborative mind mapping tool that allows users to create, share, and edit mind maps in real-time.',
+      detailedDescription: 'Mind Map Creator is an innovative collaborative tool that enables users to visualize their thoughts and ideas through interactive mind maps. Built with real-time collaboration features, it allows multiple users to work together seamlessly.',
+      features: [
+        'Real-time collaborative editing',
+        'Drag and drop node creation',
+        'Multiple mind map templates',
+        'Export functionality (PDF, PNG)',
+        'User authentication and sharing',
+        'Responsive canvas interface',
+      ],
+      duration: '4 weeks',
+      teamSize: '1 (Solo Project)',
+      challenges: 'Implementing real-time collaboration, managing complex node relationships, optimizing canvas performance',
+      learnings: 'Real-time technologies, complex data structures, collaborative software patterns',
+      status: 'in-progress',
+      completedDate: '2024-04-20'
     },
   ];
 
