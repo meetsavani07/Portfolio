@@ -68,15 +68,15 @@ export const education = [
 export const certifications = [
   {
     name: 'React JS',
-    issuer: 'Meta',
-    date: '2022',
+    issuer: 'REJOICE Inc.',
+    date: '2024',
     icon: '🏆',
     color: 'from-blue-500 to-cyan-500',
   },
   {
     name: 'UI/UX Design',
-    issuer: 'Google',
-    date: '2022',
+    issuer: 'Udemy',
+    date: '2024',
     icon: '🎨',
     color: 'from-pink-500 to-purple-500',
   },
