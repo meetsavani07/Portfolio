@@ -40,8 +40,8 @@ export const experience = [
   },
   {
     title: 'Frontend Developer',
-    company: 'REJOICE Inc.',
-    period: '2023 - 2025',
+    // company: 'Inc.',
+    period: '2024 - 2025',
     location: 'OnSite',
     description:
       'Led the frontend development team in creating modern web applications using React and TypeScript.',
@@ -68,7 +68,7 @@ export const education = [
 export const certifications = [
   {
     name: 'React JS',
-    issuer: 'REJOICE Inc.',
+    issuer: 'Udemy',
     date: '2024',
     icon: '🏆',
     color: 'from-blue-500 to-cyan-500',

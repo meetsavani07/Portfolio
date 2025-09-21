@@ -50,14 +50,14 @@ const About = () => {
     { 
       number: `${projectStats.completedProjects}+`, 
       label: "Projects Completed", 
-      description: "Successfully delivered web applications",
+      description: "Successfully Completed web applications",
       detail: `${projectStats.inProgressProjects} currently in progress`
     },
     { 
       // number: `${projectStats.technologiesCount}+`, 
       number: `${skills.length}+`, 
       label: "Technologies", 
-      description: "Modern frameworks and tools mastered",
+      description: "Contemporary frameworks and instruments the user",
       detail: `Across ${projectStats.categoriesCount} different categories`
     },
     { 

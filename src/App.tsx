@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
-import LoadingScreen from './components/LoadingScreen';
+import LoadingScreen from './assets/code/LoadingScreen';
 import Home from './components/Home';
 import About from './components/About';
 import Services from './components/Services';
@@ -11,7 +11,7 @@ import MyJourney from './components/MyJourney';
 import TermsOfService from './components/TermsOfService';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import { AnimatePresence } from 'framer-motion';
-// import AntiScreenshot from './AntiScreenshot';
+import AntiScreenshot from './assets/code/AntiScreenshot';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -35,7 +35,7 @@ function App() {
 
   return (
     <>
-    {/* <AntiScreenshot> */}
+    <AntiScreenshot>
       {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       {showContent && (
@@ -55,9 +55,10 @@ function App() {
               </Routes>
             </AnimatePresence>
           </div>
+          
         </Router>
       )}
-    {/* </AntiScreenshot> */}
+    </AntiScreenshot>
     </>
   );
 }
