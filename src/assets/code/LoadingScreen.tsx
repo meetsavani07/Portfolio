@@ -46,7 +46,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         initial={{ opacity: 1 }}
         exit={{ opacity: 0, scale: 1.1 }}
         transition={{ duration: 0.8, ease: "easeInOut" }}
-        className="fixed inset-0 z-50 bg-gradient-to-br from-black via-slate-900 to-black flex items-center justify-center"
+        className="fixed inset-0 z-50 bg-gradient-to-br from-black flex items-center justify-center"
       >
         {/* Animated background particles */}
         <div className="absolute inset-0 overflow-hidden">
