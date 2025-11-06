@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import Spline from '@splinetool/react-spline';
-import { useProjectStats } from '../hooks/useProjectStats';
-import { skills } from '../data/journey';
-import Type from '../assets/code/type';
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import Spline from "@splinetool/react-spline";
+import { useProjectStats } from "../hooks/useProjectStats";
+import { skills } from "../data/journey";
+import Type from "../assets/code/type";
 import {
   ArrowRight,
   Linkedin,
   Twitter,
   MailCheck,
   MessageSquareText,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Home: React.FC = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -24,18 +24,30 @@ const Home: React.FC = () => {
       setIsTablet(window.innerWidth >= 768 && window.innerWidth < 1024);
     };
     checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    return () => window.removeEventListener('resize', checkScreenSize);
+    window.addEventListener("resize", checkScreenSize);
+    return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
   // Responsive animation values
   const getAnimationValues = () => {
     if (isMobile) {
-      return { particleRadius: 40, floatingDistance: 10, shapeMovement: { y: 15, x: 8 } };
+      return {
+        particleRadius: 40,
+        floatingDistance: 10,
+        shapeMovement: { y: 15, x: 8 },
+      };
     } else if (isTablet) {
-      return { particleRadius: 60, floatingDistance: 15, shapeMovement: { y: 22, x: 12 } };
+      return {
+        particleRadius: 60,
+        floatingDistance: 15,
+        shapeMovement: { y: 22, x: 12 },
+      };
     } else {
-      return { particleRadius: 80, floatingDistance: 20, shapeMovement: { y: 30, x: 15 } };
+      return {
+        particleRadius: 80,
+        floatingDistance: 20,
+        shapeMovement: { y: 30, x: 15 },
+      };
     }
   };
 
@@ -48,7 +60,7 @@ const Home: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="min-h-screen pt-16 flex items-center bg-gradient-to-br from-black"
+        className="min-h-screen flex items-center bg-gradient-to-br from-black"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:ml-14 flex justify-center items-center w-full">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -84,7 +96,7 @@ const Home: React.FC = () => {
                   </span>
                   <div
                     className="text-3xl md:text-4xl mt-10 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
-                    style={{ paddingBottom: 20, textAlign: 'left' }}
+                    style={{ paddingBottom: 20, textAlign: "left" }}
                   >
                     <Type />
                   </div>
@@ -98,8 +110,9 @@ const Home: React.FC = () => {
                 className="text-gray-300 text-lg mb-8 font-mono leading-relaxed"
               >
                 Crafting digital experiences that blend creativity with
-                technical excellence. With {projectStats.completedProjects}+ completed projects
-                and expertise in {skills.length}+ technologies, let's bring your vision to life.
+                technical excellence. With {projectStats.completedProjects}+
+                completed projects and expertise in {skills.length}+
+                technologies, let's bring your vision to life.
               </motion.p>
 
               {/* Buttons & Social Links */}
@@ -109,16 +122,24 @@ const Home: React.FC = () => {
                 transition={{ delay: 0.7 }}
                 className="flex flex-col sm:flex-row items-start gap-6"
               >
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative group"
+                >
                   <motion.div
                     className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
-                        'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
-                        'linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)',
+                        "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
+                        "linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)",
                       ],
                     }}
-                    transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
                   />
                   <Link
                     to="/contact"
@@ -126,21 +147,44 @@ const Home: React.FC = () => {
                   >
                     <motion.span
                       className="relative z-10"
-                      animate={{ color: ['#ffffff', '#f0f0f0', '#ffffff'] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                      animate={{ color: ["#ffffff", "#f0f0f0", "#ffffff"] }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
                     >
                       Get in touch
                     </motion.span>
-                    <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
+                    <ArrowRight
+                      size={20}
+                      className="relative z-10 group-hover:translate-x-1 transition-transform duration-300"
+                    />
                   </Link>
                 </motion.div>
 
                 <div className="flex gap-4">
                   {[
-                    { href: 'https://www.linkedin.com/in/meet-savani-30088931b/', icon: Linkedin, label: 'LinkedIn' },
-                    { href: 'https://x.com/meetsavani07', icon: Twitter, label: 'Twitter' },
-                    { href: 'mailto:savanimeet11@gmail.com', icon: MailCheck, label: 'Email' },
-                    { href: 'https://wa.me/9824357565', icon: MessageSquareText, label: 'WhatsApp' },
+                    {
+                      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+                      icon: Linkedin,
+                      label: "LinkedIn",
+                    },
+                    {
+                      href: "https://x.com/meetsavani07",
+                      icon: Twitter,
+                      label: "Twitter",
+                    },
+                    {
+                      href: "mailto:savanimeet11@gmail.com",
+                      icon: MailCheck,
+                      label: "Email",
+                    },
+                    {
+                      href: "https://wa.me/9824357565",
+                      icon: MessageSquareText,
+                      label: "WhatsApp",
+                    },
                   ].map((social, index) => (
                     <motion.a
                       key={social.label}
@@ -172,10 +216,13 @@ const Home: React.FC = () => {
               <motion.div
                 className="relative w-full h-full"
                 animate={{ y: [0, -animationValues.floatingDistance, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               >
-                    <Spline scene="https://prod.spline.design/R5gdNCkjtOMb20sE/scene.splinecode" />
-
+                <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" />
               </motion.div>
             </motion.div>
           </div>
@@ -203,9 +250,9 @@ const Home: React.FC = () => {
               className="text-center mb-12"
             >
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-8">
-                LET ME{' '}
+                LET ME{" "}
                 <span className="bg-gradient-to-r from-pink-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
-                  INTRODUCE{' '}
+                  INTRODUCE{" "}
                 </span>
                 MYSELF
               </h1>
@@ -215,11 +262,11 @@ const Home: React.FC = () => {
               <div className="space-y-4 sm:space-y-6 text-gray-300 font-mono leading-relaxed text-sm sm:text-base">
                 {[
                   "I'm a passionate frontend developer with a creative mindset and a dedication to crafting exceptional user experiences. 🚀",
-                  'My expertise lies in modern web technologies, particularly React.JS, Next.JS, and TypeScript. I love bringing designs to life with smooth animations and responsive layouts.',
+                  "My expertise lies in modern web technologies, particularly React.JS, Next.JS, and TypeScript. I love bringing designs to life with smooth animations and responsive layouts.",
                   "I have a strong foundation in HTML5, CSS3, and JavaScript, and I'm constantly learning new technologies and best practices.",
                   "My approach combines clean code principles with modern design patterns to create scalable and maintainable applications. I'm particularly interested in performance optimization and accessibility.",
-                  'Currently exploring the exciting world of backend development with Node.JS, Express.JS and database management to become a more well-rounded developer.',
-                  'I believe in the power of continuous learning and staying updated with the latest industry trends and technologies. 📚',
+                  "Currently exploring the exciting world of backend development with Node.JS, Express.JS and database management to become a more well-rounded developer.",
+                  "I believe in the power of continuous learning and staying updated with the latest industry trends and technologies. 📚",
                 ].map((text, index) => (
                   <motion.p
                     key={index}
@@ -228,25 +275,25 @@ const Home: React.FC = () => {
                     transition={{ delay: 0.4 + index * 0.1 }}
                     className="hover:text-white transition-colors duration-300 p-2 sm:p-4 rounded-lg hover:bg-slate-700/20"
                   >
-                    {text.split(' ').map((word, wordIndex) => {
+                    {text.split(" ").map((word, wordIndex) => {
                       const isHighlight = [
-                        'ReactJS',
-                        'NextJS',
-                        'TypeScript',
-                        'HTML5',
-                        'CSS3',
-                        'JavaScript',
-                        'NodeJS',
-                        'ExpressJS',
-                      ].includes(word.replace(',', '').replace('.', ''));
+                        "ReactJS",
+                        "NextJS",
+                        "TypeScript",
+                        "HTML5",
+                        "CSS3",
+                        "JavaScript",
+                        "NodeJS",
+                        "ExpressJS",
+                      ].includes(word.replace(",", "").replace(".", ""));
                       return (
                         <span
                           key={wordIndex}
                           className={
-                            isHighlight ? 'text-purple-400 font-semibold' : ''
+                            isHighlight ? "text-purple-400 font-semibold" : ""
                           }
                         >
-                          {word}{' '}
+                          {word}{" "}
                         </span>
                       );
                     })}
