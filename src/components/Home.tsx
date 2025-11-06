@@ -1,9 +1,8 @@
-import React from 'react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Spline from '@splinetool/react-spline';
 import { useProjectStats } from '../hooks/useProjectStats';
 import { skills } from '../data/journey';
-import homeimage from '../assets/Image/home-main.svg';
 import Type from '../assets/code/type';
 import {
   ArrowRight,
@@ -24,7 +23,6 @@ const Home: React.FC = () => {
       setIsMobile(window.innerWidth < 768);
       setIsTablet(window.innerWidth >= 768 && window.innerWidth < 1024);
     };
-
     checkScreenSize();
     window.addEventListener('resize', checkScreenSize);
     return () => window.removeEventListener('resize', checkScreenSize);
@@ -33,26 +31,11 @@ const Home: React.FC = () => {
   // Responsive animation values
   const getAnimationValues = () => {
     if (isMobile) {
-      return {
-        particleRadius: 40,
-        floatingDistance: 10,
-        shapeMovement: { y: 15, x: 8 },
-        floatingElements: 80,
-      };
+      return { particleRadius: 40, floatingDistance: 10, shapeMovement: { y: 15, x: 8 } };
     } else if (isTablet) {
-      return {
-        particleRadius: 60,
-        floatingDistance: 15,
-        shapeMovement: { y: 22, x: 12 },
-        floatingElements: 120,
-      };
+      return { particleRadius: 60, floatingDistance: 15, shapeMovement: { y: 22, x: 12 } };
     } else {
-      return {
-        particleRadius: 80,
-        floatingDistance: 20,
-        shapeMovement: { y: 30, x: 15 },
-        floatingElements: 150,
-      };
+      return { particleRadius: 80, floatingDistance: 20, shapeMovement: { y: 30, x: 15 } };
     }
   };
 
@@ -65,10 +48,11 @@ const Home: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="min-h-screen pt-16 flex items-center bg-gradient-to-br from-black via-slate-900 to-black"
+        className="min-h-screen pt-16 flex items-center bg-gradient-to-br from-black"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:ml-14 flex justify-center items-center w-full">
           <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left content */}
             <motion.div
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -118,147 +102,45 @@ const Home: React.FC = () => {
                 and expertise in {skills.length}+ technologies, let's bring your vision to life.
               </motion.p>
 
+              {/* Buttons & Social Links */}
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7 }}
                 className="flex flex-col sm:flex-row items-start gap-6"
               >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative group"
-                >
-                  {/* Animated background glow */}
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group">
                   <motion.div
                     className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
                         'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
                         'linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)',
-                        'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
                       ],
                     }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: 'linear',
-                    }}
+                    transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
                   />
-
-                  {/* Floating particles effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    {[...Array(6)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute w-1 h-1 bg-white rounded-full"
-                        style={{
-                          left: `${20 + i * 15}%`,
-                          top: `${30 + (i % 2) * 40}%`,
-                        }}
-                        animate={{
-                          y: [-10, -20, -10],
-                          opacity: [0, 1, 0],
-                          scale: [0, 1, 0],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          delay: i * 0.2,
-                          ease: 'easeInOut',
-                        }}
-                      />
-                    ))}
-                  </div>
-
                   <Link
                     to="/contact"
                     className="relative h-12 sm:w-48 group bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
                   >
-                    {/* Shimmer effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                      animate={{
-                        x: ['-100%', '100%'],
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatDelay: 2,
-                        ease: 'easeInOut',
-                      }}
-                    />
-
-                    {/* Button content */}
                     <motion.span
                       className="relative z-10"
-                      animate={{
-                        color: ['#ffffff', '#f0f0f0', '#ffffff'],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
+                      animate={{ color: ['#ffffff', '#f0f0f0', '#ffffff'] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                     >
                       Get in touch
                     </motion.span>
-
-                    <motion.div
-                      className="relative z-10"
-                      animate={{
-                        x: [0, 5, 0],
-                        rotate: [0, 15, 0],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
-                    >
-                      <ArrowRight
-                        size={20}
-                        className="group-hover:translate-x-1 transition-transform duration-300"
-                      />
-                    </motion.div>
-
-                    {/* Ripple effect on hover */}
-                    <motion.div
-                      className="absolute inset-0 bg-white/10 rounded-xl opacity-0 group-hover:opacity-100"
-                      animate={{
-                        scale: [1, 1.05, 1],
-                      }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
-                    />
+                    <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
                 </motion.div>
 
                 <div className="flex gap-4">
                   {[
-                    {
-                      href: 'https://www.linkedin.com/in/meet-savani-30088931b/',
-                      icon: Linkedin,
-                      label: 'LinkedIn',
-                    },
-                    {
-                      href: 'https://x.com/meetsavani07',
-                      icon: Twitter,
-                      label: 'Twitter',
-                    },
-                    {
-                      href: 'mailto:savanimeet11@gmail.com',
-                      icon: MailCheck,
-                      label: 'Email',
-                    },
-                    {
-                      href: 'https://wa.me/9824357565',
-                      icon: MessageSquareText,
-                      label: 'WhatsApp',
-                    },
+                    { href: 'https://www.linkedin.com/in/meet-savani-30088931b/', icon: Linkedin, label: 'LinkedIn' },
+                    { href: 'https://x.com/meetsavani07', icon: Twitter, label: 'Twitter' },
+                    { href: 'mailto:savanimeet11@gmail.com', icon: MailCheck, label: 'Email' },
+                    { href: 'https://wa.me/9824357565', icon: MessageSquareText, label: 'WhatsApp' },
                   ].map((social, index) => (
                     <motion.a
                       key={social.label}
@@ -280,177 +162,21 @@ const Home: React.FC = () => {
               </motion.div>
             </motion.div>
 
+            {/* Right side - Spline 3D Model */}
             <motion.div
               initial={{ x: 100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="relative flex justify-center items-center w-full"
+              className="relative flex justify-center items-center w-full h-[400px] md:h-[500px] lg:h-[600px]"
             >
-              {/* Container for floating image with particles */}
-              <div className="relative w-full max-w-md mx-auto">
-                {/* Floating particles around image */}
-                {[...Array(12)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-2 h-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                    }}
-                    animate={{
-                      x: [
-                        0,
-                        Math.cos((i * 30 * Math.PI) / 180) *
-                          animationValues.particleRadius,
-                        0,
-                      ],
-                      y: [
-                        0,
-                        Math.sin((i * 30 * Math.PI) / 180) *
-                          animationValues.particleRadius,
-                        0,
-                      ],
-                      scale: [0, 1, 0.5, 1, 0],
-                      opacity: [0, 0.8, 0.4, 0.8, 0],
-                    }}
-                    transition={{
-                      duration: 4 + i * 0.2,
-                      repeat: Infinity,
-                      delay: i * 0.3,
-                      ease: 'easeInOut',
-                    }}
-                  />
-                ))}
+              <motion.div
+                className="relative w-full h-full"
+                animate={{ y: [0, -animationValues.floatingDistance, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                    <Spline scene="https://prod.spline.design/R5gdNCkjtOMb20sE/scene.splinecode" />
 
-                {/* Glowing background effect */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-purple-500/20 rounded-2xl blur-xl -z-10"
-                  animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.3, 0.6, 0.3],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                />
-
-                {/* Profile Image with floating animation */}
-                <motion.div
-                  className="relative z-10 w-full max-w-sm mx-auto aspect-square"
-                  animate={{
-                    y: [0, -animationValues.floatingDistance, 0],
-                    rotateY: [0, 5, 0, -5, 0],
-                    rotateX: [0, 2, 0, -2, 0],
-                  }}
-                  transition={{
-                    duration: 6,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  whileHover={{
-                    scale: 1.05,
-                    rotateY: 10,
-                    transition: { duration: 0.3 },
-                  }}
-                >
-                  <motion.img
-                    src={homeimage}
-                    alt="Profile"
-                    className="rounded-2xl w-full h-full object-cover shadow-2xl bg-transparent relative z-10 max-w-full"
-                    style={{
-                      clipPath: 'inset(0 round 1rem)',
-                      backgroundColor: 'transparent',
-                    }}
-                    animate={{
-                      boxShadow: [
-                        '0 25px 50px -12px rgba(139, 92, 246, 0.25)',
-                        '0 25px 50px -12px rgba(236, 72, 153, 0.25)',
-                        '0 25px 50px -12px rgba(139, 92, 246, 0.25)',
-                      ],
-                    }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                  />
-
-                  {/* Animated border */}
-                  <motion.div
-                    className="absolute inset-0 rounded-2xl border-2 border-transparent bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 p-[2px] -z-10"
-                    animate={{
-                      background: [
-                        'linear-gradient(0deg, #8b5cf6, #ec4899, #8b5cf6)',
-                        'linear-gradient(90deg, #ec4899, #8b5cf6, #ec4899)',
-                        'linear-gradient(180deg, #8b5cf6, #ec4899, #8b5cf6)',
-                        'linear-gradient(270deg, #ec4899, #8b5cf6, #ec4899)',
-                        'linear-gradient(360deg, #8b5cf6, #ec4899, #8b5cf6)',
-                      ],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: 'linear',
-                    }}
-                  >
-                    <div className="w-full h-full bg-black/90 rounded-2xl" />
-                  </motion.div>
-                </motion.div>
-
-                {/* Floating geometric shapes */}
-                {[
-                  {
-                    shape: 'circle',
-                    size: 'w-3 h-3 md:w-4 md:h-4',
-                    delay: 0,
-                    position: { left: '20%', top: '15%' },
-                  },
-                  {
-                    shape: 'square',
-                    size: 'w-2 h-2 md:w-3 md:h-3',
-                    delay: 1,
-                    position: { left: '50%', top: '40%' },
-                  },
-                  {
-                    shape: 'triangle',
-                    size: 'w-4 h-4 md:w-5 md:h-5',
-                    delay: 2,
-                    position: { left: '80%', top: '65%' },
-                  },
-                ].map((item, i) => (
-                  <motion.div
-                    key={`shape-${i}`}
-                    className={`absolute ${
-                      item.size
-                    } bg-gradient-to-r from-purple-400 to-pink-400 ${
-                      item.shape === 'circle'
-                        ? 'rounded-full'
-                        : item.shape === 'square'
-                        ? 'rounded-sm rotate-45'
-                        : 'rounded-sm'
-                    }`}
-                    style={{
-                      left: item.position.left,
-                      top: item.position.top,
-                    }}
-                    animate={{
-                      y: [0, -animationValues.shapeMovement.y, 0],
-                      x: [0, animationValues.shapeMovement.x, 0],
-                      rotate: [0, 180, 360],
-                      opacity: [0.3, 0.8, 0.3],
-                      scale: [0.8, 1.2, 0.8],
-                    }}
-                    transition={{
-                      duration: 5 + i,
-                      repeat: Infinity,
-                      delay: item.delay,
-                      ease: 'easeInOut',
-                    }}
-                  />
-                ))}
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -461,7 +187,7 @@ const Home: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="min-h-screen bg-gradient-to-br from-slate-900 via-black to-slate-900 flex flex-col items-center px-4 sm:px-6 lg:px-8"
+        className="min-h-screen bg-gradient-to-br from-black flex flex-col items-center px-4 sm:px-6 lg:px-8"
       >
         <div className="flex flex-col items-center justify-center w-full max-w-6xl min-h-screen py-20">
           <motion.div
