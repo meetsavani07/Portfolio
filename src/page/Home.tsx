@@ -261,12 +261,12 @@ const Home: React.FC = () => {
             <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl mb-10 p-4 sm:p-6 lg:p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
               <div className="space-y-4 sm:space-y-6 text-gray-300 font-mono leading-relaxed text-sm sm:text-base">
                 {[
-                  "I'm a passionate frontend developer with a creative mindset and a dedication to crafting exceptional user experiences. 🚀",
-                  "My expertise lies in modern web technologies, particularly React.JS, Next.JS, and TypeScript. I love bringing designs to life with smooth animations and responsive layouts.",
-                  "I have a strong foundation in HTML5, CSS3, and JavaScript, and I'm constantly learning new technologies and best practices.",
-                  "My approach combines clean code principles with modern design patterns to create scalable and maintainable applications. I'm particularly interested in performance optimization and accessibility.",
-                  "Currently exploring the exciting world of backend development with Node.JS, Express.JS and database management to become a more well-rounded developer.",
-                  "I believe in the power of continuous learning and staying updated with the latest industry trends and technologies. 📚",
+                  "I'm a passionate graphic designer with a creative mindset and a dedication to crafting visually stunning and impactful designs. 🎨",
+                  "My expertise lies in modern design tools, particularly Adobe Creative Suite Photoshop, Illustrator, XD and Figma. I love transforming concepts into visually engaging designs that resonate with audiences.",
+                  "I have a strong foundation in typography, color-theory, and visual-storytelling, and I'm constantly refining my skills and exploring new design trends.",
+                  "My approach combines clean, minimalistic design principles with innovative design trends to create unique and memorable visuals. I'm particularly focused on user-centered design and ensuring accessibility in my work.",
+                  "Currently exploring motion graphics and animation to add dynamic elements to my design projects.",
+                  "I believe in the power of continuous creativity and staying updated with the latest design trends and tools. 💡"
                 ].map((text, index) => (
                   <motion.p
                     key={index}
@@ -277,14 +277,14 @@ const Home: React.FC = () => {
                   >
                     {text.split(" ").map((word, wordIndex) => {
                       const isHighlight = [
-                        "ReactJS",
-                        "NextJS",
-                        "TypeScript",
-                        "HTML5",
+                        "Photoshop",
+                        "Illustrator",
+                        "XD",
+                        "Figma",
                         "CSS3",
-                        "JavaScript",
-                        "NodeJS",
-                        "ExpressJS",
+                        "typography",
+                        "color-theory",
+                        "visual-storytelling",
                       ].includes(word.replace(",", "").replace(".", ""));
                       return (
                         <span
