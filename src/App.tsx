@@ -1,15 +1,15 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import Navbar from './page/Navbar';
-import LoadingScreen from './assets/code/LoadingScreen';
-import Home from './page/Home';
-import About from './page/About';
-import Services from './page/Services';
-import Gallery from './page/Gallery';
-import Contact from './page/Contact';
-import MyJourney from './page/MyJourney';
-import TermsOfService from './page/TermsOfService';
-import PrivacyPolicy from './page/PrivacyPolicy';
+import Navbar from './components/Navbar';
+import LoadingScreen from './components/LoadingScreen';
+import Home from './pages/Home';
+import About from './pages/About';
+import Services from './pages/Services';
+import Gallery from './pages/Gallery';
+import Contact from './pages/Contact';
+import MyJourney from './pages/MyJourney';
+import TermsOfService from './pages/TermsOfService';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from 'framer-motion';
 // import AntiScreenshot from './assets/code/AntiScreenshot';
 

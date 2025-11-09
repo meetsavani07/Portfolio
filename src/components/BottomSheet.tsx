@@ -1,8 +1,8 @@
 import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 import { X, ExternalLink, Calendar, Users, Code, Zap } from 'lucide-react';
-import type { Project } from '../../data/projects';
-import defaultImage from '../Gallery-Image/none.png';
+import type { Project } from '../constants/projects';
+import defaultImage from '../assets/Gallery/none.png';
 
 interface BottomSheetProps {
   isOpen: boolean;

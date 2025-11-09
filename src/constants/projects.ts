@@ -1,13 +1,13 @@
-  import Portfolio from '../assets/Gallery-Image/Meet-Savani.png';
-  import ClearTask from '../assets/Gallery-Image/ClearTask.png';
-  import ClimaCast from '../assets/Gallery-Image/ClimaCast.jpg';
-  // import GrosryStore from '../assets/Gallery-Image/Fresh-Mart.png';
-  import MindMap from '../assets/Gallery-Image/Mind-Map.png';
-  import WorldWatch from '../assets/Gallery-Image/WorldWatch.png';
-  import HospitalManagementSystem from '../assets/Gallery-Image/HMS-Medicare.png';
-  import VeggieBite from '../assets/Gallery-Image/VegggieBite.png';
-  import WebsiteChatBot from '../assets/Gallery-Image/Webchat-Bot.png';
-  // import none from '../assets/Gallery-Image/none.png';
+  import Portfolio from '../assets/Gallery/Meet-Savani.png';
+  import ClearTask from '../assets/Gallery/ClearTask.png';
+  import ClimaCast from '../assets/Gallery/ClimaCast.jpg';
+  // import GrosryStore from '../assets/Gallery/Fresh-Mart.png';
+  import MindMap from '../assets/Gallery/Mind-Map.png';
+  import WorldWatch from '../assets/Gallery/WorldWatch.png';
+  import HospitalManagementSystem from '../assets/Gallery/HMS-Medicare.png';
+  import VeggieBite from '../assets/Gallery/VeggieBite.png';
+  import WebsiteChatBot from '../assets/Gallery/Webchat-Bot.png';
+  // import none from '../assets/Gallery/none.png';
 
   export interface Project {
     id: string;

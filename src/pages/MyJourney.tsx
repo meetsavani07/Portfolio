@@ -17,7 +17,7 @@ import {
   X,
   Briefcase,
 } from 'lucide-react';
-import { skills, experience, education, certifications, personalInfo } from '../data/journey';
+import { skills, experience, education, certifications, personalInfo } from '../constants/journey';
 import myresume from '../assets/meet_resume.pdf';
 
 

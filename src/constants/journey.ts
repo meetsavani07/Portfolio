@@ -1,13 +1,13 @@
-import react from '../assets/Image/react.png';
-import js from '../assets/Image/javascript.png';
-import ts from '../assets/Image/typescript.png';
-import nodejs from '../assets/Image/nodejs.png';
-import UIUX from '../assets/Image/figma.png';
-import materialui from '../assets/Image/material-ui.png';
-import restAPI from '../assets/Image/rest-api.png';
-import supabase from '../assets/Image/supabase.png';
-import tailwind from '../assets/Image/tailwind.png';
-import wix from '../assets/Image/wix.png';
+import react from '../assets/icon/react.png';
+import js from '../assets/icon/javascript.png';
+import ts from '../assets/icon/typescript.png';
+import nodejs from '../assets/icon/nodejs.png';
+import UIUX from '../assets/icon/figma.png';
+import materialui from '../assets/icon/material-ui.png';
+import restAPI from '../assets/icon/rest-api.png';
+import supabase from '../assets/icon/supabase.png';
+import tailwind from '../assets/icon/tailwind.png';
+import wix from '../assets/icon/wix.png';
 
 export const skills = [
   { name: 'JavaScript', icon: js, color: 'from-yellow-400 to-yellow-600' },

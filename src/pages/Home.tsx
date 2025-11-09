@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Spline from "@splinetool/react-spline";
 import { useProjectStats } from "../hooks/useProjectStats";
-import { skills } from "../data/journey";
-import Type from "../assets/code/type";
+import { skills } from "../constants/journey";
+import Type from "../components/type";
 import {
   ArrowRight,
   Linkedin,

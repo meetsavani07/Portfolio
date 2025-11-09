@@ -1,78 +1,9 @@
 import { motion } from 'framer-motion';
-import { Code, Palette, Brain, Zap, Target, Heart } from 'lucide-react';
-import { getProjectStats } from '../data/projects';
-import { skills } from '../data/journey';
+import { getProjectStats } from '../constants/projects';
+import { achievements } from '../constants/about';
 
 const About = () => {
-  const projectStats = getProjectStats();
-
-  const skill = [
-    {
-      icon: <Code size={28} />,
-      title: 'Development',
-      description: 'Expert in modern web technologies and frameworks',
-      color: 'from-blue-500 to-cyan-500'
-    },
-    {
-      icon: <Palette size={28} />,
-      title: 'Design',
-      description: 'Creating beautiful and intuitive user interfaces',
-      color: 'from-pink-500 to-rose-500'
-    },
-    {
-      icon: <Brain size={28} />,
-      title: 'Problem Solving',
-      description: 'Analytical approach to complex challenges',
-      color: 'from-purple-500 to-indigo-500'
-    },
-    {
-      icon: <Zap size={28} />,
-      title: 'Performance',
-      description: 'Optimizing applications for speed and efficiency',
-      color: 'from-yellow-500 to-orange-500'
-    },
-    {
-      icon: <Target size={28} />,
-      title: 'Goal-Oriented',
-      description: 'Focused on delivering results that matter',
-      color: 'from-green-500 to-emerald-500'
-    },
-    {
-      icon: <Heart size={28} />,
-      title: 'Passion',
-      description: 'Genuine love for creating digital experiences',
-      color: 'from-red-500 to-pink-500'
-    },
-  ];
-
-  // Dynamic achievements based on project data
-  const achievements = [
-    { 
-      number: `${projectStats.completedProjects}+`, 
-      label: "Projects Completed", 
-      description: "Successfully Completed web applications",
-      detail: `${projectStats.inProgressProjects} currently in progress`
-    },
-    { 
-      // number: `${projectStats.technologiesCount}+`, 
-      number: `${skills.length}+`, 
-      label: "Technologies", 
-      description: "Contemporary frameworks and instruments the user",
-      detail: `Across ${projectStats.categoriesCount} different categories`
-    },
-    { 
-      number: "100%", 
-      label: "Dedication", 
-      description: "Committed to excellence in every project",
-      detail: "Quality-focused development approach"
-    },
-    { 
-      number: "24/7", 
-      label: "Learning", 
-      description: "Continuously improving and growing",
-      detail: "Always exploring new technologies"
-    }
-  ];
+  const projectStats = getProjectStats();  
 
   return (
     <motion.div
@@ -100,37 +31,6 @@ const About = () => {
             to creating exceptional digital experiences that make a difference in people's lives.
           </p>
         </motion.div>
-
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {skill.map((skill, index) => (
-            <motion.div
-              key={skill.title}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
-              className="group relative"
-            >
-              <div className="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700/50 hover:border-purple-500/50 transition-all duration-500 h-full">
-                {/* Gradient overlay on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-r ${skill.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-500`} />
-                
-                <div className={`w-16 h-16 bg-gradient-to-r ${skill.color} rounded-2xl flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                  {skill.icon}
-                </div>
-                
-                <h3 className="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors duration-300">
-                  {skill.title}
-                </h3>
-                
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 font-mono leading-relaxed">
-                  {skill.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
 
         {/* Main Content */}
         <div className="grid lg:grid-cols-2 gap-12 mb-20">
@@ -192,7 +92,6 @@ const About = () => {
                     whileHover={{ scale: 1.05, y: -5 }}
                     className="text-center p-6 bg-gradient-to-r from-slate-700/30 to-slate-600/30 rounded-xl hover:from-purple-600/10 hover:to-pink-600/10 transition-all duration-300 border border-slate-600/30 hover:border-purple-500/50 group relative overflow-hidden"
                   >
-                    {/* Animated background glow on hover */}
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       animate={{
@@ -226,7 +125,6 @@ const About = () => {
                 ))}
               </div>
               
-              {/* Additional project insights */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

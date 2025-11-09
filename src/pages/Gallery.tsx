@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye } from 'lucide-react';
-import { projects } from '../data/projects';
-import defaultImage from '../assets/Gallery-Image/none.png';
-import BottomSheet from '../assets/code/BottomSheet';
+import { projects } from '../constants/projects';
+import defaultImage from '../assets/Gallery/none.png';
+import BottomSheet from '../components/BottomSheet';
 
 const Gallery = () => {
   const [filter, setFilter] = useState('all');
