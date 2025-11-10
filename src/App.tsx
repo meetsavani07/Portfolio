@@ -11,7 +11,7 @@ import MyJourney from './pages/MyJourney';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from 'framer-motion';
-// import AntiScreenshot from './assets/code/AntiScreenshot';
+import AntiScreenshot from './components/AntiScreenshot';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -35,7 +35,7 @@ function App() {
 
   return (
     <>
-    {/* <AntiScreenshot> */}
+    <AntiScreenshot>
       {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       {showContent && (
@@ -58,7 +58,7 @@ function App() {
           
         </Router>
       )}
-    {/* </AntiScreenshot> */}
+    </AntiScreenshot>
     </>
   );
 }
