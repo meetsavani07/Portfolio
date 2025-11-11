@@ -7,7 +7,7 @@ import About from './pages/About';
 import Services from './pages/Services';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
-import MyJourney from './pages/MyJourney';
+import ClientReviews from './pages/ClientReviews';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from 'framer-motion';
@@ -35,30 +35,29 @@ function App() {
 
   return (
     <>
-    <AntiScreenshot>
-      {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
+      <AntiScreenshot>
+        {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
-      {showContent && (
-        <Router>
-          <div className="min-h-screen bg-black text-white">
-            <Navbar />
-            <AnimatePresence mode="wait">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/gallery" element={<Gallery />} />
-                <Route path="/MyJourney" element={<MyJourney />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/terms" element={<TermsOfService />} />
-                <Route path="/privacy" element={<PrivacyPolicy />} />
-              </Routes>
-            </AnimatePresence>
-          </div>
-          
-        </Router>
-      )}
-    </AntiScreenshot>
+        {showContent && (
+          <Router>
+            <div className="min-h-screen bg-black text-white">
+              <Navbar />
+              <AnimatePresence mode="wait">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/services" element={<Services />} />
+                  <Route path="/gallery" element={<Gallery />} />
+                  <Route path="/reviews" element={<ClientReviews />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/terms" element={<TermsOfService />} />
+                  <Route path="/privacy" element={<PrivacyPolicy />} />
+                </Routes>
+              </AnimatePresence>
+            </div>
+          </Router>
+        )}
+      </AntiScreenshot>
     </>
   );
 }

@@ -78,19 +78,19 @@ const Contact = () => {
   };
 
   const handlePhoneClick = () => {
-    window.location.href = 'https://wa.me/9824357565';
+    window.location.href = 'https://meet-savani.netlify.app/';
   };
 
   const handleEmailClick = () => {
-    window.location.href = '';
+    window.location.href = 'https://meet-savani.netlify.app/';
   };
 
   const handleLinkedinClick = () => {
-    window.open('https://www.linkedin.com/in/meet-savani-30088931b/', '_blank');
+    window.open('https://meet-savani.netlify.app/', '_blank');
   };
 
   const handleCallClick = () => {
-    window.location.href = 'tel:+919824357565';
+    window.location.href = 'https://meet-savani.netlify.app/';
   };
 
   const contactMethods = [

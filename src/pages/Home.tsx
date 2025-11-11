@@ -60,15 +60,40 @@ const Home: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="min-h-screen flex items-center bg-gradient-to-br from-black"
+        className="min-h-screen flex items-center bg-gradient-to-br from-black relative overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:ml-14 flex justify-center items-center w-full">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Left content */}
+        {/* Background Spline 3D Robot */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.6, scale: 1 }}
+          transition={{ delay: 0.3, duration: 1 }}
+          className="absolute inset-0 w-full h-full pointer-events-none"
+        >
+          <motion.div
+            className="w-full h-full"
+            animate={{
+              y: [0, -animationValues.floatingDistance, 0],
+              x: [0, animationValues.floatingDistance / 2, 0]
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" />
+          </motion.div>
+        </motion.div>
+
+        {/* Content Layer */}
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-20 flex justify-center items-center relative z-10">
+          <div className="w-full flex justify-center">
+            {/* Content */}
             <motion.div
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
+              className="max-w-2xl text-center"
             >
               <motion.div
                 initial={{ scale: 0.8 }}
@@ -81,7 +106,7 @@ const Home: React.FC = () => {
                     Hi There!
                   </span>
                   <motion.span
-                    className="wave text-4xl ml-3"
+                    className="wave text-4xl ml-3 inline-block"
                     role="img"
                     aria-labelledby="wave"
                     animate={{ rotate: [0, 20, 0] }}
@@ -96,7 +121,6 @@ const Home: React.FC = () => {
                   </span>
                   <div
                     className="text-3xl md:text-4xl mt-10 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
-                    style={{ paddingBottom: 20, textAlign: "left" }}
                   >
                     <Type />
                   </div>
@@ -120,7 +144,7 @@ const Home: React.FC = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7 }}
-                className="flex flex-col sm:flex-row items-start gap-6"
+                className="flex flex-col sm:flex-row items-center justify-center gap-6"
               >
                 <motion.div
                   whileHover={{ scale: 1.05 }}
@@ -166,22 +190,22 @@ const Home: React.FC = () => {
                 <div className="flex gap-4">
                   {[
                     {
-                      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+                      href: "https://meet-savani.netlify.app/",
                       icon: Linkedin,
                       label: "LinkedIn",
                     },
                     {
-                      href: "https://x.com/meetsavani07",
+                      href: "https://meet-savani.netlify.app/",
                       icon: Twitter,
                       label: "Twitter",
                     },
                     {
-                      href: "mailto:savanimeet11@gmail.com",
+                      href: "https://meet-savani.netlify.app/",
                       icon: MailCheck,
                       label: "Email",
                     },
                     {
-                      href: "https://wa.me/9824357565",
+                      href: "https://meet-savani.netlify.app/",
                       icon: MessageSquareText,
                       label: "WhatsApp",
                     },
@@ -203,26 +227,6 @@ const Home: React.FC = () => {
                     </motion.a>
                   ))}
                 </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Right side - Spline 3D Model */}
-            <motion.div
-              initial={{ x: 100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="relative flex justify-center items-center w-full h-[400px] md:h-[500px] lg:h-[600px]"
-            >
-              <motion.div
-                className="relative w-full h-full"
-                animate={{ y: [0, -animationValues.floatingDistance, 0] }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" />
               </motion.div>
             </motion.div>
           </div>

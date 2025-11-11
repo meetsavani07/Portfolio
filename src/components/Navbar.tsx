@@ -13,7 +13,7 @@ const Navbar = () => {
     { path: '/about', label: 'About Me' },
     { path: '/services', label: 'Services' },
     { path: '/gallery', label: 'Gallery' },
-    // { path: '/myjourney', label: 'My Journey' },
+    { path: '/reviews', label: 'Reviews' },
     { path: '/contact', label: 'Contact' },
   ];
 
