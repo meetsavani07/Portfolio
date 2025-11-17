@@ -120,7 +120,7 @@ const Home: React.FC = () => {
                     Meet Savani
                   </span>
                   <div
-                    className="text-3xl md:text-4xl mt-10 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
+                    className="text-3xl md:text-4xl mt-7  h-12 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
                   >
                     <Type />
                   </div>
@@ -190,22 +190,22 @@ const Home: React.FC = () => {
                 <div className="flex gap-4">
                   {[
                     {
-                      href: "https://meet-savani.netlify.app/",
+                      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
                       icon: Linkedin,
                       label: "LinkedIn",
                     },
                     {
-                      href: "https://meet-savani.netlify.app/",
+                      href: "https://x.com/meetsavani07",
                       icon: Twitter,
                       label: "Twitter",
                     },
                     {
-                      href: "https://meet-savani.netlify.app/",
+                      href: "mailto:savanimeet11@gmail.com",
                       icon: MailCheck,
                       label: "Email",
                     },
                     {
-                      href: "https://meet-savani.netlify.app/",
+                      href: "https://wa.me/9824357565",
                       icon: MessageSquareText,
                       label: "WhatsApp",
                     },
