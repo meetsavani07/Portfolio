@@ -1,5 +1,5 @@
 // import { Code, Palette, Brain, Zap, Target, Heart } from "lucide-react";
-import { getProjectStats } from './projects';
+import { getProjectStats } from './gallery';
 import { skills } from './journey';
 
 const projectStats = getProjectStats();

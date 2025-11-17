@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { getProjectStats } from '../constants/projects';
+import { getProjectStats } from '../constants/gallery';
 import { achievements } from '../constants/about';
 
 const About = () => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye } from 'lucide-react';
-import { projects } from '../constants/projects';
+import { projects } from '../constants/gallery';
 import defaultImage from '../assets/Gallery/none.png';
 import BottomSheet from '../components/BottomSheet';
 
@@ -182,6 +182,7 @@ const Gallery = () => {
                   <img
                     src={project.image || defaultImage}
                     alt={project.title}
+                    loading="lazy"
                     className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     onClick={() => openProjectModal(project)}
                   />
