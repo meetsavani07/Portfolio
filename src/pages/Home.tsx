@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Spline from "@splinetool/react-spline";
+// import Spline from "@splinetool/react-spline";
 import { useProjectStats } from "../hooks/useProjectStats";
 import { skills } from "../constants/journey";
 import Type from "../components/type";
@@ -81,7 +81,7 @@ const Home: React.FC = () => {
               ease: "easeInOut",
             }}
           >
-            <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" />
+            {/* <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" /> */}
           </motion.div>
         </motion.div>
 
