@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-// import Spline from "@splinetool/react-spline";
 import { useProjectStats } from "../hooks/useProjectStats";
 import { skills } from "../constants/journey";
 import Type from "../components/type";
@@ -14,44 +13,8 @@ import {
 import { Link } from "react-router-dom";
 
 const Home: React.FC = () => {
-  const [isMobile, setIsMobile] = useState(false);
-  const [isTablet, setIsTablet] = useState(false);
   const projectStats = useProjectStats();
 
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 768);
-      setIsTablet(window.innerWidth >= 768 && window.innerWidth < 1024);
-    };
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
-  // Responsive animation values
-  const getAnimationValues = () => {
-    if (isMobile) {
-      return {
-        particleRadius: 40,
-        floatingDistance: 10,
-        shapeMovement: { y: 15, x: 8 },
-      };
-    } else if (isTablet) {
-      return {
-        particleRadius: 60,
-        floatingDistance: 15,
-        shapeMovement: { y: 22, x: 12 },
-      };
-    } else {
-      return {
-        particleRadius: 80,
-        floatingDistance: 20,
-        shapeMovement: { y: 30, x: 15 },
-      };
-    }
-  };
-
-  const animationValues = getAnimationValues();
 
   return (
     <>
@@ -62,28 +25,6 @@ const Home: React.FC = () => {
         exit={{ opacity: 0 }}
         className="min-h-screen flex items-center bg-gradient-to-br from-black relative overflow-hidden"
       >
-        {/* Background Spline 3D Robot */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.6, scale: 1 }}
-          transition={{ delay: 0.3, duration: 1 }}
-          className="absolute inset-0 w-full h-full pointer-events-none"
-        >
-          <motion.div
-            className="w-full h-full"
-            animate={{
-              y: [0, -animationValues.floatingDistance, 0],
-              x: [0, animationValues.floatingDistance / 2, 0]
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            {/* <Spline scene="https://prod.spline.design/OHzTuCt6VZCbR135/scene.splinecode" /> */}
-          </motion.div>
-        </motion.div>
 
         {/* Content Layer */}
         <div className="w-full px-4 sm:px-6 lg:px-8 py-20 flex justify-center items-center relative z-10">
