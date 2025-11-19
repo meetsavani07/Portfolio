@@ -224,15 +224,46 @@ const Home: React.FC = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.8 + index * 0.1 }}
-                      className="p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-xl text-gray-400 hover:text-purple-400 transition-all duration-300 border border-slate-700/50 hover:border-purple-500/50 group"
                       title={social.label}
+                      className="p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-xl text-gray-400 hover:text-purple-400 transition-all duration-300 
+             border border-slate-700/50 hover:border-purple-500/50 group shadow-md hover:shadow-purple-500/20"
+                      // Initial mount animation
+                      initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      // Hover + Tap animations
+                      whileHover={{
+                        scale: 1.15,
+                        y: -4,
+                        rotate: 2,
+                        boxShadow: "0px 8px 20px rgba(168, 85, 247, 0.3)",
+                        transition: {
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 15,
+                        },
+                      }}
+                      whileTap={{
+                        scale: 0.9,
+                        rotate: -2,
+                        transition: { type: "spring", stiffness: 300 },
+                      }}
+                      // Stagger-friendly delay
+                      transition={{
+                        delay: 0.8 + index * 0.1,
+                        type: "spring",
+                        stiffness: 120,
+                      }}
                     >
-                      <social.icon size={20} />
+                      <motion.div
+                        whileHover={{
+                          rotate: -6,
+                          transition: { type: "spring", stiffness: 200 },
+                        }}
+                        className="flex items-center justify-center"
+                      >
+                        <social.icon size={20} />
+                      </motion.div>
                     </motion.a>
                   ))}
                 </div>
