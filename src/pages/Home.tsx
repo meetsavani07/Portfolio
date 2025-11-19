@@ -15,7 +15,6 @@ import { Link } from "react-router-dom";
 const Home: React.FC = () => {
   const projectStats = useProjectStats();
 
-
   return (
     <>
       {/* Hero Section */}
@@ -25,7 +24,6 @@ const Home: React.FC = () => {
         exit={{ opacity: 0 }}
         className="min-h-screen flex items-center bg-gradient-to-br from-black relative overflow-hidden"
       >
-
         {/* Content Layer */}
         <div className="w-full px-4 sm:px-6 lg:px-8 py-20 flex justify-center items-center relative z-10">
           <div className="w-full flex justify-center">
@@ -60,9 +58,7 @@ const Home: React.FC = () => {
                   <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     Meet Savani
                   </span>
-                  <div
-                    className="text-3xl md:text-4xl mt-7  h-12 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
-                  >
+                  <div className="text-3xl md:text-4xl mt-7  h-12 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     <Type />
                   </div>
                 </h1>
@@ -90,14 +86,16 @@ const Home: React.FC = () => {
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative group"
+                  className="relative group inline-block"
                 >
+                  {/* Animated background glow */}
                   <motion.div
                     className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
                         "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
                         "linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)",
+                        "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
                       ],
                     }}
                     transition={{
@@ -106,13 +104,56 @@ const Home: React.FC = () => {
                       ease: "linear",
                     }}
                   />
+
+                  {/* Floating particles effect */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    {[...Array(6)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute w-1 h-1 bg-white rounded-full"
+                        style={{
+                          left: `${20 + i * 15}%`,
+                          top: `${30 + (i % 2) * 40}%`,
+                        }}
+                        animate={{
+                          y: [-10, -20, -10],
+                          opacity: [0, 1, 0],
+                          scale: [0, 1, 0],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: i * 0.2,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </div>
+
                   <Link
                     to="/contact"
-                    className="relative h-12 sm:w-48 group bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
+                    className="relative group bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
                   >
+                    {/* Shimmer effect */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      animate={{
+                        x: ["-100%", "100%"],
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 2,
+                        ease: "easeInOut",
+                      }}
+                    />
+
+                    {/* Button content */}
                     <motion.span
                       className="relative z-10"
-                      animate={{ color: ["#ffffff", "#f0f0f0", "#ffffff"] }}
+                      animate={{
+                        color: ["#ffffff", "#f0f0f0", "#ffffff"],
+                      }}
                       transition={{
                         duration: 2,
                         repeat: Infinity,
@@ -121,9 +162,36 @@ const Home: React.FC = () => {
                     >
                       Get in touch
                     </motion.span>
-                    <ArrowRight
-                      size={20}
-                      className="relative z-10 group-hover:translate-x-1 transition-transform duration-300"
+
+                    <motion.div
+                      className="relative z-10"
+                      animate={{
+                        x: [0, 5, 0],
+                        rotate: [0, 15, 0],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                    >
+                      <ArrowRight
+                        size={20}
+                        className="group-hover:translate-x-1 transition-transform duration-300"
+                      />
+                    </motion.div>
+
+                    {/* Ripple effect on hover */}
+                    <motion.div
+                      className="absolute inset-0 bg-white/10 rounded-xl opacity-0 group-hover:opacity-100"
+                      animate={{
+                        scale: [1, 1.05, 1],
+                      }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
                     />
                   </Link>
                 </motion.div>
@@ -211,7 +279,7 @@ const Home: React.FC = () => {
                   "I have a strong foundation in typography, color-theory, and visual-storytelling, and I'm constantly refining my skills and exploring new design trends.",
                   "My approach combines clean, minimalistic design principles with innovative design trends to create unique and memorable visuals. I'm particularly focused on user-centered design and ensuring accessibility in my work.",
                   "Currently exploring motion graphics and animation to add dynamic elements to my design projects.",
-                  "I believe in the power of continuous creativity and staying updated with the latest design trends and tools. 💡"
+                  "I believe in the power of continuous creativity and staying updated with the latest design trends and tools. 💡",
                 ].map((text, index) => (
                   <motion.p
                     key={index}
