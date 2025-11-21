@@ -8,5 +8,5 @@ export default defineConfig({
     minify: "esbuild",
     sourcemap: false,
     target: "esnext",
-  }
+  },
 })

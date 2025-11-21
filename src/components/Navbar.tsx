@@ -47,7 +47,7 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
+                  className={`relative px-4 py-2 text-sm font-medium font-playfair transition-all duration-300 rounded-lg group ${
                     location.pathname === link.path
                       ? 'text-purple-400 bg-white/10 backdrop-blur-sm border border-white/20'
                       : 'text-gray-300 hover:text-white hover:bg-white/5 hover:backdrop-blur-sm hover:border hover:border-white/10'

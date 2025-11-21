@@ -129,7 +129,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               transition={{ delay: 1.2, duration: 0.6 }}
               className="text-lg md:text-xl text-gray-400 font-mono mb-4"
             >
-              {"Frontend Developer & UI Designer".split("").map((char, index) => (
+              {"Graphic Designer & UI Designer".split("").map((char, index) => (
                 <motion.span
                   key={index}
                   className="inline-block"
