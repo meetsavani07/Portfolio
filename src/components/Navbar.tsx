@@ -28,7 +28,7 @@ const Navbar = () => {
             transition={{ duration: 0.5 }}
           >
             <BlurText
-              text="Meet Savani"
+              text="MEET SAVANI"
               delay={150}
               animateBy="words"
               direction="top"
@@ -125,7 +125,7 @@ const Navbar = () => {
                 >
                   <Link
                     to={link.path}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ${
+                    className={`block px-4 py-3 rounded-lg text-base font-medium font-playfair transition-all duration-300 ${
                       location.pathname === link.path
                         ? 'text-purple-400 bg-white/10 backdrop-blur-sm border border-white/20'
                         : 'text-gray-300 hover:text-white hover:bg-white/5 hover:backdrop-blur-sm hover:border hover:border-white/10'

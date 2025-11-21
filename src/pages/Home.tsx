@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useProjectStats } from "../hooks/useProjectStats";
 import { skills } from "../constants/journey";
-import RotatingText from "../components/RotatingText";
 import {
   ArrowRight,
   Linkedin,
@@ -11,6 +10,7 @@ import {
   MessageSquareText,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import WordListSwap from "../components/WordListSwap";
 
 const Home: React.FC = () => {
   const projectStats = useProjectStats();
@@ -40,15 +40,13 @@ const Home: React.FC = () => {
                 transition={{ delay: 0.3, duration: 0.5 }}
                 className="mb-6"
               >
-                <h1 className="text-3xl md:text-5xl font-black mb-6">
-                  <span className="text-4xl bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-                    Hi There!
-                  </span>
+                <h1 className="text-4xl md:text-5xl font-black mb-6">
+                  <span className="text-4xl ml-6">Hi There!</span>
                   <motion.span
                     className="wave text-4xl ml-3 inline-block"
                     role="img"
                     aria-labelledby="wave"
-                    animate={{ rotate: [0, 20, 0] }}
+                    animate={{ rotate: [10, 30, 10] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                   >
                     👋🏻
@@ -58,9 +56,9 @@ const Home: React.FC = () => {
                   <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     Meet Savani
                   </span>
-                  <div className="text-3xl md:text-4xl mt-7 h-12 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-                    <RotatingText
-                      texts={["UI & UX Designer", "Graphic Designer", "Is", "Cool!"]}
+                  <div className="text-3xl md:text-4xl mt-7 -mb-3 h-14">
+                    {/* <RotatingText
+                      texts={["UI & UX Designer", "Graphic Designer", "Creative Mind"]}
                       mainClassName="px-2 sm:px-2 md:px-3 overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
                       staggerFrom={"last"}
                       initial={{ y: "100%" }}
@@ -74,6 +72,23 @@ const Home: React.FC = () => {
                         stiffness: 400,
                       }}
                       rotationInterval={3000}
+                    /> */}
+                    <WordListSwap
+                      words={[
+                        "UI & UX Designer",
+                        "Graphic Designer",
+                        "Creative Mind",
+                        "Visual Storyteller",
+                        "Brand Strategist",
+                        "Product Innovator",
+                        "Digital Artist",
+                        "Creative Thinker",
+                        "Design Enthusiast",
+                        "Illustrator",
+                      ]}
+                      animation="slide-up"
+                      interval={2000}
+                      className="text-purple-500"
                     />
                   </div>
                 </h1>

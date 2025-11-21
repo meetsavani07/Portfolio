@@ -132,14 +132,26 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
     );
 
     const next = useCallback(() => {
-      const nextIndex = currentTextIndex === texts.length - 1 ? (loop ? 0 : currentTextIndex) : currentTextIndex + 1;
+      const nextIndex =
+        currentTextIndex === texts.length - 1
+          ? loop
+            ? 0
+            : currentTextIndex
+          : currentTextIndex + 1;
+
       if (nextIndex !== currentTextIndex) {
         handleIndexChange(nextIndex);
       }
     }, [currentTextIndex, texts.length, loop, handleIndexChange]);
 
     const previous = useCallback(() => {
-      const prevIndex = currentTextIndex === 0 ? (loop ? texts.length - 1 : currentTextIndex) : currentTextIndex - 1;
+      const prevIndex =
+        currentTextIndex === 0
+          ? loop
+            ? texts.length - 1
+            : currentTextIndex
+          : currentTextIndex - 1;
+
       if (prevIndex !== currentTextIndex) {
         handleIndexChange(prevIndex);
       }
@@ -180,7 +192,10 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
 
     return (
       <motion.span
-        className={cn('flex flex-wrap whitespace-pre-wrap relative', mainClassName)}
+        className={cn(
+          'flex flex-wrap whitespace-pre-wrap relative bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent',
+          mainClassName
+        )}
         {...rest}
         layout
         transition={transition}
@@ -189,7 +204,11 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
         <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
           <motion.span
             key={currentTextIndex}
-            className={cn(splitBy === 'lines' ? 'flex flex-col w-full' : 'flex flex-wrap whitespace-pre-wrap relative')}
+            className={cn(
+              splitBy === 'lines'
+                ? 'flex flex-col w-full'
+                : 'flex flex-wrap whitespace-pre-wrap relative'
+            )}
             layout
             aria-hidden="true"
           >
@@ -197,6 +216,7 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
               const previousCharsCount = array
                 .slice(0, wordIndex)
                 .reduce((sum, word) => sum + word.characters.length, 0);
+
               return (
                 <span key={wordIndex} className={cn('inline-flex', splitLevelClassName)}>
                   {wordObj.characters.map((char, charIndex) => (
@@ -212,7 +232,10 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
                           array.reduce((sum, word) => sum + word.characters.length, 0)
                         )
                       }}
-                      className={cn('inline-block bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent', elementLevelClassName)}
+                      className={cn(
+                        'inline-block', // ❌ removed gradient from characters
+                        elementLevelClassName
+                      )}
                     >
                       {char}
                     </motion.span>
