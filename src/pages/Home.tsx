@@ -41,7 +41,7 @@ const Home: React.FC = () => {
                 className="mb-6"
               >
                 <h1 className="text-4xl md:text-5xl font-black mb-6">
-                  <span className="text-4xl ml-6">Hi There!</span>
+                  <span className="text-4xl font-logo ml-6">Hi There!</span>
                   <motion.span
                     className="wave text-4xl ml-3 inline-block"
                     role="img"
@@ -52,27 +52,11 @@ const Home: React.FC = () => {
                     👋🏻
                   </motion.span>
                   <br />
-                  <span className="text-white">I'm </span>
-                  <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+                  <span className="text-white font-logo sm:text-6xl">I'm </span>
+                  <span className="font-logo sm:text-6xl bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     Meet Savani
                   </span>
-                  <div className="text-3xl md:text-4xl mt-7 -mb-5 h-14">
-                    {/* <RotatingText
-                      texts={["UI & UX Designer", "Graphic Designer", "Creative Mind"]}
-                      mainClassName="px-2 sm:px-2 md:px-3 overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
-                      staggerFrom={"last"}
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      exit={{ y: "-120%" }}
-                      staggerDuration={0.025}
-                      splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
-                      transition={{
-                        type: "spring",
-                        damping: 30,
-                        stiffness: 400,
-                      }}
-                      rotationInterval={3000}
-                    /> */}
+                  <div className="text-3xl sm:text-4xl font-heading mt-4 sm:mt-0 -mb-7 h-12">
                     <WordListSwap
                       words={[
                         "UI & UX Designer",
@@ -88,7 +72,6 @@ const Home: React.FC = () => {
                       ]}
                       animation="scroll-vertical"
                       interval={2000}
-                      className="text-purple-500"
                     />
                   </div>
                 </h1>
@@ -98,7 +81,7 @@ const Home: React.FC = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="text-gray-300 text-lg mb-8 font-mono leading-relaxed"
+                className="text-gray-300 text-lg mb-8 font-mono leading-relaxed justify-between"
               >
                 Crafting digital experiences that blend creativity with
                 technical excellence. With {projectStats.completedProjects}+
@@ -120,7 +103,7 @@ const Home: React.FC = () => {
                 >
                   {/* Animated background glow */}
                   <motion.div
-                    className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                    className="absolute -inset-1  bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
                         "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
@@ -162,7 +145,7 @@ const Home: React.FC = () => {
 
                   <Link
                     to="/contact"
-                    className="relative group bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
+                    className="relative group h-12 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
                   >
                     {/* Shimmer effect */}
                     <motion.div
@@ -180,7 +163,7 @@ const Home: React.FC = () => {
 
                     {/* Button content */}
                     <motion.span
-                      className="relative z-10"
+                      className="relative z-10 font-heading text-base"
                       animate={{
                         color: ["#ffffff", "#f0f0f0", "#ffffff"],
                       }}
@@ -190,7 +173,7 @@ const Home: React.FC = () => {
                         ease: "easeInOut",
                       }}
                     >
-                      Get in touch
+                      Hire Me
                     </motion.span>
 
                     <motion.div
@@ -323,7 +306,7 @@ const Home: React.FC = () => {
               transition={{ delay: 0.3 }}
               className="text-center mb-12"
             >
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-8">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black font-logo leading-tight mb-8">
                 LET ME{" "}
                 <span className="bg-gradient-to-r from-pink-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
                   INTRODUCE{" "}
@@ -333,7 +316,7 @@ const Home: React.FC = () => {
             </motion.div>
 
             <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl mb-10 p-4 sm:p-6 lg:p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-              <div className="space-y-4 sm:space-y-6 text-gray-300 font-mono leading-relaxed text-sm sm:text-base">
+              <div className="space-y-4 sm:space-y-6 text-gray-300 font-heading leading-relaxed text-base sm:text-lg text-justify">
                 {[
                   "I'm a passionate graphic designer with a creative mindset and a dedication to crafting visually stunning and impactful designs. 🎨",
                   "My expertise lies in modern design tools, particularly Adobe Creative Suite Photoshop, Illustrator, XD and Figma. I love transforming concepts into visually engaging designs that resonate with audiences.",

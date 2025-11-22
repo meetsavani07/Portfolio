@@ -1,17 +1,17 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import LoadingScreen from './components/LoadingScreen';
-import Home from './pages/Home';
-import About from './pages/About';
-import Services from './pages/Services';
-import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
-import ClientReviews from './pages/ClientReviews';
-import TermsOfService from './pages/TermsOfService';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import { AnimatePresence } from 'framer-motion';
-import AntiScreenshot from './components/AntiScreenshot';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import LoadingScreen from "./components/LoadingScreen";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import Gallery from "./pages/Gallery";
+import Contact from "./pages/Contact";
+import ClientReviews from "./pages/ClientReviews";
+import TermsOfService from "./pages/TermsOfService";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import { AnimatePresence } from "framer-motion";
+import AntiScreenshot from "./components/AntiScreenshot";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);

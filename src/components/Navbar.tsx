@@ -10,15 +10,15 @@ const Navbar = () => {
 
   const links = [
     { path: '/', label: 'Home' },
-    { path: '/about', label: 'About Me' },
-    { path: '/services', label: 'Services' },
-    { path: '/gallery', label: 'Gallery' },
-    { path: '/reviews', label: 'Reviews' },
+    { path: '/about', label: 'About' },
+    { path: '/services', label: 'Service' },
+    { path: '/gallery', label: 'Portfolio' },
+    { path: '/reviews', label: 'Testimonials' },
     { path: '/contact', label: 'Contact' },
   ];
 
   return (
-    <nav className="fixed w-full z-50 bg-black/20 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20">
+    <nav className="fixed w-full z-50 bg-black/20 backdrop-blur-xl shadow-lg shadow-black/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -32,7 +32,6 @@ const Navbar = () => {
               delay={150}
               animateBy="words"
               direction="top"
-              className="text-2xl mb-8 font-bold mt-7 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
             />
           </motion.div>
 
@@ -47,7 +46,7 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium font-playfair transition-all duration-300 rounded-lg group ${
+                  className={`relative px-4 py-2 text-sm font-medium font-heading transition-all duration-300 rounded-lg group ${
                     location.pathname === link.path
                       ? 'text-purple-400 bg-white/10 backdrop-blur-sm border border-white/20'
                       : 'text-gray-300 hover:text-white hover:bg-white/5 hover:backdrop-blur-sm hover:border hover:border-white/10'

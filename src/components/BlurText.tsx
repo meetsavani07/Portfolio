@@ -93,7 +93,7 @@ const BlurText: React.FC<BlurTextProps> = ({
         <animated.span
           key={index}
           style={props}
-          className="inline-block font-transcity text-2xl sm:text-3xl transition-transform will-change-[transform,filter,opacity] bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
+          className="inline-block font-logo text-2xl sm:text-3xl sm:mt-0 mt-3 transition-transform will-change-[transform,filter,opacity] bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"
         >
           {elements[index] === ' ' ? '\u00A0' : elements[index]}
           {animateBy === 'words' && index < elements.length - 1 && '\u00A0'}

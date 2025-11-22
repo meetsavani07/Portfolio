@@ -5,21 +5,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        poppins: ["Poppins", "sans-serif"],
-        roboto: ["Roboto", "sans-serif"],
-        transcity: ["Transcity", "sans-serif"],
-        crimson: ['"Crimson Pro"', "serif"],
-        playfair: ['"Playfair Display"', "serif"],
-        merriweather: ['"Merriweather"', "serif"],
-        lora: ['"Lora"', "serif"],
-        cormorant: ['"Cormorant Garamond"', "serif"],
-        libre: ['"Libre Baskerville"', "serif"],
-        inter: ["Inter", "sans-serif"],
-        satoshi: ["Satoshi", "sans-serif"],
+        logo: ["Transcity", "sans-serif"],
+        heading: ['"Playfair Display"', "serif"],
+        body: ["Inter", "sans-serif"],
+        project: ["Satoshi", "sans-serif"],
+        client: ['"Crimson Pro"', "serif"],
+        description: ["General Sans", "sans-serif"],
         times: ['"Times New Roman"', "serif"],
-        sans: ["sans-serif"],
         pacifico: ['"Pacifico"', "cursive"],
-        vibes: ['"Great Vibes"', "cursive"],
+        vibes: ['"Great Vibes"', "cursive"], 
       },
       borderRadius: {
         lg: "var(--radius)",
