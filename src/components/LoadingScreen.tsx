@@ -83,7 +83,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             className="mb-12"
           >
             {/* Animated Name with Letter-by-Letter Animation */}
-            <div className="text-6xl md:text-8xl font-black mb-4">
+            <div className="text-6xl md:text-8xl font-black font-logo mb-4">
               {"Meet Savani".split("").map((char, index) => (
                 <motion.span
                   key={index}
@@ -127,7 +127,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.6 }}
-              className="text-lg md:text-xl text-gray-400 font-mono mb-4"
+              className="text-lg md:text-xl text-gray-400 font-heading mb-4"
             >
               {"Graphic Designer & UI Designer".split("").map((char, index) => (
                 <motion.span
