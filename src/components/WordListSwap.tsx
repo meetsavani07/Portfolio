@@ -4,38 +4,33 @@ import { motion, AnimatePresence } from "framer-motion";
 export interface WordListSwapProps {
   words: string[];
   interval?: number;
-  animation?: "slide-up" | "slide-down" | "fade" | "scale";
+  animation?: "scroll-vertical";
   className?: string;
   auto?: boolean;
 }
 
 const animations = {
-  "slide-up": {
-    initial: { y: "100%", opacity: 0 },
-    animate: { y: "0%", opacity: 1 },
-    exit: { y: "-100%", opacity: 0 }
-  },
-  "slide-down": {
-    initial: { y: "-100%", opacity: 0 },
-    animate: { y: "0%", opacity: 1 },
-    exit: { y: "100%", opacity: 0 }
-  },
-  fade: {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    exit: { opacity: 0 }
-  },
-  scale: {
-    initial: { scale: 0.8, opacity: 0 },
-    animate: { scale: 1, opacity: 1 },
-    exit: { scale: 0.8, opacity: 0 }
+  // Vertical scroll: down → up
+  "scroll-vertical": {
+    initial: {
+      y: "120%",   // start below
+      opacity: 0
+    },
+    animate: {
+      y: "0%",     // center
+      opacity: 1
+    },
+    exit: {
+      y: "-120%",  // move up and out
+      opacity: 0
+    }
   }
 };
 
 const WordListSwap: React.FC<WordListSwapProps> = ({
   words,
-  interval = 3000,
-  animation = "slide-up",
+  interval = 2000,
+  animation = "scroll-vertical",
   className,
   auto = true
 }) => {
@@ -60,7 +55,7 @@ const WordListSwap: React.FC<WordListSwapProps> = ({
           initial={animateConfig.initial}
           animate={animateConfig.animate}
           exit={animateConfig.exit}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
           className="inline-block bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent h-14"
         >
           {words[index]}

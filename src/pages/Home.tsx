@@ -56,7 +56,7 @@ const Home: React.FC = () => {
                   <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     Meet Savani
                   </span>
-                  <div className="text-3xl md:text-4xl mt-7 -mb-3 h-14">
+                  <div className="text-3xl md:text-4xl mt-7 -mb-5 h-14">
                     {/* <RotatingText
                       texts={["UI & UX Designer", "Graphic Designer", "Creative Mind"]}
                       mainClassName="px-2 sm:px-2 md:px-3 overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
@@ -86,7 +86,7 @@ const Home: React.FC = () => {
                         "Design Enthusiast",
                         "Illustrator",
                       ]}
-                      animation="slide-up"
+                      animation="scroll-vertical"
                       interval={2000}
                       className="text-purple-500"
                     />
