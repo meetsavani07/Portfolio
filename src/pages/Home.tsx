@@ -52,8 +52,8 @@ const Home: React.FC = () => {
                     👋🏻
                   </motion.span>
                   <br />
-                  <span className="text-white font-logo sm:text-6xl">I'm </span>
-                  <span className="font-logo sm:text-6xl bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+                  <span className="text-white font-heading sm:text-6xl">I'm </span>
+                  <span className="font-heading sm:text-6xl bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                     Meet Savani
                   </span>
                   <div className="text-3xl sm:text-4xl font-heading mt-4 sm:mt-0 -mb-7 h-12">
@@ -94,7 +94,7 @@ const Home: React.FC = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.7 }}
-                className="flex flex-col sm:flex-row items-center justify-center gap-6"
+                className="flex flex-col sm:flex-row items-center justify-center gap-6 cursor-hover"
               >
                 <motion.div
                   whileHover={{ scale: 1.05 }}

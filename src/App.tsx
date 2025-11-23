@@ -12,6 +12,9 @@ import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import { AnimatePresence } from "framer-motion";
 import AntiScreenshot from "./components/AntiScreenshot";
+// import UniqueCursor from "./components/cursor";
+
+
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -35,6 +38,7 @@ function App() {
 
   return (
     <>
+    {/* <UniqueCursor /> */}
       <AntiScreenshot>
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
