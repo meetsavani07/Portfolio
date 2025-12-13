@@ -2,25 +2,10 @@ import type React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Instagram, Twitter } from 'lucide-react';
 import avatar from '../assets/avatar/home-main.svg';
+import { skills, experience } from '../constants/about';
 
 const About: React.FC = () => {
-  const skills = [
-    'Product Design',
-    'UX Design',
-    'UI Design',
-    'Framer',
-    'Branding',
-    'Webflow',
-  ];
-
-  const experience = [
-    { role: 'Freelance', company: 'GreenLeaf Co', year: '2021' },
-    { role: 'UX/UI Designer', company: 'UrbanFit Studio', year: '2022' },
-    { role: 'Product Designer', company: 'PixelCraft Studios', year: '2023' },
-    { role: 'Graphic Designer', company: 'VistaWorks', year: '2024' },
-  ];
-
-  return (
+    return (
     <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
