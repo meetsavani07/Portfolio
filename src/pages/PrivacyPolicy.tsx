@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 
 const PrivacyPolicy = () => {
   return (
-    <motion.div
+    <motion.section
+      id='privacy-policy'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -249,7 +250,7 @@ const PrivacyPolicy = () => {
           </div>
         </motion.div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 };
 

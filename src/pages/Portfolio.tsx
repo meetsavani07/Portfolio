@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye } from 'lucide-react';
-import { projects } from '../constants/gallery';
+import { projects } from '../constants/portfolio';
 import defaultImage from '../assets/Gallery/none.png';
 import BottomSheet from '../components/BottomSheet';
 
-const Gallery = () => {
+const Portfolio = () => {
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState<any>(null);
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
@@ -34,7 +34,8 @@ const Gallery = () => {
   };
 
   return (
-    <motion.div
+    <motion.section
+      id='portfolio'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -248,8 +249,8 @@ const Gallery = () => {
         onClose={closeProjectModal}
         project={selectedProject}
       />
-    </motion.div>
+    </motion.section>
   );
 };
 
-export default Gallery;
+export default Portfolio;

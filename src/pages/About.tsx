@@ -1,179 +1,214 @@
+import type React from 'react';
 import { motion } from 'framer-motion';
-import { getProjectStats } from '../constants/gallery';
-import { achievements } from '../constants/about';
+import { Github, Instagram, Twitter } from 'lucide-react';
+import avatar from '../assets/avatar/home-main.svg';
 
-const About = () => {
-  const projectStats = getProjectStats();  
+const About: React.FC = () => {
+  const skills = [
+    'Product Design',
+    'UX Design',
+    'UI Design',
+    'Framer',
+    'Branding',
+    'Webflow',
+  ];
+
+  const experience = [
+    { role: 'Freelance', company: 'GreenLeaf Co', year: '2021' },
+    { role: 'UX/UI Designer', company: 'UrbanFit Studio', year: '2022' },
+    { role: 'Product Designer', company: 'PixelCraft Studios', year: '2023' },
+    { role: 'Graphic Designer', company: 'VistaWorks', year: '2024' },
+  ];
 
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-16 bg-gradient-to-br from-black"
+      id="about"
+      className="min-h-screen relative overflow-hidden bg-[#0A0A0A]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
         {/* Header */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-center mb-20"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
+          className="mb-16"
         >
-          <div className="relative inline-block mb-6">
-            <h2 className="text-5xl font-black bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-              About Me
-            </h2>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
-          </div>
-          <p className="text-gray-300 max-w-3xl mx-auto text-lg font-mono leading-relaxed">
-            A passionate developer with a keen eye for design and a commitment
-            to creating exceptional digital experiences that make a difference in people's lives.
+          <p className=" text-gray-400 text-sm text-center font-inter font-black tracking-widest uppercase mb-4">
+            Expert Designer
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-5xl text-center font-satoshi mb-4">
+            Meet Savani,{' '}
+            <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              Your Designer
+            </span>
+          </h1>
+          <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+            Brief initial presentation of myself and my previous experiences.
           </p>
         </motion.div>
 
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-20">
-          {/* Journey Section */}
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          {/* Left Column - Profile Card */}
           <motion.div
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="space-y-8"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="flex justify-center"
           >
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-              <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-                My Journey
-              </h3>
-              
-              <div className="space-y-6 text-gray-300 font-mono leading-relaxed">
-                <p className="hover:text-white transition-colors duration-300 p-4 rounded-lg hover:bg-slate-700/20">
-                  As a passionate and motivated fresher in web development, I am
-                  eager to apply my skills to create user-centric digital solutions.
-                  I am enthusiastic about learning and contributing to diverse
-                  projects that enhance user experiences.
+            {/* Combined Profile Card */}
+            <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/10 bg-[#0f0f0f]">
+              {/* Profile Image Section */}
+              <div className="relative">
+                <div className="aspect-[3/4] flex items-center justify-center p-4 sm:p-8">
+                  <img
+                    src={avatar}
+                    alt="Meet Savani"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+              {/* Profile Info Section */}
+              <div className="px-4 sm:px-6">
+                <h2 className="text-xl sm:text-2xl font-black text-[#E1E1E1] mb-2 text-center">
+                  Hello I am Meet Savani
+                </h2>
+                <p className="text-gray-400 text-sm mb-6 text-center">
+                  UI/UX Interaction Designer Based in Berlin.
                 </p>
-                
-                <p className="hover:text-white transition-colors duration-300 p-4 rounded-lg hover:bg-slate-700/20">
-                  My journey began with curiosity about how websites work, which led me
-                  to dive deep into frontend technologies. Every project teaches me
-                  something new, and I'm constantly amazed by the possibilities that
-                  modern web development offers.
-                </p>
-                
-                <p className="hover:text-white transition-colors duration-300 p-4 rounded-lg hover:bg-slate-700/20">
-                  I believe in writing clean, maintainable code and creating interfaces
-                  that not only look great but also provide exceptional user experiences.
-                  My goal is to bridge the gap between design and functionality.
-                </p>
+
+                {/* Social Icons */}
+                <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Twitter
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Instagram
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Github
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                </div>
+
+                {/* Connect Button */}
+                <div className="flex justify-center items-center pb-4 sm:pb-6">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="py-3 px-5 font-semibold bg-black shadow-[#FFFAFA] shadow-sm rounded-full transition-colors duration-200"
+                  >
+                    Connect with me
+                  </motion.button>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Achievements */}
+          {/* Right Column - Bio & Experience */}
           <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="space-y-8"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="space-y-6 sm:space-y-8"
           >
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-              <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-                Achievements
+            {/* Bio Section Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10 bg-[#0f0f0f]"
+            >
+              <p className="text-gray-300 text-base leading-relaxed">
+                I'm Meet Savani, a dedicated Web Designer & Developer based in
+                the vibrant city of Berlin, Germany. I specialize in creative
+                design with seamless technical execution to craft exceptional
+                digital experiences.
+              </p>
+            </motion.div>
+
+            {/* Skills Section Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10 bg-[#0f0f0f]"
+            >
+              <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
+                Skills
               </h3>
-              
-              <div className="grid grid-cols-2 gap-6">
-                {achievements.map((achievement, index) => (
+              <div className="flex flex-wrap gap-3">
+                {skills.map((skill, index) => (
+                  <motion.span
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.4 + index * 0.05 }}
+                    className="px-4 py-2 rounded-lg bg-black text-[#E1E1E1]] text-sm  transition-all duration-200 cursor-default"
+                  >
+                    {skill}
+                  </motion.span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Experience Section Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10 bg-[#0f0f0f]"
+            >
+              <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
+                Experience
+              </h3>
+              <div className="space-y-5">
+                {experience.map((exp, index) => (
                   <motion.div
                     key={index}
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.7 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    className="text-center p-6 bg-gradient-to-r from-slate-700/30 to-slate-600/30 rounded-xl hover:from-purple-600/10 hover:to-pink-600/10 transition-all duration-300 border border-slate-600/30 hover:border-purple-500/50 group relative overflow-hidden"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 + index * 0.08 }}
+                    className="flex items-start justify-between gap-4"
                   >
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      animate={{
-                        background: [
-                          'linear-gradient(45deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05))',
-                          'linear-gradient(45deg, rgba(236, 72, 153, 0.05), rgba(139, 92, 246, 0.05))',
-                        ],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
-                    />
-                    
-                    <div className="text-3xl font-black text-purple-400 mb-2 group-hover:text-purple-300 transition-colors duration-300">
-                      {achievement.number}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-gray-400 text-sm">{exp.role}</p>
+                      <p className="ttext-[#E1E1E1] font-semibold">
+                        {exp.company}
+                      </p>
                     </div>
-                    <div className="text-white font-semibold mb-1 group-hover:text-purple-400 transition-colors duration-300">
-                      {achievement.label}
+                    <div className="text-gray-500 text-sm whitespace-nowrap ml-4">
+                      {exp.year}
                     </div>
-                    <div className="text-xs text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                      {achievement.description}
-                    </div>
-                    {achievement.detail && (
-                      <div className="text-xs text-purple-400/70 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        {achievement.detail}
-                      </div>
-                    )}
                   </motion.div>
                 ))}
               </div>
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2 }}
-                className="mt-8 p-4 bg-slate-700/20 rounded-lg border border-slate-600/30"
-              >
-                <h4 className="text-sm font-semibold text-purple-400 mb-3">Recent Activity</h4>
-                <div className="grid grid-cols-2 gap-4 text-xs">
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-green-400">{projectStats.projects.completed.length}</div>
-                    <div className="text-gray-400">Completed</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-yellow-400">{projectStats.projects.inProgress.length}</div>
-                    <div className="text-gray-400">In Progress</div>
-                  </div>
-                </div>
-                <div className="mt-3 text-xs text-gray-400 text-center">
-                  Technologies: {projectStats.technologies.slice(0, 5).join(', ')}
-                  {projectStats.technologies.length > 5 && ` +${projectStats.technologies.length - 5} more`}
-                </div>
-              </motion.div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
-
-        {/* Philosophy Section */}
-        <motion.div
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="text-center"
-        >
-          <div className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 backdrop-blur-sm rounded-2xl p-12 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-            <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-              My Philosophy
-            </h3>
-            
-            <blockquote className="text-xl text-gray-300 font-mono leading-relaxed max-w-4xl mx-auto">
-              "Great design is more than visuals—it’s about purpose and function. I craft digital experiences that blend striking design with clean, responsive, and user-friendly development, ensuring accessibility and impact."
-            </blockquote>
-            
-            <div className="mt-8 flex justify-center">
-              <div className="w-40 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
-            </div>
-          </div>
-        </motion.div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 };
 

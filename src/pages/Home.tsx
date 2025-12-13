@@ -1,367 +1,336 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useProjectStats } from "../hooks/useProjectStats";
-import { skills } from "../constants/journey";
-import {
-  ArrowRight,
-  Linkedin,
-  Twitter,
-  MailCheck,
-  MessageSquareText,
-} from "lucide-react";
+import { Monitor, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import WordListSwap from "../components/WordListSwap";
+import BG from "../assets/BackGround/Home.jpeg";
 
 const Home: React.FC = () => {
-  const projectStats = useProjectStats();
-
   return (
-    <>
-      {/* Hero Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen flex items-center bg-gradient-to-br from-black relative overflow-hidden"
-      >
-        {/* Content Layer */}
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-20 flex justify-center items-center relative z-10">
-          <div className="w-full flex justify-center">
-            {/* Content */}
-            <motion.div
-              initial={{ x: -100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="max-w-2xl text-center"
-            >
-              <motion.div
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="mb-6"
-              >
-                <h1 className="text-4xl md:text-5xl font-black mb-6">
-                  <span className="text-4xl font-logo ml-6">Hi There!</span>
-                  <motion.span
-                    className="wave text-4xl ml-3 inline-block"
-                    role="img"
-                    aria-labelledby="wave"
-                    animate={{ rotate: [10, 30, 10] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
-                  >
-                    👋🏻
-                  </motion.span>
-                  <br />
-                  <span className="text-white font-heading sm:text-6xl">I'm </span>
-                  <span className="font-heading sm:text-6xl bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-                    Meet Savani
-                  </span>
-                  <div className="text-3xl sm:text-4xl font-heading mt-4 sm:mt-0 -mb-7 h-12">
-                    <WordListSwap
-                      words={[
-                        "UI & UX Designer",
-                        "Graphic Designer",
-                        "Creative Mind",
-                        "Visual Storyteller",
-                        "Brand Strategist",
-                        "Product Innovator",
-                        "Digital Artist",
-                        "Creative Thinker",
-                        "Design Enthusiast",
-                        "Illustrator",
-                      ]}
-                      animation="scroll-vertical"
-                      interval={2000}
-                    />
-                  </div>
-                </h1>
-              </motion.div>
+    <motion.section
+      initial={{ opacity: 0, backgroundPositionY: "0px" }}
+      animate={{ opacity: 1, backgroundPositionY: "30px" }}
+      exit={{ opacity: 0 }}
+      transition={{
+        duration: 1.2,
+        ease: "easeInOut",
+      }}
+      id="home"
+      style={{
+        backgroundImage: `url(${BG})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundAttachment: "fixed",
+      }}
+      className="min-h-screen flex items-center bg-[#0a0a0a] relative overflow-hidden"
+    >
+      <div className="absolute inset-0 backdrop-blur-md bg-black/30"></div>
 
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="text-gray-300 text-lg mb-8 font-mono leading-relaxed justify-between"
-              >
-                Crafting digital experiences that blend creativity with
-                technical excellence. With {projectStats.completedProjects}+
-                completed projects and expertise in {skills.length}+
-                technologies, let's bring your vision to life.
-              </motion.p>
-
-              {/* Buttons & Social Links */}
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.7 }}
-                className="flex flex-col sm:flex-row items-center justify-center gap-6 cursor-hover"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative group inline-block"
-                >
-                  {/* Animated background glow */}
-                  <motion.div
-                    className="absolute -inset-1  bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
-                    animate={{
-                      background: [
-                        "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
-                        "linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)",
-                        "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
-                      ],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
-
-                  {/* Floating particles effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    {[...Array(6)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute w-1 h-1 bg-white rounded-full"
-                        style={{
-                          left: `${20 + i * 15}%`,
-                          top: `${30 + (i % 2) * 40}%`,
-                        }}
-                        animate={{
-                          y: [-10, -20, -10],
-                          opacity: [0, 1, 0],
-                          scale: [0, 1, 0],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          delay: i * 0.2,
-                          ease: "easeInOut",
-                        }}
-                      />
-                    ))}
-                  </div>
-
-                  <Link
-                    to="/contact"
-                    className="relative group h-12 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 px-8 py-4 rounded-xl flex items-center gap-3 transition-all duration-300 shadow-lg hover:shadow-purple-500/50 font-semibold overflow-hidden"
-                  >
-                    {/* Shimmer effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                      animate={{
-                        x: ["-100%", "100%"],
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatDelay: 2,
-                        ease: "easeInOut",
-                      }}
-                    />
-
-                    {/* Button content */}
-                    <motion.span
-                      className="relative z-10 font-heading text-base"
-                      animate={{
-                        color: ["#ffffff", "#f0f0f0", "#ffffff"],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      Hire Me
-                    </motion.span>
-
-                    <motion.div
-                      className="relative z-10"
-                      animate={{
-                        x: [0, 5, 0],
-                        rotate: [0, 15, 0],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <ArrowRight
-                        size={20}
-                        className="group-hover:translate-x-1 transition-transform duration-300"
-                      />
-                    </motion.div>
-
-                    {/* Ripple effect on hover */}
-                    <motion.div
-                      className="absolute inset-0 bg-white/10 rounded-xl opacity-0 group-hover:opacity-100"
-                      animate={{
-                        scale: [1, 1.05, 1],
-                      }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    />
-                  </Link>
-                </motion.div>
-
-                <div className="flex gap-4">
-                  {[
-                    {
-                      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
-                      icon: Linkedin,
-                      label: "LinkedIn",
-                    },
-                    {
-                      href: "https://x.com/meetsavani07",
-                      icon: Twitter,
-                      label: "Twitter",
-                    },
-                    {
-                      href: "mailto:savanimeet11@gmail.com",
-                      icon: MailCheck,
-                      label: "Email",
-                    },
-                    {
-                      href: "https://wa.me/9824357565",
-                      icon: MessageSquareText,
-                      label: "WhatsApp",
-                    },
-                  ].map((social, index) => (
-                    <motion.a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={social.label}
-                      className="p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-xl text-gray-400 hover:text-purple-400 transition-all duration-300 
-             border border-slate-700/50 hover:border-purple-500/50 group shadow-md hover:shadow-purple-500/20"
-                      // Initial mount animation
-                      initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      // Hover + Tap animations
-                      whileHover={{
-                        scale: 1.15,
-                        y: -4,
-                        rotate: 2,
-                        boxShadow: "0px 8px 20px rgba(168, 85, 247, 0.3)",
-                        transition: {
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 15,
-                        },
-                      }}
-                      whileTap={{
-                        scale: 0.9,
-                        rotate: -2,
-                        transition: { type: "spring", stiffness: 300 },
-                      }}
-                      // Stagger-friendly delay
-                      transition={{
-                        delay: 0.8 + index * 0.1,
-                        type: "spring",
-                        stiffness: 120,
-                      }}
-                    >
-                      <motion.div
-                        whileHover={{
-                          rotate: -6,
-                          transition: { type: "spring", stiffness: 200 },
-                        }}
-                        className="flex items-center justify-center"
-                      >
-                        <social.icon size={20} />
-                      </motion.div>
-                    </motion.a>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* About Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen bg-gradient-to-br from-black flex flex-col items-center px-4 sm:px-6 lg:px-8"
-      >
-        <div className="flex flex-col items-center justify-center w-full max-w-6xl min-h-screen py-20">
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* LEFT CONTENT */}
           <motion.div
-            initial={{ x: -100, opacity: 0 }}
+            initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="w-full px-4"
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="space-y-8"
           >
+            {/* Main heading */}
             <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="text-center mb-12"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
             >
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black font-logo leading-tight mb-8">
-                LET ME{" "}
-                <span className="bg-gradient-to-r from-pink-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
-                  INTRODUCE{" "}
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-6">
+                <span className="text-[#E1E1E1] font-black font-playfair block">
+                  Building brands
                 </span>
-                MYSELF
+                <span className="text-[#E1E1E1] font-black font-playfair">
+                  to drive{" "}
+                </span>
+                <span className="text-[#E1E1E1] font-['Playfair_Display'] italic font-normal">
+                  Results
+                </span>
               </h1>
             </motion.div>
 
-            <div className="bg-slate-800/30 backdrop-blur-sm rounded-2xl mb-10 p-4 sm:p-6 lg:p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-              <div className="space-y-4 sm:space-y-6 text-gray-300 font-heading leading-relaxed text-base sm:text-lg text-justify">
-                {[
-                  "I'm a passionate graphic designer with a creative mindset and a dedication to crafting visually stunning and impactful designs. 🎨",
-                  "My expertise lies in modern design tools, particularly Adobe Creative Suite Photoshop, Illustrator, XD and Figma. I love transforming concepts into visually engaging designs that resonate with audiences.",
-                  "I have a strong foundation in typography, color-theory, and visual-storytelling, and I'm constantly refining my skills and exploring new design trends.",
-                  "My approach combines clean, minimalistic design principles with innovative design trends to create unique and memorable visuals. I'm particularly focused on user-centered design and ensuring accessibility in my work.",
-                  "Currently exploring motion graphics and animation to add dynamic elements to my design projects.",
-                  "I believe in the power of continuous creativity and staying updated with the latest design trends and tools. 💡",
-                ].map((text, index) => (
-                  <motion.p
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1 }}
-                    className="hover:text-white transition-colors duration-300 p-2 sm:p-4 rounded-lg hover:bg-slate-700/20"
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="text-gray-400 font-satoshi text-base sm:text-lg leading-relaxed max-w-2xl"
+            >
+              We merge bold strategy, compelling storytelling, and timeless
+              design to craft unforgettable brand experiences that truly
+              resonate.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+              className="flex flex-wrap gap-4 pt-4"
+            >
+              {/* Gallery Button */}
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
+                <Link
+                  to="/portfolio"
+                  className="relative group h-12 bg-black px-8 py-3 shadow-[#FFFAFA] shadow-sm rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    animate={{ x: ["-100%", "100%"] }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                      ease: "easeInOut",
+                    }}
+                  />
+
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                    My Work
+                  </motion.span>
+
+                  <motion.div
+                    className="relative z-10"
+                    animate={{ x: [0, 3, 0] }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   >
-                    {text.split(" ").map((word, wordIndex) => {
-                      const isHighlight = [
-                        "Photoshop",
-                        "Illustrator",
-                        "XD",
-                        "Figma",
-                        "CSS3",
-                        "typography",
-                        "color-theory",
-                        "visual-storytelling",
-                      ].includes(word.replace(",", "").replace(".", ""));
-                      return (
-                        <span
-                          key={wordIndex}
-                          className={
-                            isHighlight ? "text-purple-400 font-semibold" : ""
-                          }
-                        >
-                          {word}{" "}
-                        </span>
-                      );
-                    })}
-                  </motion.p>
-                ))}
+                    <Monitor size={16} className="text-[#E1E1E1]" />
+                  </motion.div>
+                </Link>
+              </motion.div>
+
+              {/* Hire Me Button */}
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
+                <Link
+                  to="/portfolio"
+                  className="relative group h-12 bg-black px-8 py-3 shadow-[#FFFAFA] shadow-sm rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    animate={{ x: ["-100%", "100%"] }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                      ease: "easeInOut",
+                    }}
+                  />
+
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                    Let's Talk
+                  </motion.span>
+
+                  <motion.div
+                    className="relative z-10"
+                    animate={{ x: [0, 3, 0] }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <ArrowRight size={16} className="text-[#E1E1E1]" />
+                  </motion.div>
+                </Link>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT CONTENT - Signature Style Cards */}
+          <motion.div
+            initial={{ x: 50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="relative flex flex-col gap-6 sm:mt-10"
+          >
+            {/* Main Signature Card */}
+            <motion.div
+              initial={{ rotate: -2, scale: 0.95 }}
+              animate={{ rotate: 0, scale: 1 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+              className="relative bg-gradient-to-br from-[#0f0f0f] to-[#0f0f0f] rounded-3xl p-8 border border-white/10 shadow-2xl overflow-hidden group"
+            >
+              {/* Decorative corner accents */}
+              <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-white/20 rounded-tl-3xl"></div>
+              <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-white/20 rounded-br-3xl"></div>
+
+              {/* Signature heading */}
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="relative z-10 mb-6"
+              >
+                <h3 className="text-sm font-inter tracking-[0.3em] text-gray-400 mb-2">
+                  CREATIVE MIND
+                </h3>
+                <div className="relative">
+                  <h2 className="text-4xl sm:text-5xl font-['Great_Vibes'] text-[#E1E1E1] leading-tight">
+                    Meet Savani
+                  </h2>
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: "100%" }}
+                    transition={{ delay: 1.2, duration: 0.8 }}
+                    className="h-[2px] bg-gradient-to-r from-white/60 via-white/20 to-transparent mt-2"
+                  />
+                </div>
+              </motion.div>
+
+              {/* Role badges */}
+              <div className="relative z-10 flex flex-wrap gap-2 mb-6">
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 1, type: "spring" }}
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                >
+                  Designer
+                </motion.span>
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 1.1, type: "spring" }}
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                >
+                  Developer
+                </motion.span>
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 1.2, type: "spring" }}
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                >
+                  Creator
+                </motion.span>
               </div>
+
+              {/* Stats */}
+              <div className="relative z-10 grid grid-cols-3 gap-4 ">
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.3 }}
+                  className="text-center"
+                >
+                  <div className="text-2xl font-black text-white mb-1">8+</div>
+                  <div className="text-xs text-gray-400">Projects</div>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.4 }}
+                  className="text-center border-x border-white/10"
+                >
+                  <div className="text-2xl font-black text-white mb-1">2+</div>
+                  <div className="text-xs text-gray-400">Years</div>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.5 }}
+                  className="text-center"
+                >
+                  <div className="text-2xl font-black text-white mb-1">
+                    100%
+                  </div>
+                  <div className="text-xs text-gray-400">Passion</div>
+                </motion.div>
+              </div>
+
+              {/* Animated gradient overlay */}
+              <motion.div
+                animate={{
+                  background: [
+                    "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
+                    "radial-gradient(circle at 80% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
+                    "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
+                  ],
+                }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 pointer-events-none"
+              />
+            </motion.div>
+
+            {/* Secondary Info Cards */}
+            <div className="grid grid-cols-2 gap-4">
+              {/* Location card */}
+              <motion.div
+                initial={{ rotate: -3, opacity: 0 }}
+                animate={{ rotate: -2, opacity: 1 }}
+                whileHover={{ rotate: 0, scale: 1.05 }}
+                transition={{ delay: 0.7 }}
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-lg"
+              >
+                <div className="text-xl mb-2">📍</div>
+                <div className="text-xs text-gray-400 mb-1">Based in</div>
+                <div className="text-sm font-semibold text-white">
+                  Surat, IN
+                </div>
+              </motion.div>
+
+              {/* Status card */}
+              <motion.div
+                initial={{ rotate: 3, opacity: 0 }}
+                animate={{ rotate: 2, opacity: 1 }}
+                whileHover={{ rotate: 0, scale: 1.05 }}
+                transition={{ delay: 0.8 }}
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-lg"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <motion.div
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="w-2 h-2 bg-green-500 rounded-full"
+                  />
+                  <span className="text-xl">💼</span>
+                </div>
+                <div className="text-xs text-gray-400 mb-1">Status</div>
+                <div className="text-sm font-semibold text-white">
+                  Available
+                </div>
+              </motion.div>
             </div>
+
+            {/* Handwritten signature */}
+            {/* <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1.6, duration: 1 }}
+              className="relative flex justify-end pr-4"
+            >
+              <div className="text-right">
+                <motion.div
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ delay: 1.8, duration: 2, ease: "easeInOut" }}
+                  className="text-3xl font-['Pacifico'] text-white/60 italic"
+                >
+                  - Meet Savani
+                </motion.div>
+              </div>
+            </motion.div> */}
           </motion.div>
         </div>
-      </motion.div>
-    </>
+      </div>
+    </motion.section>
   );
 };
 

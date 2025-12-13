@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState }  from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -16,120 +16,119 @@ import {
   MessageCircle,
   FileText,
   Zap,
-} from 'lucide-react';
+} from "lucide-react";
 
 const Contact = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState('');
+  const [selectedService, setSelectedService] = useState("");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const serviceOptions = [
     {
-      value: 'x Development',
-      label: 'Web Development',
+      value: "x Development",
+      label: "Web Development",
       icon: <Globe size={18} />,
-      description: 'Full-stack web applications',
-      color: 'from-blue-500 to-cyan-500',
+      description: "Full-stack web applications",
+      color: "from-blue-500 to-cyan-500",
     },
     {
-      value: 'UI/UX Design',
-      label: 'UI/UX Design',
+      value: "UI/UX Design",
+      label: "UI/UX Design",
       icon: <Palette size={18} />,
-      description: 'User interface & experience design',
-      color: 'from-pink-500 to-rose-500',
+      description: "User interface & experience design",
+      color: "from-pink-500 to-rose-500",
     },
     {
-      value: 'Frontend Development',
-      label: 'Frontend Development',
+      value: "Frontend Development",
+      label: "Frontend Development",
       icon: <Code size={18} />,
-      description: 'React, Vue, modern frameworks',
-      color: 'from-purple-500 to-indigo-500',
+      description: "React, Vue, modern frameworks",
+      color: "from-purple-500 to-indigo-500",
     },
     {
-      value: 'Freelance Consultation',
-      label: 'Freelance Consultation',
+      value: "Freelance Consultation",
+      label: "Freelance Consultation",
       icon: <MessageCircle size={18} />,
-      description: 'Technical advice & planning',
-      color: 'from-green-500 to-emerald-500',
+      description: "Technical advice & planning",
+      color: "from-green-500 to-emerald-500",
     },
     {
-      value: 'Long-term Contract',
-      label: 'Long-term Contract',
+      value: "Long-term Contract",
+      label: "Long-term Contract",
       icon: <FileText size={18} />,
-      description: '3+ months engagement',
-      color: 'from-yellow-500 to-orange-500',
+      description: "3+ months engagement",
+      color: "from-yellow-500 to-orange-500",
     },
     {
-      value: 'Short-term Project',
-      label: 'Short-term Project',
+      value: "Short-term Project",
+      label: "Short-term Project",
       icon: <Zap size={18} />,
-      description: '1-12 weeks delivery',
-      color: 'from-red-500 to-pink-500',
+      description: "1-12 weeks delivery",
+      color: "from-red-500 to-pink-500",
     },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
     if (!agreedToTerms) {
       e.preventDefault();
-      alert('Please agree to the Terms of Service and Privacy Policy before sending your message.');
+      alert(
+        "Please agree to the Terms of Service and Privacy Policy before sending your message."
+      );
       return;
     }
     // Form will submit normally if checkbox is checked
   };
 
   const handlePhoneClick = () => {
-    window.location.href = 'https://wa.me/9824357565';
+    window.location.href = "http://meet-savani.netlify.app/";
   };
 
   const handleEmailClick = () => {
-    window.location.href = '';
+    window.location.href = "http://meet-savani.netlify.app/";
   };
 
   const handleLinkedinClick = () => {
-    window.open('https://www.linkedin.com/in/meet-savani-30088931b/', '_blank');
+    window.open("http://meet-savani.netlify.app/", "_blank");
   };
 
   const handleCallClick = () => {
-    window.location.href = 'tel:+919824357565';
+    window.location.href = "http://meet-savani.netlify.app/";
   };
 
   const contactMethods = [
     {
       icon: <Mail size={24} />,
-      title: 'Email',
-      description: 'Send me an email',
+      title: "Email",
+      description: "Send me an email",
       action: handleEmailClick,
-      color: 'from-blue-500 to-cyan-500',
-      // detail: 'savanimeet11@gmail.com',
+      color: "from-blue-500 to-cyan-500",
     },
     {
       icon: <MessageSquareText size={24} />,
-      title: 'WhatsApp',
-      description: 'Chat on WhatsApp',
+      title: "WhatsApp",
+      description: "Chat on WhatsApp",
       action: handlePhoneClick,
-      color: 'from-green-500 to-emerald-500',
-      // detail: '+91 98243 57565',
+      color: "from-green-500 to-emerald-500",
     },
     {
       icon: <Phone size={24} />,
-      title: 'Call',
-      description: 'Give me a call',
+      title: "Call",
+      description: "Give me a call",
       action: handleCallClick,
-      color: 'from-purple-500 to-indigo-500',
-      // detail: '+91 98243 57565',
+      color: "from-purple-500 to-indigo-500",
     },
     {
       icon: <Linkedin size={24} />,
-      title: 'LinkedIn',
-      description: 'Connect professionally',
+      title: "LinkedIn",
+      description: "Connect professionally",
       action: handleLinkedinClick,
-      color: 'from-blue-600 to-blue-700',
-      // detail: 'meet-savani-30088931b',
+      color: "from-blue-600 to-blue-700",
     },
   ];
 
   return (
-    <motion.div
+    <motion.section
+      id="contact"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -388,9 +387,9 @@ const Contact = () => {
                       opacity: isDropdownOpen ? 1 : 0,
                       y: isDropdownOpen ? 0 : -10,
                       scale: isDropdownOpen ? 1 : 0.95,
-                      pointerEvents: isDropdownOpen ? 'auto' : 'none',
+                      pointerEvents: isDropdownOpen ? "auto" : "none",
                     }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
                     className="absolute top-full left-0 right-0 mt-2 bg-slate-800/95 backdrop-blur-md border border-slate-700/50 rounded-xl shadow-2xl z-50 overflow-hidden"
                   >
                     <div className="p-2 space-y-1 max-h-72 overflow-y-auto custom-scrollbar">
@@ -409,8 +408,8 @@ const Contact = () => {
                           }}
                           className={`w-full p-3 rounded-lg text-left transition-all duration-300 group border border-transparent hover:border-purple-500/50 ${
                             selectedService === option.value
-                              ? 'bg-purple-600/20 border-purple-500/50'
-                              : 'hover:bg-slate-700/50'
+                              ? "bg-purple-600/20 border-purple-500/50"
+                              : "hover:bg-slate-700/50"
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -423,8 +422,8 @@ const Contact = () => {
                               <div
                                 className={`font-medium transition-colors duration-300 ${
                                   selectedService === option.value
-                                    ? 'text-purple-400'
-                                    : 'text-white group-hover:text-purple-400'
+                                    ? "text-purple-400"
+                                    : "text-white group-hover:text-purple-400"
                                 }`}
                               >
                                 {option.label}
@@ -453,13 +452,13 @@ const Contact = () => {
                         whileHover={{ x: 5, scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => {
-                          setSelectedService('Other');
+                          setSelectedService("Other");
                           setIsDropdownOpen(false);
                         }}
                         className={`w-full p-3 rounded-lg text-left transition-all duration-300 group border border-transparent hover:border-purple-500/50 ${
-                          selectedService === 'Other'
-                            ? 'bg-purple-600/20 border-purple-500/50'
-                            : 'hover:bg-slate-700/50'
+                          selectedService === "Other"
+                            ? "bg-purple-600/20 border-purple-500/50"
+                            : "hover:bg-slate-700/50"
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -469,9 +468,9 @@ const Contact = () => {
                           <div className="flex-1">
                             <div
                               className={`font-medium transition-colors duration-300 ${
-                                selectedService === 'Other'
-                                  ? 'text-purple-400'
-                                  : 'text-white group-hover:text-purple-400'
+                                selectedService === "Other"
+                                  ? "text-purple-400"
+                                  : "text-white group-hover:text-purple-400"
                               }`}
                             >
                               Other
@@ -480,7 +479,7 @@ const Contact = () => {
                               Custom requirements or discussion
                             </div>
                           </div>
-                          {selectedService === 'Other' && (
+                          {selectedService === "Other" && (
                             <motion.div
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
@@ -516,7 +515,7 @@ const Contact = () => {
                 <h4 className="text-lg font-semibold text-purple-400 mb-4">
                   Agreement Required
                 </h4>
-                
+
                 <motion.label
                   whileHover={{ x: 5 }}
                   className="flex items-start gap-3 cursor-pointer group"
@@ -530,7 +529,7 @@ const Contact = () => {
                     name="AgreementOK"
                   />
                   <span className="text-sm text-gray-300 group-hover:text-white transition-colors duration-300">
-                    I agree to the{' '}
+                    I agree to the{" "}
                     <Link
                       to="/terms"
                       className="text-purple-400 hover:text-purple-300 underline transition-colors duration-300"
@@ -538,8 +537,8 @@ const Contact = () => {
                       rel="noopener noreferrer"
                     >
                       Terms of Service
-                    </Link>
-                    {' '}and{' '}
+                    </Link>{" "}
+                    and{" "}
                     <Link
                       to="/privacy"
                       className="text-purple-400 hover:text-purple-300 underline transition-colors duration-300"
@@ -548,14 +547,16 @@ const Contact = () => {
                     >
                       Privacy Policy
                     </Link>
-                    , and consent to the collection and use of my information for project communication.
+                    , and consent to the collection and use of my information
+                    for project communication.
                   </span>
                 </motion.label>
 
                 <div className="mt-4 p-3 bg-slate-800/50 rounded-lg border border-slate-600/30">
                   <p className="text-xs text-gray-400">
-                    <span className="text-purple-400">📋 Note:</span> Agreement is required to send your message. 
-                    Your information will be used solely for project communication and service delivery.
+                    <span className="text-purple-400">📋 Note:</span> Agreement
+                    is required to send your message. Your information will be
+                    used solely for project communication and service delivery.
                   </p>
                 </div>
               </motion.div>
@@ -570,15 +571,15 @@ const Contact = () => {
                   className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                   animate={{
                     background: [
-                      'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
-                      'linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)',
-                      'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
+                      "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
+                      "linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)",
+                      "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
                     ],
                   }}
                   transition={{
                     duration: 3,
                     repeat: Infinity,
-                    ease: 'linear',
+                    ease: "linear",
                   }}
                 />
 
@@ -601,7 +602,7 @@ const Contact = () => {
                         duration: 2,
                         repeat: Infinity,
                         delay: i * 0.2,
-                        ease: 'easeInOut',
+                        ease: "easeInOut",
                       }}
                     />
                   ))}
@@ -612,8 +613,8 @@ const Contact = () => {
                   disabled={!agreedToTerms}
                   className={`relative w-full px-6 py-4 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg font-semibold overflow-hidden ${
                     agreedToTerms
-                      ? 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white hover:shadow-purple-500/25 cursor-pointer'
-                      : 'bg-slate-600 text-slate-400 cursor-not-allowed'
+                      ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white hover:shadow-purple-500/25 cursor-pointer"
+                      : "bg-slate-600 text-slate-400 cursor-not-allowed"
                   }`}
                 >
                   {/* Shimmer effect */}
@@ -621,13 +622,13 @@ const Contact = () => {
                     <motion.div
                       className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                       animate={{
-                        x: ['-100%', '100%'],
+                        x: ["-100%", "100%"],
                       }}
                       transition={{
                         duration: 1.5,
                         repeat: Infinity,
                         repeatDelay: 2,
-                        ease: 'easeInOut',
+                        ease: "easeInOut",
                       }}
                     />
                   )}
@@ -638,7 +639,7 @@ const Contact = () => {
                     animate={
                       agreedToTerms
                         ? {
-                            color: ['#ffffff', '#f0f0f0', '#ffffff'],
+                            color: ["#ffffff", "#f0f0f0", "#ffffff"],
                           }
                         : {}
                     }
@@ -647,12 +648,12 @@ const Contact = () => {
                         ? {
                             duration: 2,
                             repeat: Infinity,
-                            ease: 'easeInOut',
+                            ease: "easeInOut",
                           }
                         : {}
                     }
                   >
-                    {agreedToTerms ? 'Send Message' : 'Please Agree to Terms'}
+                    {agreedToTerms ? "Send Message" : "Please Agree to Terms"}
                   </motion.span>
 
                   <motion.div
@@ -670,7 +671,7 @@ const Contact = () => {
                         ? {
                             duration: 2,
                             repeat: Infinity,
-                            ease: 'easeInOut',
+                            ease: "easeInOut",
                           }
                         : {}
                     }
@@ -679,8 +680,8 @@ const Contact = () => {
                       size={20}
                       className={
                         agreedToTerms
-                          ? 'group-hover:translate-x-1 transition-transform duration-300'
-                          : ''
+                          ? "group-hover:translate-x-1 transition-transform duration-300"
+                          : ""
                       }
                     />
                   </motion.div>
@@ -695,7 +696,7 @@ const Contact = () => {
                       transition={{
                         duration: 1,
                         repeat: Infinity,
-                        ease: 'easeInOut',
+                        ease: "easeInOut",
                       }}
                     />
                   )}
@@ -705,7 +706,7 @@ const Contact = () => {
           </motion.div>
         </div>
       </div>
-    </motion.div>
+    </motion.section>
   );
 };
 

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { getProjectStats, getRecentProjects } from '../constants/gallery';
+import { getProjectStats, getRecentProjects } from '../constants/portfolio';
 
 export const useProjectStats = () => {
   const stats = useMemo(() => {

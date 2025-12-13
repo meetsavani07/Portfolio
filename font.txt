@@ -1,26 +1,14 @@
-| **Page**    | **Element**                             | **Font Class (Tailwind)** | **Actual Font**  |
-| ----------- | --------------------------------------- | ------------------------- | ---------------- |
-| **Home**    | Hero Title                              | `font-logo`               | Transcity        |
-|             | Section Headings                        | `font-heading`            | Playfair Display |
-|             | Subheading / Tagline                    | `font-project`            | Satoshi          |
-|             | Paragraph + Buttons                     | `font-body`               | Inter            |
-| **About**   | Page Title                              | `font-heading`            | Playfair Display |
-|             | Subtitles (Skills, Journey, Experience) | `font-project`            | Satoshi          |
-|             | Long Paragraphs / Story                 | `font-body`               | Inter            |
-|             | Highlight Quotes                        | `font-client`             | Crimson Pro      |
-| **Service** | Section Title                           | `font-heading`            | Playfair Display |
-|             | Service Titles                          | `font-project`            | Satoshi          |
-|             | Descriptions                            | `font-body`               | Inter            |
-|             | Pricing Notes / Small Highlights        | `font-client`             | Crimson Pro      |
-| **Gallery** | Page Title                              | `font-heading`            | Playfair Display |
-|             | Image Titles / Tags                     | `font-project`            | Satoshi          |
-|             | Captions                                | `font-body`               | Inter            |
-|             | Special Highlights                      | `font-client`             | Crimson Pro      |
-| **Review**  | Section Title                           | `font-heading`            | Playfair Display |
-|             | Client Names                            | `font-client`             | Crimson Pro      |
-|             | Review Text                             | `font-body`               | Inter            |
-|             | Star Ratings / Short Titles             | `font-project`            | Satoshi          |
-| **Contact** | Page Title                              | `font-heading`            | Playfair Display |
-|             | Form Labels                             | `font-body`               | Inter            |
-|             | CTA Buttons                             | `font-project`            | Satoshi          |
-|             | Footer Note                             | `font-client`             | Crimson Pro      |
+*****   White   *****
+#ffffff   | 
+#f6f6f6   | 
+#ececec   | 
+#e1e1e1   | 	
+#d0d0d0   | 	
+
+
+*****   Black   *****
+#4d4d4d   | #0e0e0e
+#3c3c3c   | #121212
+#1e1e1e   | 
+#111111   | 
+#000000   | 

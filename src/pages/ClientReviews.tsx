@@ -1,7 +1,7 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { clients, getClientStats } from "../constants/clients";
-import { Star } from "lucide-react";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { clients, getClientStats } from '../constants/clients';
+import { Star } from 'lucide-react';
 
 const ClientReviews: React.FC = () => {
   const clientStats = getClientStats();
@@ -12,7 +12,14 @@ const ClientReviews: React.FC = () => {
   return (
     <>
       {/* Hero Section */}
-      <motion.div
+      <motion.section
+      id="reviews"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="bg-gradient-to-br from-black to-gray-900 min-h-screen"
+      >
+        <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -228,6 +235,7 @@ const ClientReviews: React.FC = () => {
           ))}
         </div>
       </motion.div>
+      </motion.section>
     </>
   );
 };

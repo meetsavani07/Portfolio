@@ -1,13 +1,13 @@
-import react from '../assets/icon/react.png';
-import js from '../assets/icon/javascript.png';
-import ts from '../assets/icon/typescript.png';
-import nodejs from '../assets/icon/nodejs.png';
-import UIUX from '../assets/icon/figma.png';
-import materialui from '../assets/icon/material-ui.png';
-import restAPI from '../assets/icon/rest-api.png';
-import supabase from '../assets/icon/supabase.png';
-import tailwind from '../assets/icon/tailwind.png';
-import wix from '../assets/icon/wix.png';
+import react from '../assets/images/react.png';
+import js from '../assets/images/javascript.png';
+import ts from '../assets/images/typescript.png';
+import nodejs from '../assets/images/nodejs.png';
+import UIUX from '../assets/images/figma.png';
+import materialui from '../assets/images/material-ui.png';
+import restAPI from '../assets/images/rest-api.png';
+import supabase from '../assets/images/supabase.png';
+import tailwind from '../assets/images/tailwind.png';
+import wix from '../assets/images/wix.png';
 
 export const skills = [
   { name: 'JavaScript', icon: js, color: 'from-yellow-400 to-yellow-600' },
@@ -60,7 +60,7 @@ export const education = [
     school: 'Bhagawan Mahavir University',
     period: '2022 - 2025',
     description: 'Major in Computer Application with focus on modern web technologies.',
-    gpa: '8.3/10',
+    gpa: '3.3',
     courses: ['Data Structures', 'Web Development', 'Database Management', 'Ui/UX Design'],
   },
 ];

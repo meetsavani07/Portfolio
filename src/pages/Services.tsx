@@ -22,124 +22,106 @@ const Services = () => {
   const services = [
     {
       icon: <PenTool size={28} />,
-      stages: 'Learning Complete',
-      title: 'UI/UX Design',
+      stages: "Learning Complete",
+      title: "Brand Identity Design",
       description:
-        'Beautiful and intuitive user interfaces that enhance user experience and drive engagement.',
+        "Creating memorable and cohesive brand identities that communicate your brand’s personality and values.",
       technologies: [
-        'Figma',
-        'Adobe XD',
-        'WIX',
-        'Sketch',
-        'Prototyping',
-        'User Research',
+        "Logo Design",
+        "Brand Guidelines",
+        "Color Theory",
+        "Typography",
+        "Visual Identity Systems",
       ],
-      color: 'from-pink-500 to-rose-500',
+      color: "from-pink-500 to-rose-500",
     },
     {
       icon: <Layout size={28} />,
-      stages: 'Learning Complete',
-      title: 'Frontend Development',
+      stages: "Learning Complete",
+      title: "Graphic & Print Design",
       description:
-        'Modern and responsive frontend implementations with latest frameworks and best practices.',
+        "High-quality print and digital designs that deliver clear messages and reflect your brand professionally.",
       technologies: [
-        'React.js',
-        'Vue.js',
-        'Tailwind CSS',
-        'Material-UI',
-        'Framer Motion',
-        'Tailwind UI',
-        'Bootstrap',
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Canva",
+        "Brochure Design",
+        "Business Cards",
+        "Posters",
+        "Flyers",
       ],
-      color: 'from-blue-500 to-cyan-500',
+      color: "from-blue-500 to-cyan-500",
     },
     {
       icon: <Database size={28} />,
-      stages: 'Learning in Progress',
-      title: 'Backend Development',
+      stages: "Learning in Progress",
+      title: "Illustration & Digital Art",
       description:
-        'Robust and scalable server-side solutions for your applications with modern architecture.',
+        "Custom illustrations and digital artwork tailored to your brand, project, or creative vision.",
       technologies: [
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'Supabase',
-        'PostgreSQL',
-        'REST APIs',
-        'GraphQL',
+        "Procreate",
+        "Adobe Fresco",
+        "Vector Illustration",
+        "Character Design",
+        "Digital Painting",
       ],
-      color: 'from-green-500 to-emerald-500',
+      color: "from-green-500 to-emerald-500",
     },
     {
       icon: <Globe size={28} />,
-      stages: 'Learning in Progress',
-      title: 'Web Development',
+      stages: "Learning in Progress",
+      title: "Social Media Design",
       description:
-        'Custom websites built with modern technologies, SEO optimization, and performance focus.',
+        "Eye-catching social media graphics optimized for engagement, branding, and content consistency.",
       technologies: [
-        'HTML5',
-        'CSS3',
-        'JavaScript',
-        'TypeScript',
-        'React.js',
-        'Next.js',
-        'Vite',
-        'Webpack',
+        "Instagram Templates",
+        "Facebook Ads",
+        "YouTube Thumbnails",
+        "Content Layout Design",
+        "Brand Assets",
       ],
-      color: 'from-purple-500 to-indigo-500',
+      color: "from-purple-500 to-indigo-500",
     },
     {
       icon: <Settings size={28} />,
-      stages: 'Starting Soon',
-      title: 'Technical Consulting',
+      stages: "Starting Soon",
+      title: "Creative Consulting",
       description:
-        'Expert advice on technology stack, architecture decisions, and project optimization.',
+        "Professional guidance on visual strategy, brand enhancement, and design workflows.",
       technologies: [
-        'Code Fixing',
-        'Code Review',
-        'Design Strategy',
-        'Performance Optimization',
+        "Brand Strategy",
+        "Design Direction",
+        "Creative Review",
+        "Visual Communication",
       ],
-      color: 'from-yellow-500 to-orange-500',
+      color: "from-yellow-500 to-orange-500",
     },
   ];
 
-  const getStageColor = (stage: string) => {
-    switch (stage) {
-      case 'Learning Complete':
-        return 'bg-green-500/20 text-green-400 border-green-500/30';
-      case 'Learning in Progress':
-        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
-      case 'Starting Soon':
-        return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-      default:
-        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
-    }
-  };
-
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      id="services"
       className="min-h-screen pt-16 bg-gradient-to-br from-black"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
-        <motion.div
+        <motion.section
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.2 }}
           className="text-center mb-20"
         >
           <div className="relative inline-block mb-6">
-            <h2 className="text-5xl font-black bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-              Services
+            <h2 className="text-4xl sm:text-6xl font-black font-logo sm:tracking-wide bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+              SERVICES
             </h2>
             <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
           </div>
 
-          <p className="text-gray-300 max-w-3xl mx-auto text-lg font-mono leading-relaxed mb-6">
+          <p className="text-gray-300 max-w-3xl mx-auto text-lg font-heading leading-relaxed mb-6">
             Comprehensive solutions tailored to your needs. From concept to
             deployment, I deliver quality results that exceed expectations.
           </p>
@@ -150,12 +132,12 @@ const Services = () => {
             transition={{ delay: 0.4 }}
             className="inline-flex items-center gap-2 bg-slate-800/50 px-6 py-3 rounded-full border border-purple-500/30"
           >
-            <span className="text-purple-400 text-sm font-medium">💡</span>
-            <span className="text-purple-400 text-sm font-medium">
+            <span className="text-purple-400 text-base font-medium">💡</span>
+            <span className="text-purple-400 text-base font-medium font-times">
               Click on any card to explore technologies
             </span>
           </motion.div>
-        </motion.div>
+        </motion.section>
 
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -168,24 +150,24 @@ const Services = () => {
               whileHover={{ scale: 1.02, y: -5 }}
               className="relative h-[420px] cursor-pointer group"
               onClick={() => toggleCard(index)}
-              style={{ perspective: '1000px' }}
+              style={{ perspective: "1000px" }}
             >
               <motion.div
                 className="w-full h-full relative"
                 initial={false}
                 animate={{ rotateY: flippedCards.includes(index) ? 180 : 0 }}
-                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
                 style={{
-                  transformStyle: 'preserve-3d',
-                  transformOrigin: 'center center',
+                  transformStyle: "preserve-3d",
+                  transformOrigin: "center center",
                 }}
               >
                 {/* Front of card */}
                 <div
                   className="absolute w-full h-full bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700/50 hover:border-purple-500/50 transition-all duration-300 flex flex-col"
                   style={{
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
                   }}
                 >
                   {/* Gradient overlay */}
@@ -199,14 +181,6 @@ const Services = () => {
                     >
                       {service.icon}
                     </div>
-
-                    <span
-                      className={`text-xs px-3 py-2 rounded-full border transition-all duration-300 font-medium ${getStageColor(
-                        service.stages
-                      )}`}
-                    >
-                      {service.stages}
-                    </span>
                   </div>
 
                   <h3 className="text-2xl font-bold mb-4 group-hover:text-purple-400 transition-colors duration-300 relative z-10">
@@ -219,7 +193,9 @@ const Services = () => {
 
                   <div className="mt-6 pt-4 border-t border-slate-700/50 relative z-10">
                     <div className="flex items-center justify-between text-sm text-purple-400">
-                      <span className="font-medium">View Technologies</span>
+                      <span className="font-medium font-project">
+                        View Technologies
+                      </span>
                       <motion.span
                         animate={{ x: [0, 5, 0] }}
                         transition={{ repeat: Infinity, duration: 1.5 }}
@@ -235,9 +211,9 @@ const Services = () => {
                 <div
                   className="absolute w-full h-full bg-slate-800/50 backdrop-blur-sm p-6 rounded-2xl border border-slate-700/50 hover:border-purple-500/50 transition-colors flex flex-col"
                   style={{
-                    backfaceVisibility: 'hidden',
-                    WebkitBackfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg)',
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
                   }}
                 >
                   {/* Gradient overlay */}
@@ -261,9 +237,9 @@ const Services = () => {
                     <div
                       className="h-full overflow-y-auto pr-2"
                       style={{
-                        scrollbarWidth: 'thin',
+                        scrollbarWidth: "thin",
                         scrollbarColor:
-                          'rgba(139, 92, 246, 0.3) rgba(15, 23, 42, 0.5)',
+                          "rgba(139, 92, 246, 0.3) rgba(15, 23, 42, 0.5)",
                       }}
                     >
                       <div className="space-y-3">
@@ -331,15 +307,15 @@ const Services = () => {
                 className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
                 animate={{
                   background: [
-                    'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
-                    'linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)',
-                    'linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)',
+                    "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
+                    "linear-gradient(45deg, #ec4899, #8b5cf6, #ec4899)",
+                    "linear-gradient(45deg, #8b5cf6, #ec4899, #8b5cf6)",
                   ],
                 }}
                 transition={{
                   duration: 3,
                   repeat: Infinity,
-                  ease: 'linear',
+                  ease: "linear",
                 }}
               />
 
@@ -362,7 +338,7 @@ const Services = () => {
                       duration: 2,
                       repeat: Infinity,
                       delay: i * 0.2,
-                      ease: 'easeInOut',
+                      ease: "easeInOut",
                     }}
                   />
                 ))}
@@ -376,13 +352,13 @@ const Services = () => {
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                   animate={{
-                    x: ['-100%', '100%'],
+                    x: ["-100%", "100%"],
                   }}
                   transition={{
                     duration: 1.5,
                     repeat: Infinity,
                     repeatDelay: 2,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                   }}
                 />
 
@@ -390,12 +366,12 @@ const Services = () => {
                 <motion.span
                   className="relative z-10"
                   animate={{
-                    color: ['#ffffff', '#f0f0f0', '#ffffff'],
+                    color: ["#ffffff", "#f0f0f0", "#ffffff"],
                   }}
                   transition={{
                     duration: 2,
                     repeat: Infinity,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                   }}
                 >
                   Get in touch
@@ -410,7 +386,7 @@ const Services = () => {
                   transition={{
                     duration: 2,
                     repeat: Infinity,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                   }}
                 >
                   <ArrowRight
@@ -428,7 +404,7 @@ const Services = () => {
                   transition={{
                     duration: 1,
                     repeat: Infinity,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                   }}
                 />
               </Link>
@@ -456,7 +432,7 @@ const Services = () => {
           background-color: rgba(139, 92, 246, 0.5);
         }
       `}</style>
-    </motion.div>
+    </motion.section>
   );
 };
 

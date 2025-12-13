@@ -18,7 +18,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import { skills, experience, education, certifications, personalInfo } from '../constants/journey';
-import myresume from '../assets/meet_resume.pdf';
+import myresume from '../assets/pdf/meet_resume.pdf';
 
 
 const MyJourney = () => {
@@ -43,7 +43,8 @@ const MyJourney = () => {
   };
 
   return (
-    <motion.div
+    <motion.section
+      id='myjourney'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -1059,8 +1060,8 @@ const MyJourney = () => {
           </motion.div>
         </motion.div>
       )}
-    </motion.div>
+    </motion.section>
   );
 };
 
-export default MyJourney;
+export default MyJourney; 
