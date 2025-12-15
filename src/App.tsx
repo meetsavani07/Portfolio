@@ -12,7 +12,6 @@ import ClientReviews from './pages/ClientReviews';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from "framer-motion";
-import TargetCursor from './components/TargetCursor';
 // import TargetCursor from './components/TargetCursor';
 
 // import AntiScreenshot from "./components/AntiScreenshot";
@@ -38,12 +37,7 @@ function App() {
   }, [isLoading]);
 
   return (
-    <>
-    <TargetCursor
-        spinDuration={10}
-        hideDefaultCursor={true}
-        parallaxOn={true}
-      />  
+    <>  
       {/* <AntiScreenshot> */}
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 

@@ -209,7 +209,7 @@ const Services = () => {
                            bg-[#0f0f0f] border border-white/10
                            rounded-2xl shadow-inner shadow-white/5
                            hover:bg-white/5 transition-colors
-                           whitespace-nowrap cursor-target"
+                           whitespace-nowrap"
               >
                 <item.icon size={18} className="text-white/80" />
                 <span className="text-sm font-medium text-gray-300">
@@ -243,7 +243,7 @@ const Services = () => {
                            bg-[#0f0f0f] border border-white/10
                            rounded-2xl shadow-inner shadow-white/5
                            hover:bg-white/5 transition-colors
-                           whitespace-nowrap cursor-target"
+                           whitespace-nowrap"
               >
                 <item.icon size={18} className="text-white/80" />
                 <span className="text-sm font-medium text-gray-300">
