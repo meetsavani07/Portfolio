@@ -77,7 +77,7 @@ const Home: React.FC = () => {
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
+                className="cursor-target relative group inline-block"
               >
                 <Link
                   to="/portfolio"
@@ -116,7 +116,7 @@ const Home: React.FC = () => {
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
+                className="cursor-target relative group inline-block"
               >
                 <Link
                   to="/portfolio"

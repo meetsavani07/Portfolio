@@ -1,191 +1,285 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { Monitor, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import BG from "../assets/Background/Home.jpeg";
-import avatar from "../assets/avatar/home-main.svg";
+import {
+  Layout,
+  DraftingCompass,
+  Framer,
+  SplinePointer,
+  Figma,
+  Palette,
+  FileText,
+  Lightbulb,
+  Zap,
+} from "lucide-react";
 
-const Home: React.FC = () => {
+const Services = () => {
+  const services = [
+    {
+      icon: <Layout />,
+      title: "Website Design",
+      description:
+        "Designing breathtaking, user-centric websites that boost engagement, conversions, and growth, perfectly aligned with your brand.",
+    },
+    {
+      icon: <DraftingCompass />,
+      title: "Logo Design & Branding",
+      description:
+        "Crafting distinctive, scalable, and impactful logos that embody your brand's identity and vision.",
+    },
+    {
+      icon: <Framer />,
+      title: "Framer Design",
+      description:
+        "Bringing ideas to life with interactive, user-centered Framer designs that simplify complexity and elevate user experience.",
+    },
+    {
+      icon: <SplinePointer />,
+      title: "Graphic Design",
+      description:
+        "Crafting bold, engaging, and versatile graphic designs that elevate your brand and captivate your audience.",
+    },
+  ];
+
+  const keywords = [
+    { label: "Website Design", icon: <Layout size={20} /> },
+    { label: "Logo Design", icon: <DraftingCompass size={20} /> },
+    { label: "Branding", icon: <Zap size={20} /> },
+    { label: "Graphic Design", icon: <Palette size={20} /> },
+    { label: "Figma Design", icon: <Figma size={20} /> },
+    { label: "Framer Design", icon: <Framer size={20} /> },
+    { label: "Landing Page", icon: <Layout size={20} /> },
+    { label: "Posters", icon: <FileText size={20} /> },
+    { label: "Flyer", icon: <Lightbulb size={20} /> },
+  ];
+
   return (
     <motion.section
-      initial={{ opacity: 0, backgroundPositionY: "0px" }}
-      animate={{ opacity: 1, backgroundPositionY: "30px" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{
-        duration: 1.2,
-        ease: "easeInOut",
-      }}
-      id="home"
-      style={{
-        backgroundImage: `url(${BG})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
-      className="min-h-screen flex items-center bg-[#0a0a0a] relative overflow-hidden"
+      id="services"
+      className="min-h-screen pt-16 bg-black relative overflow-hidden"
     >
-      <div className="absolute inset-0 backdrop-blur-md bg-black/30"></div>
-
-      <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* LEFT CONTENT */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        {/* Header */}
+        <motion.section
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="mb-20"
+        >
+          {/* Main heading */}
           <motion.div
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="space-y-8"
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="relative mb-16"
           >
-            {/* Available for work badge */}
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-[#E1E1E1] mb-4 font-playfair">
+              Services & <span className="italic font-normal">Expertise</span>
+            </h2>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2.5"
-            >
-              <div className="w-2.5 h-2.5 bg-[#00ff00] rounded-full animate-pulse shadow-[0_0_10px_rgba(0,255,0,0.8)]"></div>
-              <span className="text-[#E1E1E1] text-sm tracking-wide">
-                available for work
-              </span>
-            </motion.div>
-
-            {/* Main heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-6">
-                <span className="text-[#E1E1E1] font-black font-playfair block">
-                  Building brands
-                </span>
-                <span className="text-[#E1E1E1] font-black font-playfair">
-                  to drive{" "}
-                </span>
-                <span className="text-[#E1E1E1] font-['Playfair_Display'] italic font-normal">
-                  Results
-                </span>
-              </h1>
-            </motion.div>
-
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-gray-400 font-satoshi text-base sm:text-lg leading-relaxed max-w-2xl"
-            >
-              We merge bold strategy, compelling storytelling, and timeless
-              design to craft unforgettable brand experiences that truly
-              resonate.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-wrap gap-4 pt-4"
-            >
-              {/* Gallery Button */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
-              >
-                <Link
-                  to="/portfolio"
-                  className="relative group h-12 bg-black px-8 py-3 shadow-[#FFFAFA] shadow-sm rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                    animate={{ x: ["-100%", "100%"] }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      repeatDelay: 2,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
-                    My Work
-                  </motion.span>
-
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <Monitor size={16} className="text-[#E1E1E1]" />
-                  </motion.div>
-                </Link>
-              </motion.div>
-
-              {/* Hire Me Button */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
-              >
-                <Link
-                  to="/portfolio"
-                  className="relative group h-12 bg-black px-8 py-3 shadow-[#FFFAFA] shadow-sm rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                    animate={{ x: ["-100%", "100%"] }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      repeatDelay: 2,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
-                    Let's Talk
-                  </motion.span>
-
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <ArrowRight size={16} className="text-[#E1E1E1]" />
-                  </motion.div>
-                </Link>
-              </motion.div>
-            </motion.div>
+              initial={{ width: 0 }}
+              animate={{ width: "100%" }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="h-1 bg-gradient-to-r from-white/60 via-white/20 to-transparent"
+            />
           </motion.div>
 
-          {/* RIGHT CONTENT - Profile Card */}
-          <motion.div
-            initial={{ x: 50, opacity: 0, rotate: 0 }}
-            animate={{ x: 0, opacity: 1, rotate: -5 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="relative flex justify-center"
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="text-gray-400 text-lg max-w-3xl leading-relaxed"
           >
-            <div className="relative">
-              <div className="relative w-80 sm:w-96 lg:w-[350px] aspect-[3/3] rounded-3xl p-1 overflow-hidden">
-                <div className="w-full h-full rounded-[25px] flex items-center justify-center shadow-inner shadow-white/30 bg-[#0f0f0f]">
-                  <img src={avatar} alt="avatar" />
+            I craft beautiful, functional designs and solutions that bridge
+            creativity and technology. Each service is tailored to bring your
+            vision to life with precision and passion.
+          </motion.p>
+        </motion.section>
+
+        {/* Services Grid - Asymmetric Layout */}
+        <div className="relative mb-16">
+          <div className="grid sm:grid-cols-6 sm:grid-rows-6 gap-4 lg:gap-6 min-h-[600px] lg:min-h-[70px]">
+            {/* Service 1 - Top Right (Tall) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                opacity: { delay: 0.4, duration: 0.5 },
+                scale: { delay: 0.4, duration: 0.5 },
+              }}
+              className="col-span-3 row-span-4 group"
+            >
+              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 overflow-hidden h-full">
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                  <div>
+                    <motion.div className="mb-6 inline-flex items-center gap-4">
+                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white group-hover:bg-white/15 transition-colors duration-300 border border-white/20">
+                        {services[0].icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                        {services[0].title}
+                      </h3>
+                    </motion.div>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {services[0].description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </motion.div>
+              </motion.div>
+            </motion.div>
+
+            {/* Service 2 - Top Left (Large) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                opacity: { delay: 0.3, duration: 0.5 },
+                scale: { delay: 0.3, duration: 0.5 },
+              }}
+              className="col-span-3 row-span-3 group"
+            >
+              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 overflow-hidden h-full">
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                  <div>
+                    <motion.div className="mb-6 inline-flex items-center gap-4">
+                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white transition-colors duration-300 border border-white/20">
+                        {services[1].icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                        {services[1].title}
+                      </h3>
+                    </motion.div>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {services[1].description}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Service 3 - Bottom Left (Wide) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                opacity: { delay: 0.4, duration: 0.5 },
+                scale: { delay: 0.4, duration: 0.5 },
+              }}
+              className="col-span-3 row-span-4 group"
+            >
+              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 overflow-hidden h-full">
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                  <div>
+                    <motion.div className="mb-6 inline-flex items-center gap-4">
+                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white group-hover:bg-white/15 transition-colors duration-300 border border-white/20">
+                        {services[2].icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                        {services[2].title}
+                      </h3>
+                    </motion.div>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {services[2].description}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Service 4 - Bottom Center (Medium) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              transition={{
+                opacity: { delay: 0.3, duration: 0.5 },
+                scale: { delay: 0.3, duration: 0.5 },
+              }}
+              className="col-span-3 row-span-3 group"
+            >
+              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 overflow-hidden h-full">
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                  <div>
+                    <motion.div className="mb-6 inline-flex items-center gap-4">
+                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white transition-colors duration-300 border border-white/20">
+                        {services[3].icon}
+                      </div>
+                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                        {services[3].title}
+                      </h3>
+                    </motion.div>
+
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {services[3].description}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
+
+        {/* Marquee Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="mt-32 py-16"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9 }}
+            className="mb-12"
+          >
+            <h3 className="text-3xl font-bold text-[#E1E1E1] text-center">
+              Skills & Services
+            </h3>
+          </motion.div>
+
+          <div className="relative overflow-hidden bg-gradient-to-r from-black via-[#0f0f0f] to-black rounded-2xl py-8">
+            <div className="flex gap-8 whitespace-nowrap">
+              <motion.div
+                animate={{ x: [0, -2000] }}
+                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+                className="flex gap-8 flex-shrink-0"
+              >
+                {[...keywords, ...keywords].map((keyword, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-colors duration-300 cursor-pointer flex-shrink-0"
+                  >
+                    <span className="text-white/70">{keyword.icon}</span>
+                    <span className="text-white font-medium text-sm">
+                      {keyword.label}
+                    </span>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+
+            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent pointer-events-none"></div>
+            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent pointer-events-none"></div>
+          </div>
+        </motion.div>
       </div>
     </motion.section>
   );
 };
 
-export default Home;
+export default Services;

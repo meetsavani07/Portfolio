@@ -12,6 +12,9 @@ import ClientReviews from './pages/ClientReviews';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from "framer-motion";
+import TargetCursor from './components/TargetCursor';
+// import TargetCursor from './components/TargetCursor';
+
 // import AntiScreenshot from "./components/AntiScreenshot";
 
 function App() {
@@ -36,12 +39,18 @@ function App() {
 
   return (
     <>
+    <TargetCursor
+        spinDuration={10}
+        hideDefaultCursor={true}
+        parallaxOn={true}
+      />  
       {/* <AntiScreenshot> */}
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
         {showContent && (
           <Router>
             <div className="min-h-screen bg-black text-white">
+              
               <Navbar />
               <AnimatePresence mode="wait">
                 <Routes>

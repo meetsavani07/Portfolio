@@ -102,7 +102,7 @@ const About: React.FC = () => {
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="py-3 px-5 font-semibold bg-black shadow-[#FFFAFA] shadow-sm rounded-full transition-colors duration-200"
+                    className="cursor-target py-3 px-5 font-semibold bg-black shadow-[#FFFAFA] shadow-sm rounded-full transition-colors duration-200"
                   >
                     Connect with me
                   </motion.button>
