@@ -12,7 +12,6 @@ import ClientReviews from './pages/ClientReviews';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from "framer-motion";
-// import TargetCursor from './components/TargetCursor';
 
 // import AntiScreenshot from "./components/AntiScreenshot";
 

@@ -1,285 +1,140 @@
-import { motion } from "framer-motion";
-import {
-  Layout,
-  DraftingCompass,
-  Framer,
-  SplinePointer,
-  Figma,
-  Palette,
-  FileText,
-  Lightbulb,
-  Zap,
-} from "lucide-react";
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Eye } from 'lucide-react';
+import { projects } from '../constants/portfolio';
+import defaultImage from '../assets/Gallery/none.png';
+import BottomSheet from '../components/BottomSheet';
 
-const Services = () => {
-  const services = [
-    {
-      icon: <Layout />,
-      title: "Website Design",
-      description:
-        "Designing breathtaking, user-centric websites that boost engagement, conversions, and growth, perfectly aligned with your brand.",
-    },
-    {
-      icon: <DraftingCompass />,
-      title: "Logo Design & Branding",
-      description:
-        "Crafting distinctive, scalable, and impactful logos that embody your brand's identity and vision.",
-    },
-    {
-      icon: <Framer />,
-      title: "Framer Design",
-      description:
-        "Bringing ideas to life with interactive, user-centered Framer designs that simplify complexity and elevate user experience.",
-    },
-    {
-      icon: <SplinePointer />,
-      title: "Graphic Design",
-      description:
-        "Crafting bold, engaging, and versatile graphic designs that elevate your brand and captivate your audience.",
-    },
+const Portfolio = () => {
+  const [filter, setFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
+
+  const categories = [
+    'all',
+    'Frontend Development',
+    'UI/UX Design',
+    'API',
+    'AI Agents',
   ];
 
-  const keywords = [
-    { label: "Website Design", icon: <Layout size={20} /> },
-    { label: "Logo Design", icon: <DraftingCompass size={20} /> },
-    { label: "Branding", icon: <Zap size={20} /> },
-    { label: "Graphic Design", icon: <Palette size={20} /> },
-    { label: "Figma Design", icon: <Figma size={20} /> },
-    { label: "Framer Design", icon: <Framer size={20} /> },
-    { label: "Landing Page", icon: <Layout size={20} /> },
-    { label: "Posters", icon: <FileText size={20} /> },
-    { label: "Flyer", icon: <Lightbulb size={20} /> },
-  ];
+  const filteredProjects =
+    filter === 'all'
+      ? projects
+      : projects.filter((project) => project.category === filter);
+
+  const openProjectModal = (project: any) => {
+    setSelectedProject(project);
+    setIsBottomSheetOpen(true);
+  };
+
+  const closeProjectModal = () => {
+    setSelectedProject(null);
+    setIsBottomSheetOpen(false);
+  };
 
   return (
     <motion.section
+      id="portfolio"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      id="services"
-      className="min-h-screen pt-16 bg-black relative overflow-hidden"
+      className="min-h-screen pt-16 bg-[#0A0A0A]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        {/* Header */}
-        <motion.section
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-20"
         >
-          {/* Main heading */}
-          <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="relative mb-16"
-          >
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-[#E1E1E1] mb-4 font-playfair">
-              Services & <span className="italic font-normal">Expertise</span>
-            </h2>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="h-1 bg-gradient-to-r from-white/60 via-white/20 to-transparent"
-            />
-          </motion.div>
+          <p className="text-gray-400 text-sm text-center font-inter font-black tracking-widest uppercase mb-4">
+            Creative Portfolio
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-5xl text-center font-satoshi mb-4">
+            My Recent{' '}
+            <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              Projects
+            </span>
+          </h1>
+          <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+            Explore my latest work showcasing design, development, and creative problem-solving across various domains.
+          </p>
+        </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-gray-400 text-lg max-w-3xl leading-relaxed"
-          >
-            I craft beautiful, functional designs and solutions that bridge
-            creativity and technology. Each service is tailored to bring your
-            vision to life with precision and passion.
-          </motion.p>
-        </motion.section>
-
-        {/* Services Grid - Asymmetric Layout */}
-        <div className="relative mb-16">
-          <div className="grid sm:grid-cols-6 sm:grid-rows-6 gap-4 lg:gap-6 min-h-[600px] lg:min-h-[70px]">
-            {/* Service 1 - Top Right (Tall) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                opacity: { delay: 0.4, duration: 0.5 },
-                scale: { delay: 0.4, duration: 0.5 },
-              }}
-              className="col-span-3 row-span-4 group"
-            >
-              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 overflow-hidden h-full">
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <div>
-                    <motion.div className="mb-6 inline-flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white group-hover:bg-white/15 transition-colors duration-300 border border-white/20">
-                        {services[0].icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
-                        {services[0].title}
-                      </h3>
-                    </motion.div>
-
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {services[0].description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Service 2 - Top Left (Large) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                opacity: { delay: 0.3, duration: 0.5 },
-                scale: { delay: 0.3, duration: 0.5 },
-              }}
-              className="col-span-3 row-span-3 group"
-            >
-              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 overflow-hidden h-full">
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <div>
-                    <motion.div className="mb-6 inline-flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white transition-colors duration-300 border border-white/20">
-                        {services[1].icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
-                        {services[1].title}
-                      </h3>
-                    </motion.div>
-
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {services[1].description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Service 3 - Bottom Left (Wide) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                opacity: { delay: 0.4, duration: 0.5 },
-                scale: { delay: 0.4, duration: 0.5 },
-              }}
-              className="col-span-3 row-span-4 group"
-            >
-              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 overflow-hidden h-full">
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <div>
-                    <motion.div className="mb-6 inline-flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white group-hover:bg-white/15 transition-colors duration-300 border border-white/20">
-                        {services[2].icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
-                        {services[2].title}
-                      </h3>
-                    </motion.div>
-
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {services[2].description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Service 4 - Bottom Center (Medium) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                opacity: { delay: 0.3, duration: 0.5 },
-                scale: { delay: 0.3, duration: 0.5 },
-              }}
-              className="col-span-3 row-span-3 group"
-            >
-              <motion.div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 overflow-hidden h-full">
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <div>
-                    <motion.div className="mb-6 inline-flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-white transition-colors duration-300 border border-white/20">
-                        {services[3].icon}
-                      </div>
-                      <h3 className="text-2xl font-bold text-[#E1E1E1]">
-                        {services[3].title}
-                      </h3>
-                    </motion.div>
-
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {services[3].description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Marquee Section */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="mt-32 py-16"
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="flex flex-wrap justify-center gap-3 mb-16"
         >
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9 }}
-            className="mb-12"
-          >
-            <h3 className="text-3xl font-bold text-[#E1E1E1] text-center">
-              Skills & Services
-            </h3>
-          </motion.div>
-
-          <div className="relative overflow-hidden bg-gradient-to-r from-black via-[#0f0f0f] to-black rounded-2xl py-8">
-            <div className="flex gap-8 whitespace-nowrap">
-              <motion.div
-                animate={{ x: [0, -2000] }}
-                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                className="flex gap-8 flex-shrink-0"
-              >
-                {[...keywords, ...keywords].map((keyword, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-colors duration-300 cursor-pointer flex-shrink-0"
-                  >
-                    <span className="text-white/70">{keyword.icon}</span>
-                    <span className="text-white font-medium text-sm">
-                      {keyword.label}
-                    </span>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
-
-            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-black to-transparent pointer-events-none"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-black to-transparent pointer-events-none"></div>
-          </div>
+          {categories.map((category) => (
+            <motion.button
+              key={category}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setFilter(category)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                filter === category
+                  ? 'bg-black text-[#E1E1E1] border border-white/20 shadow-lg shadow-white/10'
+                  : 'bg-[#0f0f0f] text-gray-400 border border-white/10 hover:border-white/20'
+              }`}
+            >
+              {category === 'all' ? 'All Projects' : category}
+            </motion.button>
+          ))}
         </motion.div>
       </div>
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={filter}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pb-20"
+          >
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.08, duration: 0.6 }}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                className="rounded-2xl overflow-hidden shadow-inner shadow-white/10 bg-[#0f0f0f] border border-white/10 hover:border-white/20 transition-all duration-300 group cursor-pointer"
+                onClick={() => openProjectModal(project)}
+              >
+                <div className="relative overflow-hidden h-64 bg-gradient-to-br from-slate-800 to-slate-900">
+                  <img
+                    src={project.image || defaultImage}
+                    alt={project.title}
+                    loading="lazy"
+                    className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="text-center">
+                      <Eye className="w-8 h-8 text-[#E1E1E1] mb-3 mx-auto" />
+                      <span className="text-[#E1E1E1] font-medium text-sm">View Details</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Bottom Sheet */}
+      <BottomSheet
+        isOpen={isBottomSheetOpen}
+        onClose={closeProjectModal}
+        project={selectedProject}
+      />
     </motion.section>
   );
 };
 
-export default Services;
+export default Portfolio;

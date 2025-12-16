@@ -99,7 +99,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                    <div className="w-14 h-14 bg-black rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[0].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -123,7 +123,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[1].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -147,7 +147,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[2].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -171,7 +171,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center border border-white/20">
+                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[3].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -201,49 +201,11 @@ const Services = () => {
               { name: "Framer Design", icon: Framer },
               { name: "Landing Page", icon: Layout },
               { name: "Posters", icon: FileText },
-              { name: "Flyer", icon: Lightbulb },              
+              { name: "Flyer", icon: Lightbulb },
             ].map((item, index) => (
               <div
                 key={index}
-                className="mx-4 flex items-center gap-3 px-6 py-4
-                           bg-[#0f0f0f] border border-white/10
-                           rounded-2xl shadow-inner shadow-white/5
-                           hover:bg-white/5 transition-colors
-                           whitespace-nowrap"
-              >
-                <item.icon size={18} className="text-white/80" />
-                <span className="text-sm font-medium text-gray-300">
-                  {item.name}
-                </span>
-              </div>
-            ))}
-          </Marquee>
-        </div>
-
-        {/* ================= MARQUEE ================= */}
-        <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-40 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-40 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
-
-          <Marquee direction="right" className="[--duration:40s]">
-            {[
-              { name: "Website Design", icon: Layout },
-              { name: "Logo Design", icon: DraftingCompass },
-              { name: "Braning", icon: Zap },
-              { name: "Graphic Design", icon: Palette },
-              { name: "Fignma Design", icon: Figma },
-              { name: "Framer Design", icon: Framer },
-              { name: "Landing Page", icon: Layout },
-              { name: "Posters", icon: FileText },
-              { name: "Flyer", icon: Lightbulb },              
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="mx-4 flex items-center gap-3 px-6 py-4
-                           bg-[#0f0f0f] border border-white/10
-                           rounded-2xl shadow-inner shadow-white/5
-                           hover:bg-white/5 transition-colors
-                           whitespace-nowrap"
+                className="mx-4 flex items-center gap-3 px-6 py-4 rounded-2xl shadow-inner transition-colors whitespace-nowrap"
               >
                 <item.icon size={18} className="text-white/80" />
                 <span className="text-sm font-medium text-gray-300">
