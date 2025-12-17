@@ -11,7 +11,7 @@ const About: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="about"
-      className="min-h-screen relative overflow-hidden bg-[#0A0A0A]"
+      className="min-h-screen pt-16 relative overflow-hidden bg-[#0A0A0A]"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
         {/* Header */}
@@ -21,9 +21,6 @@ const About: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-16"
         >
-          <p className=" text-gray-400 text-sm text-center font-inter font-black tracking-widest uppercase mb-4">
-            Expert Designer
-          </p>
           <h1 className="text-4xl sm:text-5xl lg:text-5xl text-center font-satoshi mb-4">
             Meet Savani,{' '}
             <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
@@ -123,7 +120,7 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10 bg-[#0f0f0f]"
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10  bg-[#0f0f0f]"
             >
               <p className="text-gray-300 text-base leading-relaxed">
                 I'm Meet Savani, a dedicated Web Designer & Developer based in

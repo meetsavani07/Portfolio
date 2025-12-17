@@ -51,39 +51,31 @@ const Services = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
         <motion.section
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           className="mb-20"
         >
           <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="relative mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
+            className="relative"
           >
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-[#E1E1E1] mb-4 font-playfair">
-              Services & <span className="italic font-normal">Expertise</span>
+            <h2 className="text-4xl sm:text-6xl lg:text-6xl text-[#E1E1E1] mb-4 font-satoshi text-center">
+              Services &{" "}
+              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+                Expertise
+              </span>
             </h2>
-
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-              className="h-1 bg-gradient-to-r from-white/60 via-white/20 to-transparent"
-            />
+            <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+              I craft beautiful, functional designs and solutions that bridge
+              creativity and technology. Each service is tailored to bring your
+              vision to life with precision and passion.
+            </p>
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="text-gray-400 text-lg max-w-3xl leading-relaxed"
-          >
-            I craft beautiful, functional designs and solutions that bridge
-            creativity and technology. Each service is tailored to bring your
-            vision to life with precision and passion.
-          </motion.p>
+          
         </motion.section>
 
         {/* ================= SERVICES GRID ================= */}
@@ -96,10 +88,10 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-4 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-black rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[0].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -120,10 +112,10 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-3 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[1].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -147,7 +139,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[2].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -171,7 +163,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[3].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -188,8 +180,8 @@ const Services = () => {
         </div>
         {/* ================= MARQUEE ================= */}
         <div className="relative mb-10 overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-40 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-40 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+           <div className="absolute left-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-l from-black via-black to-transparent z-10 pointer-events-none" />
 
           <Marquee className="[--duration:40s]">
             {[

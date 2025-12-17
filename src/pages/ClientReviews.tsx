@@ -6,237 +6,215 @@ import { Star } from 'lucide-react';
 const ClientReviews: React.FC = () => {
   const clientStats = getClientStats();
 
-  // Create duplicated arrays for seamless marquee
-  const doubledClients = [...clients, ...clients];
-
   return (
-    <>
-      {/* Hero Section */}
-      <motion.section
+    <motion.section
       id="reviews"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="bg-gradient-to-br from-black to-gray-900 min-h-screen"
-      >
-        <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen bg-gradient-to-br from-black flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8"
-      >
-        <motion.div
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-center mb-20"
-        >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6">
-            <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-              CLIENT REVIEWS
-            </span>
-          </h1>
-          <p className="text-gray-300 text-lg font-mono max-w-2xl mx-auto">
-            Trusted by {clientStats.totalClients}+ satisfied clients worldwide
-          </p>
-        </motion.div>
-
-        {/* Stats Section */}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-h-screen relative overflow-hidden bg-[#0A0A0A]"
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8 mb-20 w-full max-w-3xl"
+          transition={{ delay: 0.1, duration: 0.6 }}
+          className="mb-20"
+        >
+          <p className="text-gray-400 text-sm text-center font-inter font-black tracking-widest uppercase mb-4">
+            Client Testimonials
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-5xl text-center font-satoshi mb-4">
+            What My Clients{' '}
+            <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              Say
+            </span>
+          </h1>
+          <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+            Trusted by leading brands and individuals for delivering exceptional design solutions.
+          </p>
+        </motion.div>
+
+        {/* Marquee Section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="mb-20 py-8 overflow-hidden border-y border-white/10"
+        >
+          <motion.div
+            className="flex gap-8"
+            initial={{ x: 0 }}
+            animate={{ x: -1000 }}
+            transition={{
+              duration: 60,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+          >
+            {[...clients, ...clients].map((client, index) => (
+              <motion.div
+                key={`marquee-${index}`}
+                className="flex-shrink-0 min-w-max"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-gray-400 font-inter text-sm">
+                    {client.name}
+                  </span>
+                  <span className="text-yellow-400">•</span>
+                  <span className="text-gray-500 font-inter text-sm">
+                    {client.company}
+                  </span>
+                </div>
+                <p className="text-gray-300 text-sm mt-2 max-w-xs">
+                  "{client.review}"
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+
+        {/* Stats Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="grid grid-cols-3 gap-4 sm:gap-6 mb-20 max-w-3xl mx-auto"
         >
           {[
-            { label: "Total Clients", value: clientStats.totalClients },
-            { label: "Average Rating", value: `${clientStats.averageRating}★` },
-            { label: "5-Star Reviews", value: clientStats.fiveStarReviews },
+            { label: 'Happy Clients', value: clientStats.totalClients },
+            { label: 'Rating', value: `${clientStats.averageRating}⭐` },
+            { label: '5-Star Reviews', value: clientStats.fiveStarReviews },
           ].map((stat, index) => (
             <motion.div
               key={index}
-              whileHover={{ y: -5 }}
-              className="bg-slate-800/30 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300 text-center"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
+              whileHover={{ y: -3, borderColor: 'rgba(255, 255, 255, 0.3)' }}
+              className="text-center p-5 sm:p-6 rounded-xl border border-white/10 bg-[#0f0f0f] transition-all duration-300"
             >
-              <p className="text-gray-400 text-sm sm:text-base font-mono mb-2">
+              <p className="text-gray-400 text-xs sm:text-sm font-inter tracking-widest uppercase mb-3">
                 {stat.label}
               </p>
-              <p className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+              <p className="text-2xl sm:text-3xl font-black text-[#E1E1E1]">
                 {stat.value}
               </p>
             </motion.div>
           ))}
         </motion.div>
-      </motion.div>
 
-      {/* First Marquee Line */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="bg-gradient-to-r from-black via-purple-900/10 to-black py-8 overflow-hidden border-y border-purple-500/20"
-      >
+        {/* Testimonials Grid - Bold Layout */}
         <motion.div
-          className="flex gap-6"
-          initial={{ x: 0 }}
-          animate={{ x: [-100, -100 * clients.length] }}
-          transition={{
-            duration: 40,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.7 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-max"
         >
-          {doubledClients.map((client, index) => (
-            <motion.div
-              key={`marquee-1-${index}`}
-              className="flex-shrink-0 w-80 bg-slate-800/40 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-purple-500/50 transition-all duration-300"
-              whileHover={{ y: -5 }}
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="font-semibold text-white text-lg">
-                    {client.name}
-                  </h3>
-                  <p className="text-gray-400 text-sm">{client.company}</p>
-                  <p className="text-purple-400 text-xs font-mono">
-                    {client.role}
-                  </p>
+          {clients.map((client, index) => {
+            const isLarge = index === 0 || index === 3;
+
+            return (
+              <motion.div
+                key={client.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 + index * 0.08, duration: 0.6 }}
+                whileHover={{ y: -8, borderColor: 'rgba(255, 255, 255, 0.2)' }}
+                className={`group relative rounded-2xl overflow-hidden border border-white/10 bg-[#0f0f0f] shadow-inner shadow-white/5 transition-all duration-300 p-6 sm:p-8 flex flex-col h-full ${
+                  isLarge ? 'md:col-span-1 lg:col-span-2 lg:row-span-1' : ''
+                }`}
+              >
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                {/* Header */}
+                <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-black text-[#E1E1E1] mb-1">
+                      {client.name}
+                    </h3>
+                    <p className="text-gray-400 text-xs sm:text-sm font-inter tracking-wider">
+                      {client.role}
+                    </p>
+                    <p className="text-gray-500 text-xs sm:text-sm">
+                      {client.company}
+                    </p>
+                  </div>
+
+                  {/* Stars */}
+                  <div className="flex gap-1.5">
+                    {Array.from({ length: client.rating }).map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.7 + index * 0.08 + i * 0.05, type: 'spring' }}
+                      >
+                        <Star
+                          size={16}
+                          className="fill-yellow-400 text-yellow-400"
+                        />
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex gap-1">
-                  {Array.from({ length: client.rating }).map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className="fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
-                "{client.review}"
-              </p>
-            </motion.div>
-          ))}
+
+                {/* Quote */}
+                <motion.p className="text-gray-300 text-sm sm:text-base leading-relaxed flex-grow relative z-10 font-inter">
+                  "{client.review}"
+                </motion.p>
+
+                {/* Accent Line */}
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: '100%' }}
+                  transition={{ delay: 0.7 + index * 0.08, duration: 0.8 }}
+                  className="mt-6 h-px bg-gradient-to-r from-white/20 via-white/5 to-transparent"
+                />
+              </motion.div>
+            );
+          })}
         </motion.div>
-      </motion.div>
 
-      {/* Second Marquee Line (Reversed) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7 }}
-        className="bg-gradient-to-r from-black via-pink-900/10 to-black py-8 overflow-hidden border-b border-pink-500/20"
-      >
+        {/* CTA Section */}
         <motion.div
-          className="flex gap-6"
-          initial={{ x: 0 }}
-          animate={{ x: [-100 * clients.length, -100] }}
-          transition={{
-            duration: 40,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-20 text-center"
         >
-          {doubledClients.map((client, index) => (
-            <motion.div
-              key={`marquee-2-${index}`}
-              className="flex-shrink-0 w-80 bg-slate-800/40 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 hover:border-pink-500/50 transition-all duration-300"
-              whileHover={{ y: -5 }}
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="font-semibold text-white text-lg">
-                    {client.name}
-                  </h3>
-                  <p className="text-gray-400 text-sm">{client.company}</p>
-                  <p className="text-pink-400 text-xs font-mono">
-                    {client.role}
-                  </p>
-                </div>
-                <div className="flex gap-1">
-                  {Array.from({ length: client.rating }).map((_, i) => (
-                    <Star
-                      key={i}
-                      size={16}
-                      className="fill-yellow-400 text-yellow-400"
-                    />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
-                "{client.review}"
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.div>
-
-      {/* All Reviews Grid Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="min-h-screen bg-gradient-to-br from-black flex flex-col items-center px-4 sm:px-6 lg:px-8 py-20"
-      >
-        <motion.div
-          initial={{ y: -30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-center mb-16 max-w-2xl"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6">
-            ALL
-            <span className="bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
-              {" "}
-              TESTIMONIALS
-            </span>
-          </h2>
-          <p className="text-gray-400 font-mono">
-            Read what our amazing clients have to say about working with us
+          <p className="text-gray-400 font-inter mb-6">
+            Ready to start your project?
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-7xl">
-          {clients.map((client, index) => (
-            <motion.div
-              key={client.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 + index * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="bg-slate-800/30 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300 flex flex-col h-full"
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative group inline-block"
+          >
+            <a
+              href="/contact"
+              className="relative group h-12 bg-black px-8 py-3 shadow-[#FFFAFA] shadow-sm rounded-full flex items-center gap-3 transition-all duration-300 font-semibold border border-white/20 overflow-hidden"
             >
-              <div className="flex justify-between items-start mb-4">
-                <div className="flex-1">
-                  <h3 className="font-semibold text-white text-lg mb-1">
-                    {client.name}
-                  </h3>
-                  <p className="text-purple-400 text-sm font-mono">
-                    {client.role}
-                  </p>
-                  <p className="text-gray-400 text-sm">{client.company}</p>
-                </div>
-              </div>
-
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: client.rating }).map((_, i) => (
-                  <Star
-                    key={i}
-                    size={16}
-                    className="fill-yellow-400 text-yellow-400"
-                  />
-                ))}
-              </div>
-
-              <p className="text-gray-300 text-sm leading-relaxed flex-grow">
-                "{client.review}"
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-      </motion.section>
-    </>
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                animate={{ x: ['-100%', '100%'] }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  repeatDelay: 2,
+                  ease: 'easeInOut',
+                }}
+              />
+              <span className="relative z-10 text-[#E1E1E1] font-['Playfair_Display']">
+                Let's Collaborate
+              </span>
+            </a>
+          </motion.div>
+        </motion.div>
+      </div>
+    </motion.section>
   );
 };
 
