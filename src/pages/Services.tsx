@@ -22,7 +22,7 @@ const Services = () => {
     },
     {
       icon: <DraftingCompass />,
-      title: "Logo Design & Branding",
+      title: "Branding",
       description:
         "Crafting distinctive, scalable, and impactful logos that embody your brand's identity and vision.",
     },
@@ -183,7 +183,7 @@ const Services = () => {
            <div className="absolute left-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-r from-black via-black to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-l from-black via-black to-transparent z-10 pointer-events-none" />
 
-          <Marquee className="[--duration:40s]">
+          <Marquee>
             {[
               { name: "Website Design", icon: Layout },
               { name: "Logo Design", icon: DraftingCompass },
