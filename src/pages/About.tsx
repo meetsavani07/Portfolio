@@ -60,7 +60,7 @@ const About: React.FC = () => {
                   Hello I am Meet Savani
                 </h2>
                 <p className="text-gray-400 text-sm mb-6 text-center">
-                  UI/UX Interaction Designer Based in Berlin.
+                  UI/UX Interaction Designer Based in Surat, India.
                 </p>
 
                 {/* Social Icons */}
@@ -120,11 +120,11 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10  bg-[#0f0f0f]"
-            >
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/10  bg-[#0f0f0f] justify-center"
+            > 
               <p className="text-gray-300 text-base leading-relaxed">
                 I'm Meet Savani, a dedicated Web Designer & Developer based in
-                the vibrant city of Berlin, Germany. I specialize in creative
+                the vibrant city of Surat, India. I specialize in creative
                 design with seamless technical execution to craft exceptional
                 digital experiences.
               </p>

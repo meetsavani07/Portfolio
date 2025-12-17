@@ -186,12 +186,13 @@ const Services = () => {
           <Marquee>
             {[
               { name: "Website Design", icon: Layout },
-              { name: "Logo Design", icon: DraftingCompass },
-              { name: "Braning", icon: Zap },
               { name: "Graphic Design", icon: Palette },
-              { name: "Fignma Design", icon: Figma },
               { name: "Framer Design", icon: Framer },
+              { name: "Fignma Design", icon: Figma },
               { name: "Landing Page", icon: Layout },
+              { name: "Logo Design", icon: DraftingCompass },
+              { name: "Campaign", icon: SplinePointer }  ,
+              { name: "Braning", icon: Zap },
               { name: "Posters", icon: FileText },
               { name: "Flyer", icon: Lightbulb },
             ].map((item, index) => (
