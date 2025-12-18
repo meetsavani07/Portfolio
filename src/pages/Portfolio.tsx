@@ -45,39 +45,42 @@ const Portfolio = () => {
     >
       <div className="max-w-7xl Z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-16"
         >
+          {/* Header */}
           <div className="relative inline-block mb-6">
-            <h2 className="text-5xl font-black h-14 bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-500 bg-clip-text text-transparent">
-              Project Gallery
+            <h2 className="text-4xl sm:text-6xl lg:text-6xl text-white font-satoshi font-bold">
+              Project{" "}
+              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+                Gallery
+              </span>
             </h2>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-40 h-1 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full"></div>
           </div>
           <p className="text-gray-400 max-w-2xl mx-auto mb-10 font-mono">
             A showcase of my recent projects and creative work. Each project
             represents a unique challenge and innovative solution.
           </p>
 
+          {/* Project Menu Option */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {categories.map((category) => (
               <motion.div
                 key={category}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
                 className="relative group"
               >
                 {filter === category && (
                   <motion.div
-                    className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-full blur opacity-75 transition-all duration-500"
+                    className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full transition-all duration-500"
                     animate={{
-                      background: [
-                        "linear-gradient(45deg, #3b82f6, #06b6d4, #14b8a6)",
-                        "linear-gradient(45deg, #06b6d4, #14b8a6, #3b82f6)",
-                        "linear-gradient(45deg, #14b8a6, #3b82f6, #06b6d4)",
-                      ],
+                      
                     }}
                     transition={{
                       duration: 3,
@@ -89,10 +92,10 @@ const Portfolio = () => {
 
                 <button
                   onClick={() => setFilter(category)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20 overflow-hidden ${
+                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 overflow-hidden ${
                     filter === category
-                      ? "bg-blue-600 text-white"
-                      : "bg-slate-800/50 text-gray-400 hover:bg-slate-700/50"
+                      ? "shadow-inner shadow-white/10 bg-[#0f0f0f]"
+                      : "shadow-inner shadow-white/10 bg-[#0A0A0A] text-gray-400 "
                   }`}
                 >
                   {filter === category && (
@@ -119,6 +122,8 @@ const Portfolio = () => {
           </div>
         </motion.div>
 
+
+        {/* Project Details */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
@@ -157,6 +162,7 @@ const Portfolio = () => {
             ))}
           </motion.div>
         </AnimatePresence>
+        ;
       </div>
 
       {/* Bottom Sheet */}

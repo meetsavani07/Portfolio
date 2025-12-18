@@ -57,6 +57,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     return () => {
       document.removeEventListener('keydown', handleEscKey);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const handleDragEnd = (
@@ -167,7 +168,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               onDragEnd={handleDragEnd}
               className={`w-full ${
                 isDesktop ? 'max-h-[85vh]' : 'max-h-[90vh]'
-              } bg-slate-900/95 backdrop-blur-md rounded-t-3xl border-t border-slate-700/50 pointer-events-auto overflow-hidden shadow-2xl`}
+              } bg-slate-900/95 backdrop-blur-md rounded-xl border-t border-slate-700/50 pointer-events-auto overflow-hidden shadow-2xl`}
               style={{
                 boxShadow: '0 -10px 40px rgba(0, 0, 0, 0.3)',
               }}
