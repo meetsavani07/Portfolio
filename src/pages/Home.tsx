@@ -22,7 +22,7 @@ const Home: React.FC = () => {
         backgroundRepeat: "no-repeat",
         backgroundAttachment: "fixed",
       }}
-      className="min-h-screen flex items-center bg-[#0a0a0a] relative overflow-hidden"
+      className="min-h-screen flex items-center  relative overflow-hidden"
     >
       <div className="absolute inset-0 backdrop-blur-md bg-black/30"></div>
 

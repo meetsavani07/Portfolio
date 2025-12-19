@@ -46,7 +46,7 @@ const Services = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="services"
-      className="min-h-screen pt-10 bg-black relative overflow-hidden"
+      className="min-h-screen pt-10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
@@ -180,8 +180,8 @@ const Services = () => {
         </div>
         {/* ================= MARQUEE ================= */}
         <div className="relative mb-10 overflow-hidden">
-           <div className="absolute left-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-r from-black via-black to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-48 md:w-96 bg-gradient-to-l from-black via-black to-transparent z-10 pointer-events-none" />
+           <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-gradient-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-gradient-to-l from-black via-black to-transparent z-10 pointer-events-none" />
 
           <Marquee>
             {[
