@@ -1,16 +1,7 @@
 import { motion } from "framer-motion";
-import contact from "../assets/BackGround/contact1.png";
 
-const socials = [
-  { href: "https://www.instagram.com/", label: "Instagram", icon: "IG" },
-  { href: "https://www.behance.net/", label: "Behance", icon: "Be" },
-  { href: "https://dribbble.com/", label: "Dribbble", icon: "Dr" },
-  { href: "mailto:hello@email.com", label: "Email", icon: "@" },
-  { href: "https://linkedin.com/", label: "LinkedIn", icon: "In" },
-];
 
 const Contact = () => {
-  const radius = 180;
 
   return (
     <motion.section
@@ -50,45 +41,7 @@ const Contact = () => {
           </div>
         </motion.div>
 
-        {/* CENTER IMAGE + SOCIAL LINKS */}
-        <div className="relative flex justify-center items-center">
-          {/* Image */}
-          <img
-            src={contact}
-            alt="Contact"
-            width={420}
-            className="rounded-full relative z-10"
-          />
-
-          {/* Social Icons */}
-          {socials.map((item, index) => {
-            const angle =
-              (index / socials.length) * Math.PI * 2 - Math.PI / 2;
-
-            const x = Math.cos(angle) * radius;
-            const y = Math.sin(angle) * radius;
-
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={item.label}
-                className="absolute w-12 h-12 flex items-center justify-center
-                           rounded-full bg-white/10 backdrop-blur
-                           border border-white/20 text-white text-sm font-medium
-                           hover:scale-110 hover:bg-purple-500/30
-                           transition-all duration-300"
-                style={{
-                  transform: `translate(${x}px, ${y}px)`,
-                }}
-              >
-                {item.icon}
-              </a>
-            );
-          })}
-        </div>
+        
       </div>
     </motion.section>
   );
