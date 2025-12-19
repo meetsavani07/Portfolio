@@ -4,6 +4,7 @@ import { Github, Instagram, Twitter } from 'lucide-react';
 import avatar from '../assets/avatar/home-main.svg';
 import { skills, experience } from '../constants/about';
 
+
 const About: React.FC = () => {
     return (
     <motion.section
@@ -11,8 +12,9 @@ const About: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="about"
-      className="min-h-screen pt-16 relative overflow-hidden bg-[#0A0A0A]"
+      className="min-h-screen pt-10 relative overflow-hidden bg-[#0A0A0A]"
     >
+
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
         {/* Header */}
         <motion.div
