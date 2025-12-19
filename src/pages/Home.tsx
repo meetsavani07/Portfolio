@@ -308,25 +308,6 @@ const Home: React.FC = () => {
                 </div>
               </motion.div>
             </div>
-
-            {/* Handwritten signature */}
-            {/* <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1.6, duration: 1 }}
-              className="relative flex justify-end pr-4"
-            >
-              <div className="text-right">
-                <motion.div
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ delay: 1.8, duration: 2, ease: "easeInOut" }}
-                  className="text-3xl font-['Pacifico'] text-white/60 italic"
-                >
-                  - Meet Savani
-                </motion.div>
-              </div>
-            </motion.div> */}
           </motion.div>
         </div>
       </div>

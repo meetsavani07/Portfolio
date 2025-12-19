@@ -73,7 +73,9 @@ const About: React.FC = () => {
                 </p>
 
                 {/* Social Icons */}
-                <p className="flex text-center justify-center mb-7 font-playfair">Connect With Me</p>
+                <p className="flex text-center justify-center mb-7 font-playfair">
+                  Connect With Me
+                </p>
                 <div className="flex items-center justify-center mb-5 hover:mt-5">
                   <StyledWrapper>
                     <div className="buttons">
@@ -91,7 +93,12 @@ const About: React.FC = () => {
                             "translate, background, box-shadow",
                         }}
                       >
-                        <img src={mail} alt="" />
+                        <a
+                          href="https://meet-savani.netlify.app/"
+                          target="_blank"
+                        >
+                          <img src={mail} alt="" />
+                        </a>
                         {/* <Mail /> */}
                       </button>
 
@@ -313,7 +320,7 @@ const StyledWrapper = styled.div`
     border: none;
     background: #0f0f0f;
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08),
-      0 8px 20px rgba(255, 255, 255, );
+      0 8px 20px rgba(255, 255, 255, 0);
     transition: 0.3s;
     border-radius: 50%;
   }
