@@ -73,6 +73,46 @@ const Home: React.FC = () => {
               transition={{ delay: 0.8 }}
               className="flex flex-wrap gap-4 pt-4"
             >
+
+              {/* Hire Me Button */}
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
+                <Link
+                  to="/contact"
+                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    animate={{ x: ["-100%", "100%"] }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                      ease: "easeInOut",
+                    }}
+                  />
+
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                    Let's Talk
+                  </motion.span>
+
+                  <motion.div
+                    className="relative z-10"
+                    animate={{ x: [0, 3, 0] }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <ArrowRight size={16} className="text-[#E1E1E1]" />
+                  </motion.div>
+                </Link>
+              </motion.div>
+
               {/* Gallery Button */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
@@ -112,44 +152,7 @@ const Home: React.FC = () => {
                 </Link>
               </motion.div>
 
-              {/* Hire Me Button */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
-              >
-                <Link
-                  to="/portfolio"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                    animate={{ x: ["-100%", "100%"] }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                      repeatDelay: 2,
-                      ease: "easeInOut",
-                    }}
-                  />
-
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
-                    Let's Talk
-                  </motion.span>
-
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <ArrowRight size={16} className="text-[#E1E1E1]" />
-                  </motion.div>
-                </Link>
-              </motion.div>
+              
             </motion.div>
           </motion.div>
 
