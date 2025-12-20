@@ -101,7 +101,7 @@ const Contact = () => {
       title: "Email",
       description: "Send me an email",
       action: handleEmailClick,
-      color: "from-blue-500 to-cyan-500",
+      
       // detail: 'savanimeet11@gmail.com',
     },
     {
@@ -109,7 +109,7 @@ const Contact = () => {
       title: "WhatsApp",
       description: "Chat on WhatsApp",
       action: handlePhoneClick,
-      color: "from-green-500 to-emerald-500",
+      
       // detail: '+91 98243 57565',
     },
     {
@@ -117,7 +117,7 @@ const Contact = () => {
       title: "Call",
       description: "Give me a call",
       action: handleCallClick,
-      color: "from-purple-500 to-indigo-500",
+      
       // detail: '+91 98243 57565',
     },
     {
@@ -125,7 +125,7 @@ const Contact = () => {
       title: "LinkedIn",
       description: "Connect professionally",
       action: handleLinkedinClick,
-      color: "from-blue-600 to-blue-700",
+      
       // detail: 'meet-savani-30088931b',
     },
   ];
@@ -176,12 +176,12 @@ const Contact = () => {
             className="space-y-8"
           >
             {/* Contact Info Card */}
-            <div className="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
+            <div className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl backdrop-blur-sm p-8">
               <div className="flex items-center gap-3 mb-8">
-                <div className="p-2 bg-purple-600/20 rounded-lg">
-                  <User className="text-" size={24} />
+                <div className="p-3 bg-[#0F0F0F] shadow-inner shadow-white/30 rounded-full">
+                  <User className="text-slate-100" size={24} />
                 </div>
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+                <h3 className="text-2xl font-crimson">
                   Contact Information
                 </h3>
               </div>
@@ -194,36 +194,24 @@ const Contact = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + index * 0.1 }}
                     onClick={method.action}
-                    whileHover={{ scale: 1.02, x: 10 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group cursor-pointer p-4 rounded-xl bg-slate-700/30 hover:bg-slate-700/50 transition-all duration-300 border border-slate-600/30 hover:border-purple-500/50"
+                    className="group cursor-pointer p-4 shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl transition-all duration-300 "
                   >
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-12 h-12 bg-gradient-to-r ${method.color} rounded-xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 shadow-lg`}
+                        className={`w-12 h-12 rounded-xl shadow-inner shadow-white/30 bg-[#0f0f0f] flex items-center justify-center`}
                       >
                         {method.icon}
                       </div>
 
                       <div className="flex-1">
-                        <h4 className="font-semibold text-white group-hover:text-purple-400 transition-colors duration-300">
+                        <h4 className="font-semibold text-white  transition-colors duration-300">
                           {method.title}
                         </h4>
                         <p className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
                           {method.description}
                         </p>
-                        {/* <p className="text-xs text-purple-400 mt-1 font-mono">
-                          {method.detail}
-                        </p> */}
                       </div>
-
-                      <motion.div
-                        className="text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ repeat: Infinity, duration: 1.5 }}
-                      >
-                        →
-                      </motion.div>
                     </div>
                   </motion.div>
                 ))}

@@ -135,7 +135,7 @@ const Portfolio = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
-                className="rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 group"
+                className="rounded-2xl overflow-hidden transition-all duration-300 group"
               >
                 <div className="relative overflow-hidden h-64">
                   <img
