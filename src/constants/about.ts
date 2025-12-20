@@ -2,14 +2,14 @@ export const skills = [
   "Product Design",
   "UX Design",
   "UI Design",
-  "Framer",
+  "Photoshop",
   "Branding",
-  "Webflow",
+  "Affinity",
+  "Framer",
+  "Figma",
 ];
 
 export const experience = [
-  { role: "Freelance", company: "GreenLeaf Co", year: "2021" },
-  { role: "UX/UI Designer", company: "UrbanFit Studio", year: "2022" },
-  { role: "Product Designer", company: "PixelCraft Studios", year: "2023" },
-  { role: "Graphic Designer", company: "VistaWorks", year: "2024" },
+  { role: "Freelance", company: "Independent Designer", year: "2025" },
+  { role: "Graphic Designer", company: "Telegraph Solutions", year: "2024" },
 ];
