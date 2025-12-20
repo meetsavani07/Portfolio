@@ -204,7 +204,7 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/15  bg-[#0f0f0f] justify-center"
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/15 bg-[#0f0f0f] justify-center"
             >
               <p className="text-gray-300 text-base leading-relaxed">
                 I'm Meet Savani, a dedicated Web Designer & Developer based in
