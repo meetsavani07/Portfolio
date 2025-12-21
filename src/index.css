@@ -16,15 +16,7 @@
   --font-cormorant: 'Cormorant Garamond', serif;
   --font-libre: 'Libre Baskerville', serif;
 }
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
+
 
 body {
   @apply bg-black;
