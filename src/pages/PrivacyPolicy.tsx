@@ -9,7 +9,7 @@ const PrivacyPolicy = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10 bg-gradient-to-br from-black"
+      className="min-h-screen pt-10 bg-linear-to-br from-black"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
@@ -20,10 +20,10 @@ const PrivacyPolicy = () => {
           className="text-center mb-12"
         >
           <div className="relative inline-block mb-6">
-            <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-5xl font-black bg-linear-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
               Privacy Policy
             </h1>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
+            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-linear-to-r from-purple-400 to-pink-600 rounded-full"></div>
           </div>
           
           <p className="text-gray-300 text-lg font-mono mb-6">
@@ -44,7 +44,7 @@ const PrivacyPolicy = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50"
+          className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-8 border border-slate-700/50"
         >
           <div className="space-y-8 text-gray-300 font-mono leading-relaxed">
             

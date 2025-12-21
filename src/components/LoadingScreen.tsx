@@ -45,7 +45,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.1 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 bg-gradient-to-br from-black to-black/20 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-linear-to-br from-black to-black/20 flex items-center justify-center"
         >
           {/* Main loading content */}
           <div className="relative z-10 text-center">
@@ -58,7 +58,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             >
               {/* Animated Name */}
               <motion.div
-                className="text-5xl md:text-6xl font-transcity sm:tracking-wider mb-4 bg-gradient-to-b from-[#FFFAFA] to-[#545353] bg-clip-text text-transparent"
+                className="text-5xl md:text-6xl font-transcity sm:tracking-wider mb-4 bg-linear-to-b from-[#FFFAFA] to-[#545353] bg-clip-text text-transparent"
                 initial={{
                   opacity: 0,
                   y: 50,
@@ -86,7 +86,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
                 {loadingTexts[currentText].split("").map((char, index) => (
                   <motion.span
                     key={`${currentText}-${index}`}
-                    className="inline-block text-lg sm:text-xl font-playfair font-black bg-gradient-to-b from-[#c2c0c0] to-[#545353] bg-clip-text text-transparent"
+                    className="inline-block text-lg sm:text-xl font-playfair font-black bg-linear-to-b from-[#c2c0c0] to-[#545353] bg-clip-text text-transparent"
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
@@ -121,7 +121,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
 
               {/* Inner pulsing circle */}
               <motion.div
-                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-b from-white to-[#545353] rounded-full"
+                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-linear-to-b from-white to-[#545353] rounded-full"
                 animate={{
                   scale: [1, 1.2, 1],
                   opacity: [0.7, 1, 0.7],
@@ -140,14 +140,14 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               {/* mt-32 */}
               <div className="bg-slate-800/50 rounded-full h-2 overflow-hidden border border-slate-700/50">
                 <motion.div
-                  className="h-full bg-gradient-to-br from-white to-[#545353] rounded-full relative overflow-hidden"
+                  className="h-full bg-linear-to-br from-white to-[#545353] rounded-full relative overflow-hidden"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
                 >
                   {/* Shimmer effect on progress bar */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent -skew-x-12"
                     animate={{
                       x: ["-100%", "100%"],
                     }}

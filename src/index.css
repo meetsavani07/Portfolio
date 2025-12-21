@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-transcity: Transcity;
+  --font-playfair: 'Playfair Display', serif;
+  --font-inter: Inter;
+  --font-satoshi: Satoshi;
+  --font-crimson: 'Crimson Pro', serif;
+  --font-sans: sans-serif;
+  --font-times: 'Times New Roman', serif;
+  --font-pacifico: 'Pacifico', cursive;
+  --font-vibes: 'Great Vibes', cursive;
+  --font-hero: 'Instrument Serif';
+  --font-merriweather: 'Merriweather', serif;
+  --font-lora: 'Lora', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-libre: 'Libre Baskerville', serif;
+}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 body {
   @apply bg-black;

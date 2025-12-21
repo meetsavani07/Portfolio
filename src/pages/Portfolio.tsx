@@ -100,7 +100,7 @@ const Portfolio = () => {
                 >
                   {filter === category && (
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
                       animate={{
                         x: ["-100%", "100%"],
                       }}

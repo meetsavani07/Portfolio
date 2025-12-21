@@ -48,7 +48,7 @@ const MyJourney = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10 bg-gradient-to-br from-black"
+      className="min-h-screen pt-10 bg-linear-to-br from-black"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header Section */}
@@ -59,10 +59,10 @@ const MyJourney = () => {
           className="text-center mb-20"
         >
           <div className="relative inline-block mb-6">
-            <h2 className="text-5xl font-black h-14 bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+            <h2 className="text-5xl font-black h-14 bg-linear-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
               My Journey
             </h2>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
+            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-linear-to-r from-purple-400 to-pink-600 rounded-full"></div>
           </div>
           <p className="text-gray-300 max-w-3xl mx-auto text-lg font-mono leading-relaxed">
             Discover my professional journey, technical expertise, and creative
@@ -77,15 +77,15 @@ const MyJourney = () => {
           transition={{ delay: 0.3 }}
           className="mb-16"
         >
-          <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-2xl"></div>
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-pink-500/20 to-orange-500/20 rounded-full blur-2xl"></div>
+          <div className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-8 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-linear-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-2xl"></div>
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-linear-to-tr from-pink-500/20 to-orange-500/20 rounded-full blur-2xl"></div>
 
             <div className="relative z-10 grid lg:grid-cols-3 gap-8 items-center">
               {/* Profile Info */}
               <div className="lg:col-span-2">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <div className="w-16 h-16 bg-linear-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <User className="text-white" size={32} />
                   </div>
                   <div>
@@ -146,7 +146,7 @@ const MyJourney = () => {
                 >
                   {/* Animated background glow */}
                   <motion.div
-                    className="absolute -inset-1 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                    className="absolute -inset-1 bg-linear-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-xl blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
                         'linear-gradient(45deg, #059669, #0d9488, #0891b2)',
@@ -188,11 +188,11 @@ const MyJourney = () => {
 
                   <button
                     onClick={handleViewPDF}
-                    className="relative w-full bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:via-teal-700 hover:to-cyan-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 font-semibold overflow-hidden"
+                    className="relative w-full bg-linear-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:via-teal-700 hover:to-cyan-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 font-semibold overflow-hidden"
                   >
                     {/* Shimmer effect */}
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                       animate={{
                         x: ['-100%', '100%'],
                       }}
@@ -256,7 +256,7 @@ const MyJourney = () => {
                 >
                   {/* Animated background glow */}
                   <motion.div
-                    className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                    className="absolute -inset-1 bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 rounded-xl blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                     animate={{
                       background: [
                         'linear-gradient(45deg, #2563eb, #9333ea, #ec4899)',
@@ -298,11 +298,11 @@ const MyJourney = () => {
 
                   <button
                     onClick={handleDownloadPDF}
-                    className="relative w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 font-semibold overflow-hidden"
+                    className="relative w-full bg-linear-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 font-semibold overflow-hidden"
                   >
                     {/* Shimmer effect */}
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                       animate={{
                         x: ['-100%', '100%'],
                       }}
@@ -372,9 +372,9 @@ const MyJourney = () => {
             className="space-y-8"
           >
             {/* Technical Skills with Infinite Scroll */}
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300 overflow-hidden">
+            <div className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300 overflow-hidden">
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-linear-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
                   <Code2 className="text-white" size={24} />
                 </div>
                 <h3 className="text-2xl font-bold text-white">
@@ -385,8 +385,8 @@ const MyJourney = () => {
               {/* Infinite Scroll Container */}
               <div className="relative h-80 overflow-hidden">
                 {/* Gradient overlays for smooth fade effect */}
-                <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-slate-800/50 to-transparent z-10"></div>
-                <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-slate-800/50 to-transparent z-10"></div>
+                <div className="absolute top-0 left-0 right-0 h-8 bg-linear-to-b from-slate-800/50 to-transparent z-10"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-8 bg-linear-to-t from-slate-800/50 to-transparent z-10"></div>
 
                 {/* Scrolling Skills Container */}
                 <motion.div
@@ -412,7 +412,7 @@ const MyJourney = () => {
                       transition={{ duration: 0.2 }}
                     >
                       <motion.div
-                        className="w-12 h-12 bg-slate-700/50 rounded-xl flex items-center justify-center flex-shrink-0"
+                        className="w-12 h-12 bg-slate-700/50 rounded-xl flex items-center justify-center shrink-0"
                         whileHover={{
                           scale: 1.2,
                           rotate: 360,
@@ -437,7 +437,7 @@ const MyJourney = () => {
                         {/* Animated skill level bar */}
                         <div className="mt-2 w-full bg-slate-600/30 rounded-full h-2 overflow-hidden">
                           <motion.div
-                            className={`h-full bg-gradient-to-r ${skill.color} rounded-full`}
+                            className={`h-full bg-linear-to-r ${skill.color} rounded-full`}
                             initial={{ width: 0 }}
                             animate={{ width: '85%' }}
                             transition={{
@@ -469,7 +469,7 @@ const MyJourney = () => {
 
               {/* Skills Summary */}
               <motion.div
-                className="mt-6 p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl border border-blue-500/20"
+                className="mt-6 p-4 bg-linear-to-r from-blue-500/10 to-purple-500/10 rounded-xl border border-blue-500/20"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
@@ -486,9 +486,9 @@ const MyJourney = () => {
             </div>
 
             {/* Certifications */}
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
+            <div className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-6 border border-slate-700/50 hover:border-purple-500/30 transition-all duration-300">
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-linear-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
                   <Award className="text-white" size={24} />
                 </div>
                 <h3 className="text-2xl font-bold text-white">
@@ -504,11 +504,11 @@ const MyJourney = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6 + index * 0.1 }}
                     whileHover={{ scale: 1.02, y: -2 }}
-                    className="group p-4 rounded-xl bg-gradient-to-r from-slate-700/40 to-slate-600/40 hover:from-purple-600/20 hover:to-pink-600/20 transition-all duration-300 border border-slate-600/30 hover:border-purple-500/50 cursor-pointer"
+                    className="group p-4 rounded-xl bg-linear-to-r from-slate-700/40 to-slate-600/40 hover:from-purple-600/20 hover:to-pink-600/20 transition-all duration-300 border border-slate-600/30 hover:border-purple-500/50 cursor-pointer"
                   >
                     <div className="flex items-start gap-4">
                       <div
-                        className={`w-12 h-12 bg-gradient-to-r ${cert.color} rounded-xl flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                        className={`w-12 h-12 bg-linear-to-r ${cert.color} rounded-xl flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform duration-300`}
                       >
                         {cert.icon}
                       </div>
@@ -541,9 +541,9 @@ const MyJourney = () => {
             className="lg:col-span-2 space-y-8"
           >
             {/* Experience */}
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-green-500/30 transition-all duration-300">
+            <div className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-8 border border-slate-700/50 hover:border-green-500/30 transition-all duration-300">
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-linear-to-r from-green-500 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg">
                   <Briefcase className="text-white" size={24} />
                 </div>
                 <h3 className="text-2xl font-bold text-white">
@@ -566,12 +566,12 @@ const MyJourney = () => {
                     className="relative pl-8 border-l-2 border-green-500/30 hover:border-green-500 transition-all duration-300 group cursor-pointer"
                   >
                     <motion.div
-                      className="absolute w-5 h-5 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full -left-[11px] top-3 shadow-lg shadow-green-500/50"
+                      className="absolute w-5 h-5 bg-linear-to-r from-green-500 to-emerald-500 rounded-full -left-[11px] top-3 shadow-lg shadow-green-500/50"
                       whileHover={{ scale: 1.3, rotate: 360 }}
                       transition={{ duration: 0.3 }}
                     />
 
-                    <div className="bg-gradient-to-r from-slate-700/40 to-slate-600/40 rounded-xl p-6 group-hover:from-green-600/10 group-hover:to-emerald-600/10 transition-all duration-300 border border-slate-600/30 hover:border-green-500/50 hover:shadow-lg hover:shadow-green-500/10">
+                    <div className="bg-linear-to-r from-slate-700/40 to-slate-600/40 rounded-xl p-6 group-hover:from-green-600/10 group-hover:to-emerald-600/10 transition-all duration-300 border border-slate-600/30 hover:border-green-500/50 hover:shadow-lg hover:shadow-green-500/10">
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                         <div className="flex items-center gap-3">
                           <h4 className="text-xl font-bold text-white group-hover:text-green-400 transition-colors duration-300">
@@ -645,7 +645,7 @@ const MyJourney = () => {
                               className="text-gray-300 text-sm flex items-start gap-3 group-hover:text-gray-200 transition-all duration-300 cursor-pointer"
                             >
                               <motion.span
-                                className="w-2 h-2 bg-green-400 rounded-full mt-2 flex-shrink-0"
+                                className="w-2 h-2 bg-green-400 rounded-full mt-2 shrink-0"
                                 whileHover={{ scale: 1.5 }}
                               />
                               {achievement}
@@ -660,9 +660,9 @@ const MyJourney = () => {
             </div>
 
             {/* Education */}
-            <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50 hover:border-orange-500/30 transition-all duration-300">
+            <div className="bg-slate-800/50 backdrop-blur-xs rounded-2xl p-8 border border-slate-700/50 hover:border-orange-500/30 transition-all duration-300">
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-linear-to-r from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
                   <GraduationCap className="text-white" size={24} />
                 </div>
                 <h3 className="text-2xl font-bold text-white">Education</h3>
@@ -683,12 +683,12 @@ const MyJourney = () => {
                     className="relative pl-8 border-l-2 border-orange-500/30 hover:border-orange-500 transition-all duration-300 group cursor-pointer"
                   >
                     <motion.div
-                      className="absolute w-5 h-5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full -left-[11px] top-3 shadow-lg shadow-orange-500/50"
+                      className="absolute w-5 h-5 bg-linear-to-r from-orange-500 to-red-500 rounded-full -left-[11px] top-3 shadow-lg shadow-orange-500/50"
                       whileHover={{ scale: 1.3, rotate: 360 }}
                       transition={{ duration: 0.3 }}
                     />
 
-                    <div className="bg-gradient-to-r from-slate-700/40 to-slate-600/40 rounded-xl p-6 group-hover:from-orange-600/10 group-hover:to-red-600/10 transition-all duration-300 border border-slate-600/30 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/10">
+                    <div className="bg-linear-to-r from-slate-700/40 to-slate-600/40 rounded-xl p-6 group-hover:from-orange-600/10 group-hover:to-red-600/10 transition-all duration-300 border border-slate-600/30 hover:border-orange-500/50 hover:shadow-lg hover:shadow-orange-500/10">
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                         <div className="flex items-center gap-3">
                           <h4 className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors duration-300">
@@ -762,7 +762,7 @@ const MyJourney = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4"
           onClick={() => setShowPDFModal(false)}
         >
           <motion.div
@@ -776,7 +776,7 @@ const MyJourney = () => {
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-linear-to-r from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center">
                   <Eye className="text-white" size={20} />
                 </div>
                 <div>
@@ -802,7 +802,7 @@ const MyJourney = () => {
             {/* PDF Viewer Options */}
             <div className="bg-slate-700/30 rounded-xl p-6 mb-6">
               <div className="text-center space-y-4">
-                <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <div className="w-20 h-20 bg-linear-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                   <Eye className="text-white" size={32} />
                 </div>
 
@@ -822,7 +822,7 @@ const MyJourney = () => {
                   >
                     {/* Animated background glow */}
                     <motion.div
-                      className="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                      className="absolute -inset-1 bg-linear-to-r from-emerald-600 to-teal-600 rounded-xl blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                       animate={{
                         background: [
                           'linear-gradient(45deg, #059669, #0d9488)',
@@ -864,11 +864,11 @@ const MyJourney = () => {
 
                     <button
                       onClick={handleViewInNewTab}
-                      className="relative bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 font-semibold overflow-hidden"
+                      className="relative bg-linear-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-emerald-500/25 font-semibold overflow-hidden"
                     >
                       {/* Shimmer effect */}
                       <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                        className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                         animate={{
                           x: ['-100%', '100%'],
                         }}
@@ -931,7 +931,7 @@ const MyJourney = () => {
                   >
                     {/* Animated background glow */}
                     <motion.div
-                      className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                      className="absolute -inset-1 bg-linear-to-r from-blue-600 to-purple-600 rounded-xl blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                       animate={{
                         background: [
                           'linear-gradient(45deg, #2563eb, #9333ea)',
@@ -973,11 +973,11 @@ const MyJourney = () => {
 
                     <button
                       onClick={handleDownloadPDF}
-                      className="relative bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 font-semibold overflow-hidden"
+                      className="relative bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-lg hover:shadow-blue-500/25 font-semibold overflow-hidden"
                     >
                       {/* Shimmer effect */}
                       <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                        className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                         animate={{
                           x: ['-100%', '100%'],
                         }}

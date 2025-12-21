@@ -85,7 +85,7 @@ const Home: React.FC = () => {
                   className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
                     transition={{
                       duration: 1.5,
@@ -124,7 +124,7 @@ const Home: React.FC = () => {
                   className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
                     transition={{
                       duration: 1.5,
@@ -168,7 +168,7 @@ const Home: React.FC = () => {
               initial={{ rotate: -2, scale: 0.95 }}
               animate={{ rotate: 0, scale: 1 }}
               transition={{ delay: 0.6, duration: 0.5 }}
-              className="relative bg-gradient-to-br from-[#0f0f0f] to-[#0f0f0f] rounded-3xl p-8 border border-white/10 shadow-2xl overflow-hidden group"
+              className="relative bg-linear-to-br from-[#0f0f0f] to-[#0f0f0f] rounded-3xl p-8 border border-white/10 shadow-2xl overflow-hidden group"
             >
               {/* Decorative corner accents */}
               <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-white/20 rounded-tl-3xl"></div>
@@ -192,7 +192,7 @@ const Home: React.FC = () => {
                     initial={{ width: 0 }}
                     animate={{ width: "100%" }}
                     transition={{ delay: 1.2, duration: 0.8 }}
-                    className="h-[2px] bg-gradient-to-r from-white/60 via-white/20 to-transparent mt-2"
+                    className="h-[2px] bg-linear-to-r from-white/60 via-white/20 to-transparent mt-2"
                   />
                 </div>
               </motion.div>
@@ -203,7 +203,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-xs"
                 >
                   Designer
                 </motion.span>
@@ -211,7 +211,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1.1, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-xs"
                 >
                   Developer
                 </motion.span>
@@ -219,7 +219,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1.2, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-xs"
                 >
                   Creator
                 </motion.span>

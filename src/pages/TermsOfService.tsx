@@ -1,14 +1,13 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   FileText,
   Shield,
-  Users,
   AlertCircle,
   Mail,
   Phone,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
 const TermsOfService = () => {
   return (
@@ -17,24 +16,26 @@ const TermsOfService = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10 bg-gradient-to-br from-black "
+      className="min-h-screen pt-10"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-12"
         >
-          <div className="relative inline-block mb-6">
-            <h1 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-              Terms of Service
+          <div className="relative inline-flex mb-4">
+            <h1 className="text-4xl md:text-5xl font-black font-satoshi">
+              Terms of{" "}
+              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+                Service
+              </span>
             </h1>
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-full"></div>
           </div>
 
-          <p className="text-gray-300 text-lg font-mono mb-6">
+          <p className="text-gray-500 text-lg font-mono mb-6">
             Last updated:{" "}
             {new Date().toLocaleDateString("en-US", {
               year: "numeric",
@@ -45,7 +46,7 @@ const TermsOfService = () => {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors duration-300 font-medium"
+            className="inline-flex items-center gap-2 text-lg font-merriweather"
           >
             <ArrowLeft size={20} />
             Back to Contact
@@ -57,78 +58,46 @@ const TermsOfService = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-slate-700/50"
+          className="shadow-inner shadow-white/25 bg-[#0f0f0f] rounded-3xl p-8 "
         >
           <div className="space-y-8 text-gray-300 font-mono leading-relaxed">
             {/* Introduction */}
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <FileText className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+                  <FileText size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">Introduction</h2>
               </div>
-              <p className="mb-4">
-                Welcome to Meet Savani's freelance web development services.
+              <p className="mb-4 text-gray-400">
+                Welcome to Meet Savani's freelance graphic design services.
                 These Terms of Service ("Terms") govern your use of our services
                 and form a legally binding agreement between you ("Client") and
                 Meet Savani ("Service Provider", "we", "us", or "our").
               </p>
-              <p>
+              <p className="text-gray-400">
                 By engaging our services or using our website, you agree to be
                 bound by these Terms. If you do not agree to these Terms, please
                 do not use our services.
               </p>
             </section>
 
-            {/* Services */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <Users className="text-purple-400" size={24} />
-                <h2 className="text-2xl font-bold text-white">
-                  Services Provided
-                </h2>
-              </div>
-              <div className="space-y-3">
-                <p>
-                  <strong className="text-purple-400">Web Development:</strong>{" "}
-                  Custom website development using modern technologies including
-                  React.js, Next.js, and TypeScript.
-                </p>
-                <p>
-                  <strong className="text-purple-400">UI/UX Design:</strong>{" "}
-                  User interface and user experience design services using
-                  Figma, Adobe XD, and other design tools.
-                </p>
-                <p>
-                  <strong className="text-purple-400">
-                    Frontend Development:
-                  </strong>{" "}
-                  Responsive frontend implementations with modern frameworks and
-                  best practices.
-                </p>
-                <p>
-                  <strong className="text-purple-400">
-                    Technical Consulting:
-                  </strong>{" "}
-                  Expert advice on technology stack, architecture decisions, and
-                  project optimization.
-                </p>
-              </div>
-            </section>
-
             {/* Project Terms */}
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+                <Shield  size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">
                   Project Terms & Conditions
                 </h2>
               </div>
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-purple-400 mb-2">
-                    Project Scope
+                  <h3 className="text-xl font-['Playfair_Display'] font-normal mb-2">
+                    Project Scope :-
                   </h3>
-                  <p>
+                  <p className="text-gray-400">
                     All projects require a detailed scope of work document
                     outlining deliverables, timelines, and specifications.
                     Changes to the project scope may result in additional
@@ -137,8 +106,8 @@ const TermsOfService = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-purple-400 mb-2">
-                    Payment Terms
+                  <h3 className="text-lg font-['Playfair_Display'] font-normal  mb-2">
+                    Payment Terms :-
                   </h3>
                   <ul className="list-disc list-inside space-y-1 ml-4">
                     <li>
@@ -177,14 +146,16 @@ const TermsOfService = () => {
             {/* Intellectual Property */}
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <AlertCircle className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+                <AlertCircle size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">
                   Intellectual Property
                 </h2>
               </div>
               <div className="space-y-3">
                 <p>
-                  Upon full payment, all custom code and designs created
+                  Upon full payment, all design files and designs created
                   specifically for your project will be transferred to you.
                   However, we retain the right to:
                 </p>
@@ -195,7 +166,7 @@ const TermsOfService = () => {
                   <li>
                     Display the work in our portfolio (unless otherwise agreed)
                   </li>
-                  <li>Reuse non-proprietary code components and frameworks</li>
+                  <li>Reuse non-proprietary design files components and creative assets</li>
                 </ul>
               </div>
             </section>
@@ -203,7 +174,9 @@ const TermsOfService = () => {
             {/* Liability */}
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <Shield className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+                <Shield size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">
                   Limitation of Liability
                 </h2>
@@ -223,7 +196,10 @@ const TermsOfService = () => {
             {/* Termination */}
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <AlertCircle className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+
+                <AlertCircle size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">Termination</h2>
               </div>
               <p className="mb-4">
@@ -238,9 +214,11 @@ const TermsOfService = () => {
             </section>
 
             {/* Contact Information */}
-            <section className="bg-slate-700/30 p-6 rounded-xl border border-slate-600/30">
+            <section className="bg-[#0f0f0f] shadow-inner shadow-white/20 p-6 rounded-3xl">
               <div className="flex items-center gap-3 mb-4">
-                <Mail className="text-purple-400" size={24} />
+                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
+                <Mail size={24} />
+                </div>
                 <h2 className="text-2xl font-bold text-white">
                   Contact Information
                 </h2>
@@ -251,11 +229,17 @@ const TermsOfService = () => {
               </p>
               <div className="space-y-2">
                 <p className="flex items-center gap-2">
-                  <Mail size={16} className="text-purple-400" />
+                  <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
+
+                  <Mail size={16} />
+                  </div>
                   <span>Email: savanimeet11@gmail.com</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Phone size={16} className="text-purple-400" />
+                  <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
+
+                  <Phone size={16} />
+                  </div>
                   <span>Phone: +91 98243 57565</span>
                 </p>
               </div>
@@ -263,14 +247,14 @@ const TermsOfService = () => {
 
             {/* Updates */}
             <section className="text-center pt-6 border-t border-slate-700/50">
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-400 mb-4">
                 We reserve the right to update these Terms of Service at any
                 time. Clients will be notified of any significant changes via
                 email.
               </p>
               <Link
                 to="/contact"
-                className="inline-flex my-5 items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors duration-300 font-medium"
+                className="inline-flex items-center gap-2 text-lg font-merriweather"
               >
                 <ArrowLeft size={20} />
                 Back to Contact

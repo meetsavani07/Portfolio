@@ -72,7 +72,7 @@ const Contact = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10 bg-gradient-to-br from-black"
+      className="min-h-screen pt-10 bg-linear-to-br from-black"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
@@ -112,7 +112,7 @@ const Contact = () => {
             className="space-y-8"
           >
             {/* Contact Info Card */}
-            <div className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl backdrop-blur-sm p-8">
+            <div className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl backdrop-blur-xs p-8">
               <div className="flex items-center gap-3 mb-8">
                 <div className="p-3 bg-[#0F0F0F] shadow-inner shadow-white/30 rounded-full">
                   <User className="text-slate-100" size={24} />
@@ -185,9 +185,9 @@ const Contact = () => {
                     type="text"
                     required
                     className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-none
-focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,67,67,0.781),_inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
+focus:outline-hidden
+focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                     placeholder="Your Name"
                     name="Name"
                   />
@@ -201,9 +201,9 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                     type="email"
                     required
                     className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-none
-focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,67,67,0.781),_inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
+focus:outline-hidden
+focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                     placeholder="Your Email"
                     name="Email"
                   />
@@ -218,9 +218,9 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                   type="text"
                   required
                   className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-none
-focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,67,67,0.781),_inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
+focus:outline-hidden
+focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Company Name || Website"
                   name="Company"
                 />
@@ -234,9 +234,9 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                   type="text"
                   required
                   className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-none
-focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,67,67,0.781),_inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
+focus:outline-hidden
+focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Service"
                   name="Expertise"
                 />
@@ -250,9 +250,9 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                   rows={6}
                   required
                   className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-none
-focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,67,67,0.781),_inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
+focus:outline-hidden
+focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Describe your project requirements, timeline, budget range, and any specific needs for freelance work..."
                   name="Message"
                 ></textarea>
@@ -316,7 +316,7 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
               >
                 {/* Animated background glow */}
                 <motion.div
-                  className="absolute -inset-1 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full blur opacity-0 group-hover:opacity-75 transition-all duration-500"
+                  className="absolute -inset-1 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                   transition={{
                     duration: 3,
                     repeat: Infinity,
@@ -329,7 +329,7 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                   disabled={!agreedToTerms}
                   className={`relative w-full px-6 py-4 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 font-semibold overflow-hidden ${
                     agreedToTerms
-                      ? "shadow-[2px_2px_5px_black,_inset_2px_2px_5px_rgb(53,51,51),_-1px_-1px_20px_rgba(59,56,56,0.781)] bg-[#0f0f0f] rounded-full cursor-pointer"
+                      ? "shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)] bg-[#0f0f0f] rounded-full cursor-pointer"
                       : "bg-[#0a0a0a] shadow-inner shadow-white/10 text-slate-400 cursor-not-allowed"
                   }`}
                 >
@@ -359,7 +359,7 @@ focus:shadow-[2px_2px_5px_black,_inset_2px_2px_5px_black,_-1px_-1px_5px_rgba(68,
                   {/* Shimmer effect */}
                   {agreedToTerms && (
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                       animate={{
                         x: ["-100%", "100%"],
                       }}

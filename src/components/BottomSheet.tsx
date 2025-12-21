@@ -122,7 +122,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               duration: isClosing ? 0.3 : 0.3,
               ease: isClosing ? 'easeIn' : 'easeOut',
             }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40"
             onClick={handleClose}
           />
 
@@ -210,7 +210,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 <div className="relative -mx-6 mb-6">
                   <div
                     className={`relative ${
-                      isDesktop ? 'h-72 md:h-96 lg:h-[28rem]' : 'h-56 md:h-64'
+                      isDesktop ? 'h-72 md:h-96 lg:h-112' : 'h-56 md:h-64'
                     } overflow-hidden bg-slate-800/50`}
                   >
                     <motion.img
@@ -222,15 +222,15 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       transition={{ duration: 0.6 }}
                     />
                     {/* Enhanced gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/40 to-slate-900/10" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-slate-900/20 via-transparent to-slate-900/20" />
+                    <div className="absolute inset-0 bg-linear-to-t from-slate-900/95 via-slate-900/40 to-slate-900/10" />
+                    <div className="absolute inset-0 bg-linear-to-r from-slate-900/20 via-transparent to-slate-900/20" />
 
                     {/* Close Button */}
                     <motion.button
                       whileHover={{ scale: 1.1, rotate: 90 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={handleClose}
-                      className="absolute top-4 right-4 w-10 h-10 bg-black/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-red-500/50 transition-colors duration-300 z-10"
+                      className="absolute top-4 right-4 w-10 h-10 bg-black/50 backdrop-blur-xs rounded-full flex items-center justify-center text-white hover:bg-red-500/50 transition-colors duration-300 z-10"
                     >
                       <motion.div
                         animate={{
@@ -347,7 +347,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-4 rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
+                    className="flex items-center justify-center gap-3 w-full bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-4 rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
                   >
                     <ExternalLink size={20} />
                     <span>View Live Demo</span>
@@ -475,7 +475,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         transition={{ delay: 0.8 + index * 0.1 }}
                         className="flex items-start gap-3 bg-slate-800/30 p-3 rounded-lg"
                       >
-                        <div className="w-2 h-2 bg-purple-400 rounded-full mt-2 flex-shrink-0" />
+                        <div className="w-2 h-2 bg-purple-400 rounded-full mt-2 shrink-0" />
                         <span
                           className={`text-gray-300 ${
                             isDesktop ? 'text-base' : 'text-sm'
@@ -511,7 +511,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ delay: 1 + index * 0.05 }}
                         whileHover={{ scale: 1.05 }}
-                        className={`bg-gradient-to-r from-purple-600/20 to-pink-600/20 text-purple-400 px-3 py-2 rounded-full ${
+                        className={`bg-linear-to-r from-purple-600/20 to-pink-600/20 text-purple-400 px-3 py-2 rounded-full ${
                           isDesktop ? 'text-base' : 'text-sm'
                         } font-medium border border-purple-500/30`}
                       >

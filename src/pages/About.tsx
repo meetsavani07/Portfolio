@@ -54,7 +54,7 @@ const About: React.FC = () => {
             <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/15 bg-[#0f0f0f]">
               {/* Profile Image Section */}
               <div className="relative">
-                <div className="aspect-[3/4] flex items-center justify-center p-4 sm:p-8">
+                <div className="aspect-3/4 flex items-center justify-center p-4 sm:p-8">
                   <img
                     src={avatar}
                     alt="Meet Savani"

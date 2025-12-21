@@ -86,7 +86,7 @@ const ClientReviews: React.FC = () => {
                   isLarge ? 'md:col-span-1 lg:col-span-2 lg:row-span-1' : ''
                 }`}
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/10x to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-br from-white/10x to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 {/* Header */}
                 <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -121,7 +121,7 @@ const ClientReviews: React.FC = () => {
                 </div>
 
                 {/* Quote */}
-                <motion.p className="text-gray-300 text-sm sm:text-base leading-relaxed flex-grow relative z-10 font-inter">
+                <motion.p className="text-gray-300 text-sm sm:text-base leading-relaxed grow relative z-10 font-inter">
                   "{client.review}"
                 </motion.p>
 
@@ -130,7 +130,7 @@ const ClientReviews: React.FC = () => {
                   initial={{ width: 0 }}
                   whileInView={{ width: '100%' }}
                   transition={{ delay: 0.7 + index * 0.08, duration: 0.8 }}
-                  className="mt-6 h-px bg-gradient-to-r from-white/20 via-white/5 to-transparent"
+                  className="mt-6 h-px bg-linear-to-r from-white/20 via-white/5 to-transparent"
                 />
               </motion.div>
             );

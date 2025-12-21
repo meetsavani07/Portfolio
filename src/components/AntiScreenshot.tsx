@@ -19,8 +19,8 @@ export default function AntiScreenshot({ children, user, sessionId }: AntiScreen
       if (e.key === "PrintScreen") {
         const body = document.querySelector("body");
         if (body) {
-          body.classList.add("blur-sm");
-          setTimeout(() => body.classList.remove("blur-sm"), 2000);
+          body.classList.add("blur-xs");
+          setTimeout(() => body.classList.remove("blur-xs"), 2000);
         }
       }
 

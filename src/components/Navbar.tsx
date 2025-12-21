@@ -25,7 +25,7 @@ const Navbar = () => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="text-xl sm:text-2xl font-black font-transcity sm:tracking-wider bg-gradient-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent  select-none"
+          className="text-xl sm:text-2xl font-black font-transcity sm:tracking-wider bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent  select-none"
         >
           MEET SAVANI
         </motion.div>
@@ -58,14 +58,14 @@ const Navbar = () => {
                 {active && (
                   <motion.span
                     layoutId="activeUnderline"
-                    className="absolute left-0 right-0 -bottom-1 h-[2px] bg-gradient-to-r from-[#d4d4d4] to-[#505050] rounded-full"
+                    className="absolute left-0 right-0 -bottom-1 h-[2px] bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
                     transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
                   />
                 )}
 
                 {/* Hover underline */}
                 {!active && (
-                  <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-gradient-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
+                  <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-linear-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
                 )}
               </motion.div>
             );
