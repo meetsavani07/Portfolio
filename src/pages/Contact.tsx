@@ -41,25 +41,25 @@ const Contact = () => {
 
   const contactMethods = [
     {
-      icon: <Mail size={24} />,
+      icon: <Mail size={20} />,
       title: "Email",
       description: "Send me an email",
       action: handleEmailClick,
     },
     {
-      icon: <MessageSquareText size={24} />,
+      icon: <MessageSquareText size={20} />,
       title: "WhatsApp",
       description: "Chat on WhatsApp",
       action: handlePhoneClick,
     },
     {
-      icon: <Phone size={24} />,
+      icon: <Phone size={20} />,
       title: "Call",
       description: "Give me a call",
       action: handleCallClick,
     },
     {
-      icon: <Linkedin size={24} />,
+      icon: <Linkedin size={20} />,
       title: "LinkedIn",
       description: "Connect professionally",
       action: handleLinkedinClick,
@@ -72,7 +72,7 @@ const Contact = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10 bg-linear-to-br from-black"
+      className="min-h-screen pt-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
@@ -112,7 +112,7 @@ const Contact = () => {
             className="space-y-8"
           >
             {/* Contact Info Card */}
-            <div className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl backdrop-blur-xs p-8">
+            <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl backdrop-blur-xs p-8">
               <div className="flex items-center gap-3 mb-8">
                 <div className="p-3 bg-[#0F0F0F] shadow-inner shadow-white/30 rounded-full">
                   <User className="text-slate-100" size={24} />
@@ -129,11 +129,11 @@ const Contact = () => {
                     transition={{ delay: 0.4 + index * 0.1 }}
                     onClick={method.action}
                     whileTap={{ scale: 0.98 }}
-                    className="group cursor-pointer p-4 shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl transition-all duration-300 "
+                    className="group cursor-pointer p-4 shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-full transition-all duration-300 "
                   >
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-12 h-12 rounded-xl shadow-inner shadow-white/30 bg-[#0f0f0f] flex items-center justify-center`}
+                        className={`w-12 h-12 rounded-full shadow-inner shadow-white/30 bg-[#0f0f0f] flex items-center justify-center`}
                       >
                         {method.icon}
                       </div>
@@ -158,7 +158,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8"
+            className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8"
           >
             <h3 className="text-2xl font-bold mb-6 font-crimson">
               Send a Message
@@ -263,7 +263,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
-                className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/20 rounded-2xl"
+                className="space-y-4 p-6 bg-[#0A0A0A] shadow-inner shadow-white/20 rounded-2xl"
               >
                 <h4 className="text-lg font-semibold mb-4">
                   Agreement Required
@@ -300,7 +300,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                   </span>
                 </motion.label> 
 
-                <div className="mt-4 p-3 bg-[#0f0f0f] shadow-inner shadow-white/30 rounded-xl">
+                <div className="mt-4 p-3 bg-[#0A0A0A] shadow-inner shadow-white/30 rounded-xl">
                   <p className="text-xs text-gray-400">
                     <span className="text-gray-300">📋 Note:</span> Agreement is
                     required to send your message. Your information will be used

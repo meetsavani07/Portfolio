@@ -58,7 +58,7 @@ const TermsOfService = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="shadow-inner shadow-white/25 bg-[#0f0f0f] rounded-3xl p-8 "
+          className="shadow-inner shadow-white/25 bg-[#0f0f0f] rounded-3xl p-8"
         >
           <div className="space-y-8 text-gray-300 font-mono leading-relaxed">
             {/* Introduction */}
@@ -69,16 +69,16 @@ const TermsOfService = () => {
                 </div>
                 <h2 className="text-2xl font-bold text-white">Introduction</h2>
               </div>
-              <p className="mb-4 text-gray-400">
-                Welcome to Meet Savani's freelance graphic design services.
-                These Terms of Service ("Terms") govern your use of our services
-                and form a legally binding agreement between you ("Client") and
-                Meet Savani ("Service Provider", "we", "us", or "our").
+              <p className="mb-4 text-gray-400 indent-8">
+                Welcome to Meet Savani’s freelance graphic design services.
+                These Terms of Service (“Terms”) outline how services are
+                provided and define the working relationship between you
+                (“Client”) and Meet Savani (“Service Provider”, “we”, “us”).
               </p>
-              <p className="text-gray-400">
-                By engaging our services or using our website, you agree to be
-                bound by these Terms. If you do not agree to these Terms, please
-                do not use our services.
+              <p className="text-gray-400 indent-8">
+                By engaging our services or using this website, you acknowledge
+                that you have read, understood, and agreed to these Terms. If
+                you do not agree, please refrain from using our services.
               </p>
             </section>
 
@@ -86,7 +86,7 @@ const TermsOfService = () => {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                <Shield  size={24} />
+                  <Shield size={24} />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
                   Project Terms & Conditions
@@ -98,10 +98,11 @@ const TermsOfService = () => {
                     Project Scope :-
                   </h3>
                   <p className="text-gray-400 indent-8">
-                    All projects require a detailed scope of work document
-                    outlining deliverables, timelines, and specifications.
-                    Changes to the project scope may result in additional
-                    charges.
+                    All projects require a clearly defined scope of work
+                    outlining deliverables, timelines, and specifications. Any
+                    changes or additions outside the agreed scope will be
+                    treated as scope changes and may result in additional costs
+                    and revised timelines..
                   </p>
                 </div>
 
@@ -111,11 +112,17 @@ const TermsOfService = () => {
                   </h3>
                   <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
                     <li>
-                      20%-30% deposit required before project commencement
+                      20% - 30% advance payment is required before project
+                      commencement
                     </li>
-                    <li>Remaining balance due upon project completion</li>
-                    <li>Payment terms: Net 15 days from invoice date</li>
-                    <li>Late payments may incur additional fees</li>
+                    <li>The remaining balance is due before final delivery</li>
+                    <li>
+                      Invoices are payable within 15 days from the invoice date
+                    </li>
+                    <li>
+                      Late payments may result in delays and may incur
+                      additional fees
+                    </li>
                   </ul>
                 </div>
 
@@ -124,9 +131,11 @@ const TermsOfService = () => {
                     Revisions & Changes :-
                   </h3>
                   <p className="text-gray-400 indent-8">
-                    Each project includes up to 3 rounds of revisions.
-                    Additional revisions will be charged at the agreed hourly
-                    rate. Major scope changes require a new agreement.
+                    Each project includes up to three (3) revision rounds based
+                    on the approved scope. Revisions apply only to existing
+                    deliverables and do not include new concepts or features.
+                    Additional revisions will be billed at the agreed hourly
+                    rate. Major changes require a new agreement.
                   </p>
                 </div>
 
@@ -135,9 +144,10 @@ const TermsOfService = () => {
                     Timeline & Delivery :-
                   </h3>
                   <p className="text-gray-400 indent-8">
-                    Project timelines are estimates and may vary based on client
-                    feedback, scope changes, and external dependencies. We
-                    strive to meet all agreed deadlines.
+                    Project timelines are estimates and depend on timely client
+                    feedback, approvals, and scope stability. Delays caused by
+                    the client may affect delivery schedules. While every effort
+                    is made to meet deadlines, timelines are not guaranteed.
                   </p>
                 </div>
               </div>
@@ -147,26 +157,28 @@ const TermsOfService = () => {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                <AlertCircle size={24} />
+                  <AlertCircle size={24} />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
                   Intellectual Property
                 </h2>
               </div>
               <div className="space-y-3">
-                <p className="text-gray-400">
-                  Upon full payment, all design files and designs created
-                  specifically for your project will be transferred to you.
-                  However, we retain the right to:
+                <p className="text-gray-400 indent-8">
+                  Ownership of all final design deliverables is transferred to
+                  the client only after full payment is received. Until then,
+                  all work remains the property of Meet Savani.
                 </p>
                 <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
                   <li>
-                    Use general techniques, methodologies, and knowledge gained
+                    Use general skills, techniques, and methodologies developed
+                    during the project
                   </li>
                   <li>
-                    Display the work in our portfolio (unless otherwise agreed)
+                    Showcase completed work in portfolios and promotional
+                    materials unless otherwise agreed
                   </li>
-                  <li>Reuse non-proprietary design files components and creative assets</li>
+                  <li>Reuse non-proprietary components and assets</li>
                 </ul>
               </div>
             </section>
@@ -175,21 +187,20 @@ const TermsOfService = () => {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                <Shield size={24} />
+                  <Shield size={24} />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
                   Limitation of Liability
                 </h2>
               </div>
-              <p className="text-gray-400 mb-4">
-                Our liability is limited to the total amount paid for the
-                specific project. We are not liable for any indirect,
-                incidental, or consequential damages.
+              <p className="text-gray-400 mb-4 indent-8">
+                Liability is limited to the total amount paid for the specific
+                project. We are not responsible for any indirect, incidental, or
+                consequential damages.
               </p>
-              <p className="text-gray-400">
-                We provide services "as is" and make no warranties regarding the
-                performance or results of our work beyond the agreed project
-                specifications.
+              <p className="text-gray-400 indent-8">
+                All services are provided “as is” without guarantees beyond the
+                agreed project scope.
               </p>
             </section>
 
@@ -197,19 +208,18 @@ const TermsOfService = () => {
             <section>
               <div className="flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-
-                <AlertCircle size={24} />
+                  <AlertCircle size={24} />
                 </div>
                 <h2 className="text-2xl font-bold text-white">Termination</h2>
               </div>
-              <p className="text-gray-400 mb-4">
+              <p className="text-gray-400 mb-4 indent-8">
                 Either party may terminate the agreement with 7 days written
-                notice. Upon termination, payment is due for all work completed
-                up to the termination date.
+                notice. Upon termination, the client is responsible for payment
+                of all work completed up to the termination date.
               </p>
-              <p className="text-gray-400">
-                All deliverables completed and paid for will be provided to the
-                client. Work in progress may be provided at our discretion.
+              <p className="text-gray-400 indent-8">
+                Completed and paid deliverables will be provided. Delivery of
+                work in progress is at our discretion.
               </p>
             </section>
 
@@ -217,7 +227,7 @@ const TermsOfService = () => {
             <section className="bg-[#0f0f0f] shadow-inner shadow-white/20 p-6 rounded-3xl">
               <div className="flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                <Mail size={24} />
+                  <Mail size={24} />
                 </div>
                 <h2 className="text-2xl font-bold text-white">
                   Contact Information
@@ -230,15 +240,13 @@ const TermsOfService = () => {
               <div className="space-y-2">
                 <p className="flex items-center gap-2">
                   <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
-
-                  <Mail size={16} />
+                    <Mail size={16} />
                   </div>
                   <span>Email: savanimeet11@gmail.com</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
-
-                  <Phone size={16} />
+                    <Phone size={16} />
                   </div>
                   <span>Phone: +91 98243 57565</span>
                 </p>

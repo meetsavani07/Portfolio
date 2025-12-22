@@ -51,7 +51,7 @@ const About: React.FC = () => {
             className="flex justify-center"
           >
             {/* Combined Profile Card */}
-            <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/15 bg-[#0f0f0f]">
+            <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A]">
               {/* Profile Image Section */}
               <div className="relative">
                 <div className="aspect-3/4 flex items-center justify-center p-4 sm:p-8">
@@ -204,7 +204,7 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/15 bg-[#0f0f0f] justify-center"
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] justify-center"
             >
               <p className="text-gray-300 text-base leading-relaxed">
                 I'm Meet Savani, a dedicated Web Designer & Developer based in
@@ -219,7 +219,7 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/15 bg-[#0f0f0f]"
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A]"
             >
               <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
                 Skills
@@ -244,7 +244,7 @@ const About: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/15 bg-[#0f0f0f]"
+              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A]"
             >
               <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
                 Experience

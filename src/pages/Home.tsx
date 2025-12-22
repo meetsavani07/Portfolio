@@ -73,7 +73,6 @@ const Home: React.FC = () => {
               transition={{ delay: 0.8 }}
               className="flex flex-wrap gap-4 pt-4"
             >
-
               {/* Hire Me Button */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
@@ -151,8 +150,6 @@ const Home: React.FC = () => {
                   </motion.div>
                 </Link>
               </motion.div>
-
-              
             </motion.div>
           </motion.div>
 
@@ -312,7 +309,6 @@ const Home: React.FC = () => {
               </motion.div>
             </div>
           </motion.div>
-
         </div>
       </div>
       {/* Scroll indicator */}

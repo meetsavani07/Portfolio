@@ -53,7 +53,7 @@ const ClientReviews: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
               whileHover={{ y: -3, borderColor: 'rgba(255, 255, 255, 0.3)' }}
-              className="text-center p-5 sm:p-6 rounded-xl shadow-inner shadow-white/10 bg-[#0f0f0f] transition-all duration-300"
+              className="text-center p-5 sm:p-6 rounded-xl shadow-inner shadow-white/20 bg-[#0A0A0A] transition-all duration-300"
             >
               <p className="text-gray-400 text-xs sm:text-sm font-inter tracking-widest uppercase mb-3">
                 {stat.label}
@@ -82,11 +82,11 @@ const ClientReviews: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 + index * 0.08, duration: 0.6 }}
                 whileHover={{ y: -8, borderColor: 'rgba(255, 255, 255, 0.2)' }}
-                className={`group relative rounded-2xl overflow-hidden shadow-inner shadow-white/15 transition-all duration-300 p-6 sm:p-8 flex flex-col h-full ${
+                className={`group relative rounded-4xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A] transition-all duration-300 p-6 sm:p-8 flex flex-col h-full ${
                   isLarge ? 'md:col-span-1 lg:col-span-2 lg:row-span-1' : ''
                 }`}
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-br from-white/10x to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-linear-to-br from-white/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 {/* Header */}
                 <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -127,7 +127,7 @@ const ClientReviews: React.FC = () => {
 
                 {/* Accent Line */}
                 <motion.div
-                  initial={{ width: 0 }}
+                  initial={{ width: 0.5 }}
                   whileInView={{ width: '100%' }}
                   transition={{ delay: 0.7 + index * 0.08, duration: 0.8 }}
                   className="mt-6 h-px bg-linear-to-r from-white/20 via-white/5 to-transparent"

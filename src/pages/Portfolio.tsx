@@ -94,8 +94,8 @@ const Portfolio = () => {
                   onClick={() => setFilter(category)}
                   className={`relative px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 overflow-hidden ${
                     filter === category
-                      ? "shadow-inner shadow-white/10 bg-[#0f0f0f]"
-                      : "shadow-inner shadow-white/10 bg-[#0A0A0A] text-gray-400 "
+                      ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
+                      : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400 "
                   }`}
                 >
                   {filter === category && (

@@ -80,7 +80,7 @@ const Services = () => {
 
         {/* ================= SERVICES GRID ================= */}
         <div className="relative mb-16">
-          <div className="grid sm:grid-cols-6 sm:grid-rows-6 gap-4 lg:gap-6 min-h-[600px]">
+          <div className="grid sm:grid-cols-6 sm:grid-rows-6 gap-4 lg:gap-6 min-h-150">
             {/* Service 1 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -88,7 +88,7 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-4 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
@@ -112,7 +112,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-3 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
@@ -136,7 +136,7 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-4 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative sshadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
@@ -160,7 +160,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-3 group"
             >
-              <div className="relative shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">

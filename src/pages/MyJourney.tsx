@@ -403,7 +403,7 @@ const MyJourney = () => {
                   {infiniteSkills.map((skill, index) => (
                     <motion.div
                       key={`${skill.name}-${index}`}
-                      className="group flex items-center gap-4 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30 hover:border-purple-500/50 transition-all duration-300 min-h-[80px]"
+                      className="group flex items-center gap-4 p-4 bg-slate-700/30 rounded-xl border border-slate-600/30 hover:border-purple-500/50 transition-all duration-300 min-h-20"
                       whileHover={{
                         scale: 1.05,
                         x: 10,
@@ -566,7 +566,7 @@ const MyJourney = () => {
                     className="relative pl-8 border-l-2 border-green-500/30 hover:border-green-500 transition-all duration-300 group cursor-pointer"
                   >
                     <motion.div
-                      className="absolute w-5 h-5 bg-linear-to-r from-green-500 to-emerald-500 rounded-full -left-[11px] top-3 shadow-lg shadow-green-500/50"
+                      className="absolute w-5 h-5 bg-linear-to-r from-green-500 to-emerald-500 rounded-full -left-2.75 top-3 shadow-lg shadow-green-500/50"
                       whileHover={{ scale: 1.3, rotate: 360 }}
                       transition={{ duration: 0.3 }}
                     />
@@ -683,7 +683,7 @@ const MyJourney = () => {
                     className="relative pl-8 border-l-2 border-orange-500/30 hover:border-orange-500 transition-all duration-300 group cursor-pointer"
                   >
                     <motion.div
-                      className="absolute w-5 h-5 bg-linear-to-r from-orange-500 to-red-500 rounded-full -left-[11px] top-3 shadow-lg shadow-orange-500/50"
+                      className="absolute w-5 h-5 bg-linear-to-r from-orange-500 to-red-500 rounded-full -left-2.75 top-3 shadow-lg shadow-orange-500/50"
                       whileHover={{ scale: 1.3, rotate: 360 }}
                       transition={{ duration: 0.3 }}
                     />
