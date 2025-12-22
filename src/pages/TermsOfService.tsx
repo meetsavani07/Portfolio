@@ -94,10 +94,10 @@ const TermsOfService = () => {
               </div>
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-xl font-['Playfair_Display'] font-normal mb-2">
+                  <h3 className="text-xl underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
                     Project Scope :-
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-gray-400 indent-8">
                     All projects require a detailed scope of work document
                     outlining deliverables, timelines, and specifications.
                     Changes to the project scope may result in additional
@@ -106,10 +106,10 @@ const TermsOfService = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-['Playfair_Display'] font-normal  mb-2">
+                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
                     Payment Terms :-
                   </h3>
-                  <ul className="list-disc list-inside space-y-1 ml-4">
+                  <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
                     <li>
                       20%-30% deposit required before project commencement
                     </li>
@@ -120,10 +120,10 @@ const TermsOfService = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-purple-400 mb-2">
-                    Revisions & Changes
+                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
+                    Revisions & Changes :-
                   </h3>
-                  <p>
+                  <p className="text-gray-400 indent-8">
                     Each project includes up to 3 rounds of revisions.
                     Additional revisions will be charged at the agreed hourly
                     rate. Major scope changes require a new agreement.
@@ -131,10 +131,10 @@ const TermsOfService = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-purple-400 mb-2">
-                    Timeline & Delivery
+                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
+                    Timeline & Delivery :-
                   </h3>
-                  <p>
+                  <p className="text-gray-400 indent-8">
                     Project timelines are estimates and may vary based on client
                     feedback, scope changes, and external dependencies. We
                     strive to meet all agreed deadlines.
@@ -154,12 +154,12 @@ const TermsOfService = () => {
                 </h2>
               </div>
               <div className="space-y-3">
-                <p>
+                <p className="text-gray-400">
                   Upon full payment, all design files and designs created
                   specifically for your project will be transferred to you.
                   However, we retain the right to:
                 </p>
-                <ul className="list-disc list-inside space-y-1 ml-4">
+                <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
                   <li>
                     Use general techniques, methodologies, and knowledge gained
                   </li>
@@ -181,12 +181,12 @@ const TermsOfService = () => {
                   Limitation of Liability
                 </h2>
               </div>
-              <p className="mb-4">
+              <p className="text-gray-400 mb-4">
                 Our liability is limited to the total amount paid for the
                 specific project. We are not liable for any indirect,
                 incidental, or consequential damages.
               </p>
-              <p>
+              <p className="text-gray-400">
                 We provide services "as is" and make no warranties regarding the
                 performance or results of our work beyond the agreed project
                 specifications.
@@ -202,12 +202,12 @@ const TermsOfService = () => {
                 </div>
                 <h2 className="text-2xl font-bold text-white">Termination</h2>
               </div>
-              <p className="mb-4">
+              <p className="text-gray-400 mb-4">
                 Either party may terminate the agreement with 7 days written
                 notice. Upon termination, payment is due for all work completed
                 up to the termination date.
               </p>
-              <p>
+              <p className="text-gray-400">
                 All deliverables completed and paid for will be provided to the
                 client. Work in progress may be provided at our discretion.
               </p>
