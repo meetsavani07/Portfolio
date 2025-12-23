@@ -22,7 +22,7 @@ const Home: React.FC = () => {
         backgroundRepeat: "no-repeat",
         backgroundAttachment: "fixed",
       }}
-      className="min-h-screen flex items-center  relative overflow-hidden"
+      className="flex items-center relative overflow-hidden"
     >
       <div className="absolute inset-0 backdrop-blur-md bg-black/30"></div>
 
@@ -42,7 +42,7 @@ const Home: React.FC = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-6">
-                <span className="text-[#E1E1E1] font-black font-playfair block">
+                <span className="text-[#D0D0D0] font-black font-playfair block">
                   Building brands
                 </span>
                 <span className="text-[#E1E1E1] font-black font-playfair">
@@ -67,24 +67,18 @@ const Home: React.FC = () => {
             </motion.p>
 
             {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-wrap gap-4 pt-4"
-            >
-              {/* Hire Me Button */}
+            <div className="flex flex-wrap gap-4 pt-6">
+              {/* Let's Talk */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
               >
                 <Link
                   to="/contact"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 font-semibold overflow-hidden"
                 >
                   <motion.div
-                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12"
                     animate={{ x: ["-100%", "100%"] }}
                     transition={{
                       duration: 1.5,
@@ -93,37 +87,27 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   />
-
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                  <span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
                     Let's Talk
-                  </motion.span>
-
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <ArrowRight size={16} className="text-[#E1E1E1]" />
-                  </motion.div>
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    className="relative z-10 text-[#E1E1E1]"
+                  />
                 </Link>
               </motion.div>
 
-              {/* Gallery Button */}
+              {/* My Work */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative group inline-block"
               >
                 <Link
                   to="/portfolio"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 font-semibold overflow-hidden"
                 >
                   <motion.div
-                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12"
                     animate={{ x: ["-100%", "100%"] }}
                     transition={{
                       duration: 1.5,
@@ -132,25 +116,13 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   />
-
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                  <span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
                     My Work
-                  </motion.span>
-
-                  <motion.div
-                    className="relative z-10"
-                    animate={{ x: [0, 3, 0] }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <Monitor size={16} className="text-[#E1E1E1]" />
-                  </motion.div>
+                  </span>
+                  <Monitor size={16} className="relative z-10 text-[#E1E1E1]" />
                 </Link>
               </motion.div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* RIGHT CONTENT - Signature Style Cards */}
@@ -311,21 +283,6 @@ const Home: React.FC = () => {
           </motion.div>
         </div>
       </div>
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center pt-2"
-        >
-          <motion.div className="w-1 h-2 rounded-full bg-white" />
-        </motion.div>
-      </motion.div>
     </motion.section>
   );
 };

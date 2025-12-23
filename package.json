@@ -12,7 +12,9 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
     "framer-motion": "^12.23.12",
+    "gl-matrix": "^3.4.4",
     "lucide-react": "^0.544.0",
+    "motion": "^12.23.26",
     "postcss": "^8.5.6",
     "prop-types": "^15.8.1",
     "react": "^19.2.1",

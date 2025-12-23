@@ -11,6 +11,11 @@ import {
   Palette,
   Zap,
 } from "lucide-react";
+import image1 from "../assets/Gallery/Gleamy - Creative Agency Web Sections (Community).png";
+import image2 from "../assets/Gallery/Ace Automation.png";
+import image3 from "../assets/Gallery/Blue and White Modern Flight Ticket Booking Services Instagram Post.png";
+import image4 from "../assets/Gallery/Brown and White Modern Hair Salon Flyer.png";
+import image5 from "../assets/Gallery/Dashboard.jpg";
 
 const Services = () => {
   const services = [
@@ -27,16 +32,16 @@ const Services = () => {
         "Crafting distinctive, scalable, and impactful logos that embody your brand's identity and vision.",
     },
     {
-      icon: <Framer />,
-      title: "Framer Design",
-      description:
-        "Bringing ideas to life with interactive, user-centered Framer designs that simplify complexity and elevate user experience.",
-    },
-    {
       icon: <SplinePointer />,
       title: "Graphic Design",
       description:
         "Crafting bold, engaging, and versatile graphic designs that elevate your brand and captivate your audience.",
+    },
+    {
+      icon: <Framer />,
+      title: "Figma Design",
+      description:
+        "Bringing ideas to life with interactive, user-centered Framer designs that simplify complexity and elevate user experience.",
     },
   ];
 
@@ -46,7 +51,6 @@ const Services = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="services"
-      className="min-h-screen pt-10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
@@ -74,19 +78,17 @@ const Services = () => {
               vision to life with precision and passion.
             </p>
           </motion.div>
-
-          
         </motion.section>
 
         {/* ================= SERVICES GRID ================= */}
         <div className="relative mb-16">
-          <div className="grid sm:grid-cols-6 sm:grid-rows-6 gap-4 lg:gap-6 min-h-150">
+          <div className="grid sm:grid-cols-6  gap-4 min-h-150">
             {/* Service 1 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-3 row-span-4 group"
+              className="col-span-3 row-span-2 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -102,6 +104,11 @@ const Services = () => {
                     {services[0].description}
                   </p>
                 </div>
+                <img
+                  src={image1}
+                  alt="Website Design"
+                  className="mt-6 rounded-2xl w-120 h-50 mx-auto shadow-lg"
+                />
               </div>
             </motion.div>
 
@@ -110,7 +117,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-3 group"
+              className="col-span-3 row-span-0 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -134,9 +141,9 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-3 row-span-4 group"
+              className="col-span-3 row-span-2 group"
             >
-              <div className="relative sshadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
@@ -150,6 +157,38 @@ const Services = () => {
                     {services[2].description}
                   </p>
                 </div>
+                <Marquee
+                  className="absolute bottom-4 left-0 w-full mt-6 bg-[#0A0A0A]"
+                  pauseOnHover
+                  speed={50}
+                  gradient={true}
+                  gradientWidth={100}
+                  gradientColor="#0A0A0A"
+                >
+                  {[
+                    // Add images related to Framer Design service
+                    <img
+                      src={image3}
+                      alt="Design 1"
+                      className="h-50 mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image4}
+                      alt="Design 2"
+                      className="h-50 mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image5}
+                      alt="Design 3"
+                      className="h-50 mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image2}
+                      alt="Design 4"
+                      className="h-50  mx-4 rounded-lg"
+                    />,
+                  ]}
+                </Marquee>
               </div>
             </motion.div>
 
@@ -158,7 +197,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-3 group"
+              className="col-span-3 row-span-1 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -180,7 +219,7 @@ const Services = () => {
         </div>
         {/* ================= MARQUEE ================= */}
         <div className="relative mb-10 overflow-hidden">
-           <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
 
           <Marquee>
@@ -191,7 +230,7 @@ const Services = () => {
               { name: "Fignma Design", icon: Figma },
               { name: "Landing Page", icon: Layout },
               { name: "Logo Design", icon: DraftingCompass },
-              { name: "Campaign", icon: SplinePointer }  ,
+              { name: "Campaign", icon: SplinePointer },
               { name: "Braning", icon: Zap },
               { name: "Posters", icon: FileText },
               { name: "Flyer", icon: Lightbulb },

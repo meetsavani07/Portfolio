@@ -18,7 +18,6 @@ const PrivacyPolicy = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
@@ -219,7 +218,7 @@ const PrivacyPolicy = () => {
                   <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
                     <Phone size={16} />
                   </div>
-                  <span>Phone: +91 98243 57565</span>
+                  <span>Phone: +00 0000000000</span>
                 </p>
               </div>
             </section>

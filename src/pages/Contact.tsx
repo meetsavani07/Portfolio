@@ -72,7 +72,6 @@ const Contact = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen pt-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
@@ -158,7 +157,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8"
+            className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8"
           >
             <h3 className="text-2xl font-bold mb-6 font-crimson">
               Send a Message
@@ -263,7 +262,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
-                className="space-y-4 p-6 bg-[#0A0A0A] shadow-inner shadow-white/20 rounded-2xl"
+                className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/20 rounded-2xl"
               >
                 <h4 className="text-lg font-semibold mb-4">
                   Agreement Required
@@ -300,7 +299,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                   </span>
                 </motion.label> 
 
-                <div className="mt-4 p-3 bg-[#0A0A0A] shadow-inner shadow-white/30 rounded-xl">
+                <div className="mt-4 p-3 bg-[#0f0f0f] shadow-inner shadow-white/30 rounded-xl">
                   <p className="text-xs text-gray-400">
                     <span className="text-gray-300">📋 Note:</span> Agreement is
                     required to send your message. Your information will be used
