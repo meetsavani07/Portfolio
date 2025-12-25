@@ -11,11 +11,12 @@ import {
   Palette,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/Gleamy - Creative Agency Web Sections (Community).png";
-import image2 from "../assets/Gallery/Ace Automation.png";
-import image3 from "../assets/Gallery/Blue and White Modern Flight Ticket Booking Services Instagram Post.png";
-import image4 from "../assets/Gallery/Brown and White Modern Hair Salon Flyer.png";
-import image5 from "../assets/Gallery/Dashboard.jpg";
+import image1 from "../assets/Gallery/Portfolio.jpg";
+import image2 from "../assets/Gallery/Gleamy - Creative Agency Web Sections (Community).png";
+import image3 from "../assets/Gallery/Ace Automation.png";
+import image4 from "../assets/Gallery/Blue and White Modern Flight Ticket Booking Services Instagram Post.png";
+import image5 from "../assets/Gallery/Brown and White Modern Hair Salon Flyer.png";
+import image6 from "../assets/Gallery/Dashboard.jpg";
 
 const Services = () => {
   const services = [
@@ -51,6 +52,7 @@ const Services = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="services"
+      className="pt-10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
@@ -107,7 +109,7 @@ const Services = () => {
                 <img
                   src={image1}
                   alt="Website Design"
-                  className="mt-6 rounded-2xl w-120 h-50 mx-auto shadow-lg"
+                  className="mt-6 rounded-2xl w-130 h-50 mx-auto shadow-lg"
                 />
               </div>
             </motion.div>
@@ -158,8 +160,7 @@ const Services = () => {
                   </p>
                 </div>
                 <Marquee
-                  className="absolute bottom-4 left-0 w-full mt-6 bg-[#0A0A0A]"
-                  pauseOnHover
+                  className="absolute bottom-4 left-0 w-full mt-10 bg-[#0A0A0A]"
                   speed={50}
                   gradient={true}
                   gradientWidth={100}
@@ -168,23 +169,23 @@ const Services = () => {
                   {[
                     // Add images related to Framer Design service
                     <img
+                      src={image2}
+                      className="h-50 mx-4 rounded-lg"
+                    />,
+                    <img
                       src={image3}
-                      alt="Design 1"
                       className="h-50 mx-4 rounded-lg"
                     />,
                     <img
                       src={image4}
-                      alt="Design 2"
                       className="h-50 mx-4 rounded-lg"
                     />,
                     <img
                       src={image5}
-                      alt="Design 3"
                       className="h-50 mx-4 rounded-lg"
                     />,
                     <img
-                      src={image2}
-                      alt="Design 4"
+                      src={image6}
                       className="h-50  mx-4 rounded-lg"
                     />,
                   ]}

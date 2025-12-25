@@ -20,7 +20,7 @@ const About: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="about"
-      className="min-h-screen pt-10 relative overflow-hidden"
+      className="pt-10 relative overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
         {/* Header */}
