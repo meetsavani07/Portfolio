@@ -14,7 +14,6 @@ const Portfolio = () => {
   const categories = [
     "all",
     "Product Design",
-    "UI/UX Design",
     "Web Design",
     "Poster Design",
     "LOGO Design",  
