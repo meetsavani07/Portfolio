@@ -30,28 +30,21 @@
   export const projects: Project[] = [
     {
       id: 'portfolio-website',
-      title: 'Portfolio Website',
-      category: 'Frontend Development',
+      title: 'Personal Portfolio Website',
+      category: 'Branding & Web Design',
       image: Portfolio,
-      technologies: ['Figma', 'React', 'Tailwind'],
       link: 'https://meet-savani.netlify.app/',
-      description: 'A modern portfolio website showcasing my work and skills, built with React and Tailwind CSS. Features smooth animations and responsive design.',
-      detailedDescription: 'This portfolio website represents my journey as a frontend developer, featuring a modern design with smooth animations and responsive layouts. Built with React and styled using Tailwind CSS, it showcases my projects, skills, and professional experience in an engaging and interactive way.',
-      features: [
-        'Responsive design that works on all devices',
-        'Smooth animations using Framer Motion',
-        'Interactive project gallery',
-        'Contact form with validation',
-        'Modern UI/UX design principles',
-        'Fast loading and optimized performance',
-      ],
+      description: 'A personal brand-focused portfolio designed to present my work, style, and creative direction with clarity and impact.',
+      detailedDescription: 'This project focused on building a strong personal brand through clean typography, dark premium aesthetics, and structured content. The goal was to create a professional digital presence that communicates credibility, creativity, and attention to detail.',
       duration: '2 weeks',
-      teamSize: '1 (Solo Project)',
-      challenges: 'Creating smooth animations while maintaining performance, implementing responsive design across all screen sizes',
-      learnings: 'Advanced React patterns, Framer Motion animations, Tailwind CSS best practices',
-      status: 'completed',
-      completedDate: '2024-01-15'
+      challenges: 'Balancing minimal aesthetics with strong visual hierarchy and ensuring consistency across all sections.',
+      technologies: ['Figma', 'React', 'Tailwind CSS', 'Framer Motion'],
+      features: [],
+      teamSize: '',
+      learnings: '',
+      status: 'completed'
     },
+
     {
       id: 'cleartask',
       title: 'ClearTask',
@@ -155,7 +148,7 @@
       technologies: ['Figma', 'Vite', 'Tailwind CSS'],
       link: 'https://hospital-medicare.netlify.app/',
       description: 'A comprehensive hospital management system with patient records, appointment scheduling, and medical staff management features.',
-      detailedDescription: 'HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.',
+      detailedDescription: 'HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.',
       features: [
         'Patient registration and record management',
         'Appointment scheduling system',
