@@ -1,6 +1,6 @@
 import type React from "react";
 import { motion } from "framer-motion";
-import avatar from "../assets/avatar/home-main.svg";
+import avatar from "../assets/avatar/Photo.png";
 import { skills, experience } from "../constants/about";
 import styled from "styled-components";
 import globe from "../assets/icons/globe.png";
@@ -54,11 +54,11 @@ const About: React.FC = () => {
             <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A]">
               {/* Profile Image Section */}
               <div className="relative">
-                <div className="aspect-3/4 flex items-center justify-center p-4 sm:p-8">
+                <div className="flex items-center justify-center p-4 sm:p-8">
                   <img
                     src={avatar}
                     alt="Meet Savani"
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain rounded-2xl"
                   />
                 </div>
               </div>
@@ -207,10 +207,11 @@ const About: React.FC = () => {
               className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] justify-center"
             >
               <p className="text-gray-300 text-base leading-relaxed">
-                I'm Meet Savani, a dedicated Web Designer & Developer based in
-                the vibrant city of Surat, India. I specialize in creative
-                design with seamless technical execution to craft exceptional
-                digital experiences.
+                I’m Meet Savani, a graphic and digital designer focused on
+                building clean, functional, and conversion-driven design
+                systems. I don’t design to decorate screens. I design to solve
+                problems—whether that means improving clarity, strengthening
+                brand perception, or guiding users to take action.
               </p>
             </motion.div>
 

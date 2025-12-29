@@ -11,7 +11,7 @@ import {
   Palette,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/Portfolio.jpg";
+import image1 from "../assets/Gallery/Portfolio-Benner.jpg";
 import image2 from "../assets/Gallery/Gleamy - Creative Agency Web Sections (Community).png";
 import image3 from "../assets/Gallery/Ace Automation.png";
 import image4 from "../assets/Gallery/Blue and White Modern Flight Ticket Booking Services Instagram Post.png";
