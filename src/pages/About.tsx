@@ -206,7 +206,7 @@ const About: React.FC = () => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] justify-center"
             >
-              <p className="text-gray-300 text-base leading-relaxed">
+              <p className="text-gray-300 text-base leading-relaxed text-justify">
                 I’m Meet Savani, a graphic and digital designer focused on
                 building clean, functional, and conversion-driven design
                 systems. I don’t design to decorate screens. I design to solve

@@ -155,7 +155,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       {project.title}
                     </h2>
 
-                    <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xl">
+                    <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xl text-justify">
                       {project.detailedDescription}
                     </p>
 
