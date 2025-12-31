@@ -1,14 +1,21 @@
 import { motion } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import {
-  Layout,
-  DraftingCompass,
-  Framer,
-  SplinePointer,
-  Figma,
   FileText,
+  Fingerprint,
+  LayoutDashboard,
+  Monitor,
+  Share2,
+  Megaphone,
+  Presentation,
+  PenTool,
+  DraftingCompass,
+  Figma,
+  Framer,
+  Layout,
   Lightbulb,
   Palette,
+  SplinePointer,
   Zap,
 } from "lucide-react";
 import image1 from "../assets/Gallery/Portfolio-Benner.jpg";
@@ -21,28 +28,41 @@ import image6 from "../assets/Gallery/Dashboard.jpg";
 const Services = () => {
   const services = [
     {
-      icon: <Layout />,
+      icon: <Fingerprint />,
+      title: "Brand Identity Design",
+      description:
+        "I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.",
+    },
+    {
+      icon: <LayoutDashboard />,
+      title: "UI/UX Design",
+      description:
+        "I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.",
+    },
+    {
+      icon: <Megaphone />,
+      title: "Marketing & Promotional Design",
+      description:
+        "I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.",
+    },
+    {
+      icon: <Monitor />,
       title: "Website Design",
       description:
-        "Designing breathtaking, user-centric websites that boost engagement, conversions, and growth, perfectly aligned with your brand.",
+        "I design modern, responsive websites that balance aesthetics and performance, creating visually compelling layouts that clearly communicate your message and provide smooth, engaging experiences on all devices.",
     },
     {
-      icon: <DraftingCompass />,
-      title: "Branding",
+      icon: <Share2 />,
+      title: "Social Media Design",
       description:
-        "Crafting distinctive, scalable, and impactful logos that embody your brand's identity and vision.",
+        "I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.",
     },
+
     {
-      icon: <SplinePointer />,
-      title: "Graphic Design",
+      icon: <Presentation />,
+      title: "Presentation & Pitch Deck Design",
       description:
-        "Crafting bold, engaging, and versatile graphic designs that elevate your brand and captivate your audience.",
-    },
-    {
-      icon: <Framer />,
-      title: "Figma Design",
-      description:
-        "Bringing ideas to life with interactive, user-centered Framer designs that simplify complexity and elevate user experience.",
+        "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
     },
   ];
 
@@ -95,7 +115,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[0].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -109,7 +129,7 @@ const Services = () => {
                 <img
                   src={image1}
                   alt="Website Design"
-                  className="mt-6 rounded-2xl w-130 h-50 mx-auto shadow-lg"
+                  className="mt-6 rounded-2xl w-130 h-55 mx-auto shadow-lg"
                 />
               </div>
             </motion.div>
@@ -124,7 +144,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[1].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -148,7 +168,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[2].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -168,26 +188,11 @@ const Services = () => {
                 >
                   {[
                     // Add images related to Framer Design service
-                    <img
-                      src={image2}
-                      className="h-50 mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image3}
-                      className="h-50 mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image4}
-                      className="h-50 mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image5}
-                      className="h-50 mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image6}
-                      className="h-50  mx-4 rounded-lg"
-                    />,
+                    <img src={image2} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image3} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image4} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image5} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image6} className="h-50 mx-4 rounded-lg" />,
                   ]}
                 </Marquee>
               </div>
@@ -203,7 +208,7 @@ const Services = () => {
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[3].icon}
                     </div>
                     <h3 className="text-2xl font-bold text-[#E1E1E1]">
@@ -216,14 +221,87 @@ const Services = () => {
                 </div>
               </div>
             </motion.div>
+
+            {/* Service 5 */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="col-span-3 row-span-1 group"
+            >
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
+                      {services[4].icon}
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                      {services[4].title}
+                    </h3>
+                  </div>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {services[4].description}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Service 6 */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="col-span-3 row-span-1 group"
+            >
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
+                      {services[5].icon}
+                    </div>
+                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                      {services[5].title}
+                    </h3>
+                  </div>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {services[5].description}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
         {/* ================= MARQUEE ================= */}
-        <div className="relative mb-10 overflow-hidden">
+        <div className="relative overflow-hidden">
           <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
-
           <Marquee>
+            {[
+              { name: "Brand Identity Design", icon: Fingerprint },
+              { name: "UI/UX Design", icon: LayoutDashboard },
+              { name: "Website Design", icon: Monitor },
+              { name: "Social Media Design", icon: Share2 },
+              { name: "Marketing & Campaign Design", icon: Megaphone },
+              { name: "Presentation & Pitch Decks", icon: Presentation },
+              { name: "Logo Design", icon: PenTool },
+              { name: "Posters & Flyers", icon: FileText },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="mx-4 flex items-center gap-3 px-6 py-4 rounded-2xl shadow-inner transition-colors whitespace-nowrap"
+              >
+                <item.icon size={18} className="text-white/80" />
+                <span className="text-sm font-medium text-gray-300">
+                  {item.name}
+                </span>
+              </div>
+            ))}
+          </Marquee>
+        </div>
+        <div className="relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
+          <Marquee direction="right">
             {[
               { name: "Website Design", icon: Layout },
               { name: "Graphic Design", icon: Palette },
