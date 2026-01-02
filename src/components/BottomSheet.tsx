@@ -6,7 +6,7 @@ import {
   useDragControls,
 } from "framer-motion";
 import { useState, useEffect } from "react";
-import { X, Calendar, Users, Code, Zap } from "lucide-react";
+import { X, Code } from "lucide-react";
 import type { Project } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 
@@ -156,7 +156,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     </h2>
 
                     <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xl text-justify">
-                      {project.detailedDescription}
+                      {project.description}
                     </p>
 
                     <div className="grid grid-cols-2 gap-6 mt-8 text-sm text-gray-400">
@@ -199,24 +199,11 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   </div>
                 </div>
 
-                {/* DETAILS */}
-                <div
-                  className={`grid gap-4 mb-6 ${
-                    isDesktop ? "grid-cols-4" : "grid-cols-2"
-                  }`}
-                >
-                  <DetailCard icon={<Calendar />} label="Duration">
-                    {project.duration}
-                  </DetailCard>
-                  <DetailCard icon={<Users />} label="Team">
-                    {project.teamSize}
-                  </DetailCard>
-                  <DetailCard icon={<Code />} label="Status">
-                    {project.status.replace("-", " ")}
-                  </DetailCard>
-                  <DetailCard icon={<Zap />} label="Tech Stack">
-                    {project.technologies.length} Technologies
-                  </DetailCard>
+                {/* Client Need */}
+                <div className="">
+                  <h3 className="text-lg font-bold text-white mb-4">
+                    Client Need
+                  </h3>
                 </div>
               </div>
             </motion.div>
@@ -226,23 +213,5 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     </AnimatePresence>
   );
 };
-
-const DetailCard = ({
-  icon,
-  label,
-  children,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  children: React.ReactNode;
-}) => (
-  <div className="p-4 bg-[#0A0A0A] rounded-3xl shadow-inner shadow-white/20">
-    <div className="flex items-center gap-2 mb-2 text-gray-400">
-      {icon}
-      <span className="font-medium text-sm">{label}</span>
-    </div>
-    <p className="text-gray-300 text-sm">{children}</p>
-  </div>
-);
 
 export default BottomSheet;

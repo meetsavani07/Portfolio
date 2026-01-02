@@ -18,12 +18,15 @@ import {
   SplinePointer,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/Portfolio-Benner.png";
-import image2 from "../assets/Gallery/Gleamy - Creative Agency Web Sections (Community).png";
-import image3 from "../assets/Gallery/Ace Automation.png";
-import image4 from "../assets/Gallery/Blue and White Modern Flight Ticket Booking Services Instagram Post.png";
-import image5 from "../assets/Gallery/Brown and White Modern Hair Salon Flyer.png";
-import image6 from "../assets/Gallery/Dashboard.jpg";
+import image1 from "../assets/Gallery/Branding.png";
+import image2 from "../assets/Gallery/Beauty-Makeup.jpg";
+import image3 from "../assets/Gallery/Beauty-Makeup-1.jpg";
+import image4 from "../assets/Gallery/Chair Discount.png";
+import image5 from "../assets/Gallery/Coffee Poster.jpg";
+import image6 from "../assets/Gallery/Deliciously Simple.png";
+import image7 from "../assets/Gallery/Flight Ticket Booking Services Instagram Post.png";
+import image8 from "../assets/Gallery/Reusable Cup.png";
+import image9 from "../assets/Gallery/Snip_Hair  hair salon.png";
 
 const Services = () => {
   const services = [
@@ -193,6 +196,9 @@ const Services = () => {
                     <img src={image4} className="h-50 mx-4 rounded-lg" />,
                     <img src={image5} className="h-50 mx-4 rounded-lg" />,
                     <img src={image6} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image7} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image8} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image9} className="h-50 mx-4 rounded-lg" />,
                   ]}
                 </Marquee>
               </div>
