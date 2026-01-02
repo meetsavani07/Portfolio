@@ -44,7 +44,7 @@ const Services = () => {
     },
     {
       icon: <Megaphone />,
-      title: "Marketing & Promotional Design",
+      title: "Promotional Design",
       description:
         "I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.",
     },
@@ -63,7 +63,7 @@ const Services = () => {
 
     {
       icon: <Presentation />,
-      title: "Presentation & Pitch Deck Design",
+      title: "Pitch Deck Design",
       description:
         "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
     },
@@ -75,7 +75,7 @@ const Services = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       id="services"
-      className="pt-10 relative overflow-hidden"
+      className="min-h-screen pt-10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
@@ -107,7 +107,7 @@ const Services = () => {
 
         {/* ================= SERVICES GRID ================= */}
         <div className="relative mb-16">
-          <div className="grid sm:grid-cols-6  gap-4 min-h-150">
+          <div className="grid sm:grid-cols-6 sm:grid-rows-3 gap-4 lg:gap-6 min-h-150">
             {/* Service 1 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -182,23 +182,24 @@ const Services = () => {
                     {services[2].description}
                   </p>
                 </div>
+                
                 <Marquee
-                  className="absolute bottom-4 left-0 w-full mt-10 bg-[#0A0A0A]"
-                  speed={50}
+                  className="absolute bottom-4 left-0 w-full mt-10"
+                  // speed={50}
                   gradient={true}
-                  gradientWidth={100}
-                  gradientColor="#0A0A0A"
+                  gradientWidth={70}
+                  gradientColor="#0A0A0A" 
                 >
                   {[
                     // Add images related to Framer Design service
-                    <img src={image2} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image3} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image4} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image5} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image6} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image7} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image8} className="h-50 mx-4 rounded-lg" />,
-                    <img src={image9} className="h-50 mx-4 rounded-lg" />,
+                    <img src={image2} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image3} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image4} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image5} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image6} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image7} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image8} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image9} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
                   ]}
                 </Marquee>
               </div>

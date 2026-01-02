@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Monitor, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import BG from "../assets/BackGround/Home.jpeg";
+// import BG from "../assets/BackGround/Home.jpeg";
 
 const Home: React.FC = () => {
   return (
@@ -12,13 +12,13 @@ const Home: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 1.2, ease: "easeInOut" }}
       id="home"
-      style={{
-        backgroundImage: `url(${BG})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
-      }}
+      // style={{
+      //   backgroundImage: `url(${BG})`,
+      //   backgroundSize: "cover",
+      //   backgroundPosition: "center",
+      //   backgroundRepeat: "no-repeat",
+      //   backgroundAttachment: "fixed",
+      // }}
       className="min-h-screen flex items-center justify-center relative overflow-hidden"
     >
       {/* Overlay */}
