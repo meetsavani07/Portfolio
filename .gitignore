@@ -11,6 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+code.tsx
+code1.tsx
+code2.tsx
+font.txt
+info.txt
+
 
 # Editor directories and files
 .vscode/*
