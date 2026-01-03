@@ -5,7 +5,7 @@ import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
 import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";  
 import AceAutomation from "../assets/Gallery/Ace Automation Logo.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
-import PitchDeckDesign from "../assets/Gallery/Pitch Deck.png";
+import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
 // import none from '../assets/Gallery/none.png';
 
