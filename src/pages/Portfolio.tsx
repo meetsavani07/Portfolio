@@ -13,11 +13,12 @@ const Portfolio = () => {
 
   const categories = [
     "all",
-    "Product Design",
-    "UI/UX Design",
-    "Poster Design",
-    "Logo Design",  
     "Branding",
+    "Logos",
+    "UI/UX Design",
+    "Print Design",
+    "Social Media Design",
+    "Pitch Deck Design",
   ];
 
   const filteredProjects =
@@ -80,9 +81,7 @@ const Portfolio = () => {
                 {filter === category && (
                   <motion.div
                     className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full transition-all duration-500"
-                    animate={{
-                      
-                    }}
+                    animate={{}}
                     transition={{
                       duration: 3,
                       repeat: Infinity,
@@ -95,7 +94,7 @@ const Portfolio = () => {
                   onClick={() => setFilter(category)}
                   className={`relative px-4 py-2 rounded-full text-sm font-medium  transition-all duration-300 overflow-hidden ${
                     filter === category
-                      ? "shadow-inner shadow-white/20 bg-[#0A0A0A]" 
+                      ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
                       : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400 "
                   }`}
                 >
@@ -123,32 +122,35 @@ const Portfolio = () => {
           </div>
         </motion.div>
 
-
         {/* Project Details */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="columns-1 sm:columns-2 lg:columns-3 gap-8"
           >
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5, duration: 0.5 }}
-                className="rounded-2xl overflow-hidden transition-all duration-300 group"
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                className="mb-8 break-inside-avoid rounded-2xl overflow-hidden group"
               >
-                <div className="relative overflow-hidden h-64">
+                <div className="relative overflow-hidden rounded-2xl">
                   <img
                     src={project.image || defaultImage}
                     alt={project.title}
                     loading="lazy"
-                    className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110 cursor-pointer"
+                    className="w-full max-h-105 object-cover object-top transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     onClick={() => openProjectModal(project)}
                   />
 
                   <div
-                    className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                    className=" absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
                     onClick={() => openProjectModal(project)}
                   >
                     <div className="text-center">
@@ -175,4 +177,4 @@ const Portfolio = () => {
   );
 };
 
-export default Portfolio; 
+export default Portfolio;

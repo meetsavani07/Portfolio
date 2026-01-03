@@ -1,13 +1,13 @@
-import Portfolio from "../assets/Gallery/none.png";
-import ClearTask from "../assets/Gallery/none.png";
-import ClimaCast from "../assets/Gallery/none.png";
-import GrosryStore from "../assets/Gallery/none.png";
+import CoffeaBrandng from "../assets/Gallery/CoffeA-Branding.png";
+import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
+import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
+import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
+import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";  
 import MindMap from "../assets/Gallery/none.png";
-import WorldWatch from "../assets/Gallery/none.png";
 import HospitalManagementSystem from "../assets/Gallery/none.png";
 import VeggieBite from "../assets/Gallery/none.png";
 import WebsiteChatBot from "../assets/Gallery/none.png";
-// import none from '../assets/Gallery/none.png';
+import none from '../assets/Gallery/none.png';
 
 export interface Project {
   id: string;
@@ -23,32 +23,32 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "portfolio-website",
-    title: "Personal Portfolio Website",
-    category: "Branding & Web Design",
-    image: Portfolio,
+    id: "CoffeA-Branding",
+    title: "CoffeA Branding",
+    category: "Branding",
+    image: CoffeaBrandng,
     description: "A personal brand-focused portfolio designed to present my work, style, and creative direction with clarity and impact. This project focused on building a strong personal brand through clean typography, dark premium aesthetics, and structured content. The goal was to create a professional digital presence that communicates credibility, creativity, and attention to detail.",
-    technologies: ["Figma", "React", "Tailwind CSS", "Framer Motion"],
+    technologies: ["Figma", "Affinity",],
     client: "",
     service: "",
     clientNeed: "",
   },
   {
-    id: "cleartask",
-    title: "ClearTask",
-    category: "Frontend Development",
-    image: ClearTask,
-    technologies: ["React", "Tailwind", "Framer Motion"],
+    id: "Street-Feast-food-truck",
+    title: "Street Feast Food truck",
+    category: "Print Design",
+    image: StreetFeastfoodtruck,
+    technologies: ["Cavna"],
     description: "The Simple To-Do App is a lightweight, user-friendly task management tool designed to help users stay organized and productive.The Simple To-Do App is a lightweight, user-friendly task management tool designed to help users stay organized and productive.",
     client: "",
     service: "",
     clientNeed: ""
   },
   {
-    id: "climacast",
-    title: "ClimaCast Weather App",
-    category: "UI/UX Design",
-    image: ClimaCast,
+    id: "Snip-Hair-hair-salon",
+    title: "Snip Hair hair salon",
+    category: "Print Design",
+    image: SnipHair,
     technologies: ["Figma"],
     description: "A weather app with a clean UI, smooth interactions, and user-centered design for real-time forecasts.ClimaCast is designed with a focus on simplicity and usability. The app provides real-time weather updates in a visually engaging way, using intuitive navigation and minimalistic design principles. Every element, from the icons to the animations, was carefully crafted to enhance the user experience and deliver accurate weather data seamlessly.",
     client: "",
@@ -56,10 +56,10 @@ export const projects: Project[] = [
     clientNeed: ""
   },
   {
-    id: 'freshmart',
-    title: 'Grosry Store',
-    category: 'Frontend Development',
-    image: GrosryStore,
+    id: 'OM Grosry Store Logo',
+    title: 'OM Grosry Store Logo',
+    category: 'Logos',
+    image: omGrosryStoreLogo,
     technologies: ['Vite.js', 'framer-motion'],
     description: 'An e-commerce platform for grocery shopping with a modern UI, smooth animations, and an intuitive shopping experience.Fresh Mart is a modern e-commerce platform designed specifically for grocery shopping. It features a clean, intuitive interface that makes online grocery shopping as easy as visiting a physical store.',
     client: "",
@@ -67,10 +67,10 @@ export const projects: Project[] = [
     clientNeed: ""
   },
   {
-    id: "worldwatch",
-    title: "World Watch",
-    category: "API",
-    image: WorldWatch,
+    id: "BeautyMakeup",
+    title: "Beauty Makeup Post",
+    category: "Social Media Design",
+    image: BeautyMakeup,
     technologies: ["React.js", "Prisma", "zustand", "react-leaflet"],
     description: "A global news aggregator with interactive maps showing news coverage and events from around the world.World Watch is a comprehensive news aggregation platform that combines global news coverage with interactive geographical visualization. Users can explore news from different regions through an intuitive map interface.",
     client: "",
@@ -117,6 +117,17 @@ export const projects: Project[] = [
     image: MindMap,
     technologies: ["@reactflow/node-resizer", "Prisma", "y-websocket"],
     description: "A collaborative mind mapping tool that allows users to create, share, and edit mind maps in real-time.Mind Map Creator is an innovative collaborative tool that enables users to visualize their thoughts and ideas through interactive mind maps. Built with real-time collaboration features, it allows multiple users to work together seamlessly.",
+    client: "",
+    service: "",
+    clientNeed: ""
+  },
+  {
+    id: "",
+    title: "",
+    category: "",
+    image: none,
+    technologies: [],
+    description: "",
     client: "",
     service: "",
     clientNeed: ""

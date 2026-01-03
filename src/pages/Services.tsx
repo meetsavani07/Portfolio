@@ -18,7 +18,7 @@ import {
   SplinePointer,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/Branding.png";
+import image1 from "../assets/Gallery/CoffeA-Branding.png";
 import image2 from "../assets/Gallery/Beauty-Makeup.jpg";
 import image3 from "../assets/Gallery/Beauty-Makeup-1.jpg";
 import image4 from "../assets/Gallery/Chair Discount.png";
