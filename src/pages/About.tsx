@@ -14,6 +14,14 @@ import behance from "../assets/icons/behance.png";
 import x from "../assets/icons/x.png";
 
 const About: React.FC = () => {
+  const handlePhoneClick = () => {
+    window.location.href = "https://wa.me/9824357565";
+  };
+
+  const handleEmailClick = () => {
+    window.location.href = "mailto:savanimeet11@gmail.com";
+  };
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -87,31 +95,26 @@ const About: React.FC = () => {
                       {/* Mail  */}
                       <button
                         className="mail-button button"
+                        onClick={handleEmailClick}
                         style={{
                           transitionDelay: "0.1s, 0s, 0.1s",
                           transitionProperty:
                             "translate, background, box-shadow",
                         }}
                       >
-                        <a
-                          href="https://meet-savani.netlify.app/"
-                          target="_blank"
-                        >
-                          <img src={mail} alt="" />
-                        </a>
-                        {/* <Mail /> */}
+                        <img src={mail} alt="Email" />
                       </button>
 
-                      {/* whatsapp */}
                       <button
                         className="whatsapp-button button"
+                        onClick={handlePhoneClick}
                         style={{
                           transitionDelay: "0.1s, 0s, 0.1s",
                           transitionProperty:
                             "translate, background, box-shadow",
                         }}
                       >
-                        <img src={whatsapp} alt="" />
+                        <img src={whatsapp} alt="WhatsApp" />
                       </button>
 
                       {/* Call */}
