@@ -3,11 +3,11 @@ import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png"
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
 import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
 import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";  
-import MindMap from "../assets/Gallery/none.png";
-import HospitalManagementSystem from "../assets/Gallery/none.png";
-import VeggieBite from "../assets/Gallery/none.png";
-import WebsiteChatBot from "../assets/Gallery/none.png";
-import none from '../assets/Gallery/none.png';
+import AceAutomation from "../assets/Gallery/Ace Automation  Logo.png";
+import MEDICARE from "../assets/Gallery/Medicare.png";
+import PitchDeckDesign from "../assets/Gallery/Pitch Deck.png";
+import Gleamy from "../assets/Gallery/Gleamy.png";
+// import none from '../assets/Gallery/none.png';
 
 export interface Project {
   id: string;
@@ -78,32 +78,32 @@ export const projects: Project[] = [
     clientNeed: ""
   },
   {
-    id: "hms-medicare",
-    title: "Hospital-Management-System",
-    category: "Frontend Development",
-    image: HospitalManagementSystem,
-    technologies: ["Figma", "Vite", "Tailwind CSS"],
+    id: "Ace Automation",
+    title: "Ace Automation",
+    category: "Logos",
+    image: AceAutomation,
+    technologies: ["Canav"],
     description: "A comprehensive hospital management system with patient records, appointment scheduling, and medical staff management features. HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.",
     client: "",
     service: "",
     clientNeed: ""
   },
   {
-    id: "veggiebite",
-    title: "VeggieBite",
-    category: "API",
-    image: VeggieBite,
+    id: "MEDICARE",
+    title: "MEDICARE",
+    category: "UI/UX Design",
+    image: MEDICARE,
     technologies: ["Node JS", "Express", "MongoDB"],
-    description: "A RESTful API backend for a vegetarian recipe sharing platform with user authentication and recipe management.VeggieBite is a robust backend API designed for a vegetarian recipe sharing platform. It provides comprehensive endpoints for user management, recipe operations, and community features, built with modern Node.js technologies.",
+    description: "A comprehensive hospital management system with patient records, appointment scheduling, and medical staff management features. HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.HMS Medicare is a comprehensive hospital management system designed to streamline healthcare operations. The system provides an intuitive interface for managing patient records, scheduling appointments, and coordinating medical staff activities.",
     client: "",
     service: "",
     clientNeed: ""
   },
   {
-    id: "webchat-bot",
-    title: "Website Chat Bot",
-    category: "AI Agents",
-    image: WebsiteChatBot,
+    id: "Pitch Deck Design",
+    title: "Pitch Deck Design",
+    category: "Pitch Deck Design",
+    image: PitchDeckDesign,
     technologies: ["OpenAI", "Botpress"],
     description: "An AI-powered chatbot platform that enables businesses to create intelligent virtual assistants for customer support and engagement.AI Agents is an advanced chatbot platform that leverages artificial intelligence to create intelligent virtual assistants. These AI agents can handle customer inquiries, provide support, and engage users in natural conversations, enhancing the overall customer experience.",
     client: "",
@@ -111,27 +111,27 @@ export const projects: Project[] = [
     clientNeed: ""
   },
   {
-    id: "mindmap",
-    title: "Mind Map",
-    category: "Frontend Development",
-    image: MindMap,
+    id: "Gleamy",
+    title: "Gleamy",
+    category: "UI/UX Design",
+    image: Gleamy,
     technologies: ["@reactflow/node-resizer", "Prisma", "y-websocket"],
     description: "A collaborative mind mapping tool that allows users to create, share, and edit mind maps in real-time.Mind Map Creator is an innovative collaborative tool that enables users to visualize their thoughts and ideas through interactive mind maps. Built with real-time collaboration features, it allows multiple users to work together seamlessly.",
     client: "",
     service: "",
     clientNeed: ""
   },
-  {
-    id: "",
-    title: "",
-    category: "",
-    image: none,
-    technologies: [],
-    description: "",
-    client: "",
-    service: "",
-    clientNeed: ""
-  },
+  // {
+  //   id: "",
+  //   title: "",
+  //   category: "",
+  //   image: none,
+  //   technologies: [],
+  //   description: "",
+  //   client: "",
+  //   service: "",
+  //   clientNeed: ""
+  // },
 ];
 
 // Helper functions to get project statistics
