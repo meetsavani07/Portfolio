@@ -22,6 +22,14 @@ const About: React.FC = () => {
     window.location.href = "mailto:savanimeet11@gmail.com";
   };
 
+  const handleLinkedinClick = () => {
+    window.open("https://www.linkedin.com/in/meet-savani-30088931b/", "_blank");
+  };
+
+  const handleCallClick = () => {
+    window.location.href = "tel:+919824357565";
+  };
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -120,25 +128,27 @@ const About: React.FC = () => {
                       {/* Call */}
                       <button
                         className="call-button button"
+                        onClick={handleCallClick}
                         style={{
                           transitionDelay: "0.2s, 0s, 0.2s",
                           transitionProperty:
                             "translate, background, box-shadow",
                         }}
                       >
-                        <img src={call} alt="" />
+                        <img src={call} alt="Call" />
                       </button>
 
                       {/* linkedin */}
                       <button
                         className="linkedin-button button"
+                        onClick={handleLinkedinClick}
                         style={{
                           transitionDelay: "0.3s, 0s, 0.3s",
                           transitionProperty:
                             "translate, background, box-shadow",
                         }}
                       >
-                        <img src={linkedin} alt="" />
+                        <img src={linkedin} alt="LinkedIn" />
                       </button>
 
                       {/* pinterest */}
@@ -300,6 +310,7 @@ const StyledWrapper = styled.div`
   .buttons:hover .button {
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1),
       0 12px 30px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
   }
 
   .main-button {
