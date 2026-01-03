@@ -3,7 +3,7 @@ import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png"
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
 import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
 import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";  
-import AceAutomation from "../assets/Gallery/Ace Automation  Logo.png";
+import AceAutomation from "../assets/Gallery/Ace Automation Logo.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.png";
 import Gleamy from "../assets/Gallery/Gleamy.png";
