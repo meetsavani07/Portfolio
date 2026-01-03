@@ -24,19 +24,19 @@ const Contact = () => {
   };
 
   const handlePhoneClick = () => {
-    window.location.href = "https://meet-savani.netlify.app/";
+    window.location.href = "https://wa.me/9824357565";
   };
 
   const handleEmailClick = () => {
-    window.location.href = "https://meet-savani.netlify.app/";
+    window.location.href = "mailto:savanimeet11@gmail.com";
   };
 
   const handleLinkedinClick = () => {
-    window.open("https://meet-savani.netlify.app/", "_blank");
+    window.open("https://www.linkedin.com/in/meet-savani-30088931b/", "_blank");
   };
 
   const handleCallClick = () => {
-    window.location.href = "https://meet-savani.netlify.app/5";
+    window.location.href = "tel:+919824357565";
   };
 
   const contactMethods = [
@@ -298,7 +298,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                     , and consent to the collection and use of my information
                     for project communication.
                   </span>
-                </motion.label> 
+                </motion.label>
 
                 <div className="mt-4 p-3 bg-[#0f0f0f] shadow-inner shadow-white/30 rounded-xl">
                   <p className="text-xs text-gray-400">
