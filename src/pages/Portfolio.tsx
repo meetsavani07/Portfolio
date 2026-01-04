@@ -129,7 +129,7 @@ const Portfolio = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="columns-1 sm:columns-2 lg:columns-3 gap-8"
+            className="columns-1 sm:columns-2 lg:columns-4 gap-8"
           >
             {filteredProjects.map((project) => (
               <motion.div

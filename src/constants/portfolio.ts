@@ -3,7 +3,7 @@ import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png"
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
 import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
 import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";  
-import AceAutomation from "../assets/Gallery/Ace Automation Logo.png";
+import AceAutomation from "../assets/Gallery/Ace Automation-Photoroom.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
@@ -66,17 +66,7 @@ export const projects: Project[] = [
     service: "",
     clientNeed: ""
   },
-  {
-    id: "BeautyMakeup",
-    title: "Beauty Makeup Post",
-    category: "Social Media Design",
-    image: BeautyMakeup,
-    technologies: ["React.js", "Prisma", "zustand", "react-leaflet"],
-    description: "A global news aggregator with interactive maps showing news coverage and events from around the world.World Watch is a comprehensive news aggregation platform that combines global news coverage with interactive geographical visualization. Users can explore news from different regions through an intuitive map interface.",
-    client: "",
-    service: "",
-    clientNeed: ""
-  },
+  
   {
     id: "Ace Automation",
     title: "Ace Automation",
@@ -117,6 +107,17 @@ export const projects: Project[] = [
     image: Gleamy,
     technologies: ["@reactflow/node-resizer", "Prisma", "y-websocket"],
     description: "A collaborative mind mapping tool that allows users to create, share, and edit mind maps in real-time.Mind Map Creator is an innovative collaborative tool that enables users to visualize their thoughts and ideas through interactive mind maps. Built with real-time collaboration features, it allows multiple users to work together seamlessly.",
+    client: "",
+    service: "",
+    clientNeed: ""
+  },
+  {
+    id: "BeautyMakeup",
+    title: "Beauty Makeup Post",
+    category: "Social Media Design",
+    image: BeautyMakeup,
+    technologies: ["React.js", "Prisma", "zustand", "react-leaflet"],
+    description: "A global news aggregator with interactive maps showing news coverage and events from around the world.World Watch is a comprehensive news aggregation platform that combines global news coverage with interactive geographical visualization. Users can explore news from different regions through an intuitive map interface.",
     client: "",
     service: "",
     clientNeed: ""
