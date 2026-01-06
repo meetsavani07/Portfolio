@@ -4,11 +4,11 @@ import {
   AnimatePresence,
   type PanInfo,
   useDragControls,
-} from "framer-motion";
-import { useState, useEffect } from "react";
-import { X, Code } from "lucide-react";
-import type { Project } from "../constants/portfolio";
-import defaultImage from "../assets/Gallery/none.png";
+} from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import type { Project } from '../constants/portfolio';
+import defaultImage from '../assets/Gallery/none.png';
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -34,22 +34,22 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     };
 
     checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    window.addEventListener('resize', checkScreenSize);
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
 
     return () => {
-      window.removeEventListener("resize", checkScreenSize);
-      document.body.style.overflow = "unset";
+      window.removeEventListener('resize', checkScreenSize);
+      document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isOpen) handleClose();
+      if (event.key === 'Escape' && isOpen) handleClose();
     };
 
-    if (isOpen) document.addEventListener("keydown", handleEscKey);
-    return () => document.removeEventListener("keydown", handleEscKey);
+    if (isOpen) document.addEventListener('keydown', handleEscKey);
+    return () => document.removeEventListener('keydown', handleEscKey);
   }, [isOpen]);
 
   const handleClose = () => {
@@ -99,23 +99,23 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           />
 
           {/* Container */}
-          <div className="fixed inset-0 z-50 flex items-end lg:items-center mb-10 px-4 sm:px-8 lg:px-16">
+          <div className="fixed inset-0 z-50 flex items-end mb-4 px-4 sm:px-8 lg:px-16">
             <motion.div
-              drag={isDesktop ? false : "y"}
+              drag={isDesktop ? false : 'y'}
               dragControls={dragControls}
               dragListener={false}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: isDesktop ? 0 : "100%", opacity: 0 }}
+              initial={{ y: isDesktop ? 0 : '100%', opacity: 0 }}
               animate={{
-                y: isClosing ? "100%" : isDragging ? Math.max(0, dragY) : 0,
+                y: isClosing ? '100%' : isDragging ? Math.max(0, dragY) : 0,
                 opacity: 1,
                 scale: isClosing ? 0.96 : 1,
               }}
-              exit={{ y: "100%", opacity: 0, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 200, damping: 25 }}
+              exit={{ y: '100%', opacity: 0, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 25 }}
               className={`w-full ${
-                isDesktop ? "max-w-250 max-h-[85vh] mx-auto" : "max-h-[90vh]"
+                isDesktop ? 'max-w-300 max-h-[85vh] mx-auto' : 'max-h-[90vh]'
               } bg-[#0A0A0A] rounded-t-3xl shadow-inner shadow-white/20 overflow-hidden`}
             >
               {/* Drag Handle + Close */}
@@ -127,7 +127,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
                 <button
                   onClick={handleClose}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-red-500/50 transition"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full text-white hover:text-red-800 hover:cursor-pointer flex items-center justify-center transition"
                   aria-label="Close"
                 >
                   <X size={18} />
@@ -136,74 +136,133 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
               {/* Scroll Content */}
               <div
-                className={`px-6 pb-8 overflow-y-auto ${
-                  isDesktop ? "max-h-[85vh]" : "max-h-[calc(90vh-60px)]"
+                className={`overflow-y-auto ${
+                  isDesktop ? 'max-h-[85vh]' : 'max-h-[calc(90vh-60px)]'
                 }`}
               >
-                {/* HERO */}
-                <div
-                  className={`grid gap-10 mb-12 ${
-                    isDesktop ? "grid-cols-2 items-center" : "grid-cols-1"
-                  }`}
+                {/* Header Section */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="px-6 pt-6 pb-8 border-b border-white/10"
                 >
-                  <div>
-                    <h2
-                      className={`font-bold text-[#E1E1E1] font-crimson mb-4 ${
-                        isDesktop ? "text-4xl" : "text-2xl"
-                      }`}
-                    >
-                      {project.title}
-                    </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                    {/* Left - Title & Description */}
+                    <div className="md:col-span-2">
+                      <h2 className="text-4xl sm:text-5xl font-bold text-[#E1E1E1] mb-4">
+                        {project.title}
+                      </h2>
+                      <p className="text-gray-400 text-sm text-justify leading-relaxed max-w-2xl">
+                        {project.description}
+                      </p>
+                    </div>
 
-                    <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xl text-justify">
-                      {project.description}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-6 mt-8 text-sm text-gray-400">
+                    {/* Right - Meta Info in Grid */}
+                    <div className="grid grid-cols-2 gap-6 text-sm">
                       <div>
-                        <span className="block text-gray-500">Client</span>
-                        {project.category}
+                        <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                          Service
+                        </span>
+                        <p className="text-gray-300">{project.service}</p>
                       </div>
                       <div>
-                        <span className="block text-gray-500">Service</span>
-                        Web Design, Web Development
+                        <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                          Tools
+                        </span>
+                        <p className="text-gray-300">{project.technologies.slice(0, 2).join(', ')}</p>
+                      </div>
+                      <div>
+                        <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                          Client
+                        </span>
+                        <p className="text-gray-300">{project.client}</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative">
-                    <div className="rounded-3xl p-4 shadow-inner shadow-white/20 bg-[#0A0A0A]">
+                  {/* Action Buttons */}
+                  <div className="flex gap-3 flex-wrap">
+                    <button className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-gray-300 border border-white/20 hover:bg-white/5 transition-colors">
+                      <span>✓</span>
+                      Contact Me
+                    </button>
+                  </div>
+                </motion.div>
+
+                {/* Content Sections - Alternating Layout */}
+                <div className="px-6 sm:px-8 py-8 space-y-12">
+                  {/* Section 1 - Image Left, Text Right */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
+                  >
+                    <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                       <img
                         src={project.image || defaultImage}
                         alt={project.title}
-                        className="rounded-2xl w-full object-cover"
+                        className="w-full max-h-full object-cover"
                       />
                     </div>
-                  </div>
-                </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-lg font-bold mb-4">Introduction</h3>
+                      <p className="text-gray-400 text-sm leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+                  </motion.div>
 
-                {/* TECHNOLOGIES */}
-                <div className="mb-10">
-                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <Code size={20} /> Technologies Used
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-2 rounded-full text-sm bg-white/5 text-gray-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                  {/* Section 2 - Text Left, Image Right */}
+                  {project.clientNeed && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4 }}
+                      className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
+                    >
+                      <div className="flex flex-col justify-center md:order-2">
+                        <h3 className="text-lg font-bold mb-4">Problem</h3>
+                        <p className="text-gray-400 text-sm leading-relaxed">
+                          {project.clientNeed}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg md:order-1">
+                        <img
+                          src={project.image || defaultImage}
+                          alt="Problem visualization"
+                          className="w-full max-h-full object-cover"
+                        />
+                      </div>
+                    </motion.div>
+                  )}
 
-                {/* Client Need */}
-                <div className="">
-                  <h3 className="text-lg font-bold text-white mb-4">
-                    Client Need
-                  </h3>
+                  {/* Section 3 - Image Left, Text Right */}
+                  {project.clientNeed1 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5 }}
+                      className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
+                    >
+                      <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+                        <img
+                          src={project.image || defaultImage}
+                          alt="Solution visualization"
+                          className="w-full max-h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex flex-col justify-center">
+                        <h3 className="text-lg font-bold mb-4">Solution</h3>
+                        <p className="text-gray-400 text-sm leading-relaxed">
+                          {project.clientNeed1}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                  {/* Bottom Spacing */}
+                  <div className="pb-4" />
                 </div>
               </div>
             </motion.div>
