@@ -99,7 +99,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           />
 
           {/* Container */}
-          <div className="fixed inset-0 z-50 flex items-end lg:items-center px-4 sm:px-8 lg:px-16">
+          <div className="fixed inset-0 z-50 flex items-end lg:items-center mb-10 px-4 sm:px-8 lg:px-16">
             <motion.div
               drag={isDesktop ? false : "y"}
               dragControls={dragControls}
@@ -115,7 +115,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               exit={{ y: "100%", opacity: 0, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 200, damping: 25 }}
               className={`w-full ${
-                isDesktop ? "max-w-300 max-h-[85vh] mx-auto" : "max-h-[90vh]"
+                isDesktop ? "max-w-250 max-h-[85vh] mx-auto" : "max-h-[90vh]"
               } bg-[#0A0A0A] rounded-t-3xl shadow-inner shadow-white/20 overflow-hidden`}
             >
               {/* Drag Handle + Close */}

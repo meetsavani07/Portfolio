@@ -145,7 +145,7 @@ const Portfolio = () => {
                     src={project.image || defaultImage}
                     alt={project.title}
                     loading="lazy"
-                    className="w-full max-h-105 object-cover object-top transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                    className="w-full max-h-full object-cover object-top transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     onClick={() => openProjectModal(project)}
                   />
 
