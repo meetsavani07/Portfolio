@@ -97,7 +97,7 @@ const Navbar = () => {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.4 }} 
             className="relative group inline-block ml-auto"
           >
             <Link
@@ -141,7 +141,7 @@ const Navbar = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex gap-3 px-4 py-3 bg-black/60 backdrop-blur-xl rounded-full border border-white/20 shadow-lg"
+          className="flex gap-3 px-4 py-3 rounded-full shadow-inner shadow-white/20 bg-[#0A0A0A]"
         >
           {links.map((link) => {
             const active = location.pathname === link.path;
@@ -157,8 +157,8 @@ const Navbar = () => {
                   to={link.path}
                   className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
                     active
-                      ? "bg-white/20 text-white"
-                      : "text-gray-400 hover:text-white hover:bg-white/10"
+                      ? "text-[#ffffff] bg-white/10 shadow-inner shadow-white/30 opacity-80"
+                      : "text-gray-400 hover:text-white hover:bg-white/10 opacity-60"
                   }`}
                   title={link.label}
                 >
