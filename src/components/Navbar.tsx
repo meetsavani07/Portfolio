@@ -133,9 +133,9 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-lg font-black font-transcity tracking-wider select-none"
+            className="text-lg font-black font-grover tracking-wider select-none"
           >
-            MEET SAVANI
+            Portfolio
           </motion.div>
         </div>
       </div>
