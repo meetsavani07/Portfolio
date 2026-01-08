@@ -1,260 +1,206 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import { motion, AnimatePresence, type PanInfo } from "framer-motion";
-import { useState, useRef, useEffect } from "react";
-import { X, Calendar, Users, Code, Zap } from "lucide-react";
-import type { Project } from "../constants/portfolio";
-import defaultImage from "../assets/Gallery/none.png";
+import { Link, useLocation } from 'react-router-dom';
+import {
+  Home,
+  Info,
+  Briefcase,
+  Grid3x3,
+  MessageSquare,
+  Phone,
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 
-interface BottomSheetProps {
-  isOpen: boolean;
-  onClose: () => void;
-  project: Project | null;
-}
+const Navbar = () => {
+  const location = useLocation();
 
-const BottomSheet: React.FC<BottomSheetProps> = ({
-  isOpen,
-  onClose,
-  project,
-}) => {
-  const [dragY, setDragY] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  const constraintsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
-
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
-
-    return () => {
-      window.removeEventListener("resize", checkScreenSize);
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isOpen) handleClose();
-    };
-
-    if (isOpen) document.addEventListener("keydown", handleEscKey);
-    return () => document.removeEventListener("keydown", handleEscKey);
-  }, [isOpen]);
-
-  const handleClose = () => {
-    setIsClosing(true);
-    setTimeout(() => {
-      setIsClosing(false);
-      onClose();
-    }, 300);
-  };
-
-  const handleDrag = (
-    _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
-  ) => {
-    setIsDragging(true);
-    setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.1);
-  };
-
-  const handleDragEnd = (
-    _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
-  ) => {
-    setIsDragging(false);
-
-    const shouldClose =
-      info.offset.y > 200 ||
-      (info.velocity.y > 800 && info.offset.y > 100) ||
-      info.velocity.y > 1200;
-
-    if (shouldClose) handleClose();
-    else setDragY(0);
-  };
-
-  if (!project) return null;
+  const links = [
+    { path: '/', label: 'Home', icon: Home },
+    { path: '/about', label: 'About', icon: Info },
+    { path: '/services', label: 'Services', icon: Briefcase },
+    { path: '/portfolio', label: 'Portfolio', icon: Grid3x3 },
+    { path: '/reviews', label: 'Reviews', icon: MessageSquare },
+    { path: '/contact', label: 'Contact', icon: Phone },
+  ];
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
+    <>
+      {/* Desktop Navbar */}
+      <nav className="hidden md:block fixed w-full z-50 top-0 bg-black/10 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          {/* Left - Menu Items */}
+          <div className="flex items-center gap-8 flex-1">
+            {links.slice(0, 3).map((link, i) => {
+              const active = location.pathname === link.path;
+
+              return (
+                <motion.div
+                  key={link.path}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  className="relative group"
+                >
+                  <Link
+                    to={link.path}
+                    className={`text-sm font-playfair transition-all duration-300 ${
+                      active
+                        ? 'text-white'
+                        : 'text-gray-400 group-hover:text-gray-200'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+
+                  {active && (
+                    <motion.span
+                      layoutId="activeUnderline"
+                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
+                      transition={{
+                        type: 'spring',
+                        duration: 0.5,
+                        bounce: 0.2,
+                      }}
+                    />
+                  )}
+
+                  {!active && (
+                    <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Center - Brand Name */}
           <motion.div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={handleClose}
-          />
-
-          <div
-            ref={constraintsRef}
-            className="fixed inset-0 z-50 pointer-events-none flex items-end lg:items-center px-4 sm:px-8 lg:px-16"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-2xl font-grover select-none text-white px-8"
           >
+            MEET SAVANI
+          </motion.div>
+
+          {/* Right - Menu Items + CTA */}
+          <div className="flex items-center gap-8 flex-1 justify-end">
+            {links.slice(3).map((link, i) => {
+              const active = location.pathname === link.path;
+
+              return (
+                <motion.div
+                  key={link.path}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: (i + 3) * 0.05 }}
+                  className="relative group"
+                >
+                  <Link
+                    to={link.path}
+                    className={`text-sm font-playfair transition-all duration-300 ${
+                      active
+                        ? 'text-white'
+                        : 'text-gray-400 group-hover:text-gray-200'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+
+                  {active && (
+                    <motion.span
+                      layoutId="activeUnderline"
+                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
+                      transition={{
+                        type: 'spring',
+                        duration: 0.5,
+                        bounce: 0.2,
+                      }}
+                    />
+                  )}
+
+                  {!active && (
+                    <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
+                  )}
+                </motion.div>
+              );
+            })}
+
+            {/* Primary CTA */}
             <motion.div
-              drag={isDesktop ? false : "y"}
-              dragConstraints={{ top: -50, bottom: 0 }}
-              dragElastic={{ top: 0.1, bottom: 0.3 }}
-              onDrag={handleDrag}
-              onDragEnd={handleDragEnd}
-              initial={{ y: isDesktop ? 0 : "100%", opacity: 0 }}
-              animate={{
-                y: isClosing
-                  ? "100%"
-                  : isDragging
-                  ? Math.max(0, dragY)
-                  : 0,
-                opacity: 1,
-                scale: isClosing ? 0.96 : 1,
-              }}
-              exit={{ y: "100%", opacity: 0, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 200, damping: 25 }}
-              className={`w-full ${
-                isDesktop
-                  ? "max-w-300 max-h-[85vh] mx-auto"
-                  : "max-h-[90vh]"
-              } bg-[#0A0A0A] rounded-3xl shadow-inner shadow-white/20 pointer-events-auto overflow-hidden`}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              {/* Drag Handle (mobile only) */}
-              {!isDesktop && (
-                <div className="flex justify-center py-4 cursor-grab">
-                  <div className="w-12 h-1.5 bg-slate-600 rounded-full" />
-                </div>
-              )}
-
-              {/* Scroll Content */}
-              <div
-                className={`px-6 pb-8 overflow-y-auto ${
-                  isDesktop
-                    ? "max-h-[85vh]"
-                    : "max-h-[calc(90vh-60px)]"
-                }`}
+              <Link
+                to="/contact"
+                className="h-10 px-6 rounded-full flex items-center gap-2 transition-all duration-500 font-semibold text-sm overflow-hidden border border-white/30 hover:border-white/80 bg-transparent hover:bg-white/5 text-white"
+                style={{
+                  boxShadow: '0 0 16px rgba(255, 250, 250, 0)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = '0 0 32px rgba(255, 250, 250, 0.5), 0 0 64px rgba(255, 250, 250, 0.25)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow = '0 0 16px rgba(255, 250, 250, 0)';
+                }}
               >
-                {/* ================= HERO SECTION ================= */}
-                <div
-                  className={`grid gap-10 mb-12 ${
-                    isDesktop ? "grid-cols-2 items-center" : "grid-cols-1"
-                  }`}
-                >
-                  {/* LEFT */}
-                  <div>
-                    <h2
-                      className={`font-bold text-[#E1E1E1] mb-4 ${
-                        isDesktop ? "text-5xl" : "text-2xl"
-                      }`}
-                    >
-                      {project.title}
-                    </h2>
-
-                    <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xl">
-                      {project.detailedDescription}
-                    </p>
-
-                    <button className="px-6 py-3 rounded-full bg-white text-black font-semibold hover:scale-105 transition">
-                      Live Site Preview
-                    </button>
-
-                    <div className="grid grid-cols-2 gap-6 mt-8 text-sm text-gray-400">
-                      <div>
-                        <span className="block text-gray-500">Client</span>
-                        {project.category}
-                      </div>
-                      <div>
-                        <span className="block text-gray-500">Service</span>
-                        Web Design, Web Development
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* RIGHT */}
-                  <div className="relative">
-                    <div className="rounded-3xl p-4 bg-linear-to-br from-white/10 to-white/5 shadow-xl">
-                      <img
-                        src={project.image || defaultImage}
-                        alt={project.title}
-                        className="rounded-2xl w-full object-cover"
-                      />
-                    </div>
-
-                    <button
-                      onClick={handleClose}
-                      className="absolute top-4 right-4 w-10 h-10 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-red-500/50 transition"
-                    >
-                      <X size={20} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* ================= TECHNOLOGIES ================= */}
-                <div className="mb-10">
-                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <Code size={20} /> Technologies Used
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-2 rounded-full text-sm bg-white/5 text-gray-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* ================= DETAILS GRID ================= */}
-                <div
-                  className={`grid gap-4 ${
-                    isDesktop ? "grid-cols-4" : "grid-cols-2"
-                  }`}
-                >
-                  <DetailCard icon={<Calendar />} label="Duration">
-                    {project.duration}
-                  </DetailCard>
-
-                  <DetailCard icon={<Users />} label="Team">
-                    {project.teamSize}
-                  </DetailCard>
-
-                  <DetailCard icon={<Code />} label="Status">
-                    {project.status.replace("-", " ")}
-                  </DetailCard>
-
-                  <DetailCard icon={<Zap />} label="Tech Stack">
-                    {project.technologies.length} Technologies
-                  </DetailCard>
-                </div>
-              </div>
+                Get Started
+              </Link>
             </motion.div>
           </div>
-        </>
-      )}
-    </AnimatePresence>
+        </div>
+      </nav>
+
+      {/* Mobile Header */}
+      <div className="md:hidden fixed top-0 w-full z-40 bg-black/10 backdrop-blur-md border-b border-white/10">
+        <div className="px-6 h-14 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-lg font-black font-transcity tracking-wider select-none"
+          >
+            MEET SAVANI
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Mobile Floating Dock */}
+      <div className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="flex gap-3 px-4 py-3 bg-black/60 backdrop-blur-xl rounded-full border border-white/20 shadow-lg"
+        >
+          {links.map((link) => {
+            const active = location.pathname === link.path;
+            const Icon = link.icon;
+
+            return (
+              <motion.div
+                key={link.path}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Link
+                  to={link.path}
+                  className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
+                    active
+                      ? 'bg-white/20 text-white'
+                      : 'text-gray-400 hover:text-white hover:bg-white/10'
+                  }`}
+                  title={link.label}
+                >
+                  <Icon size={20} />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
+    </>
   );
 };
 
-const DetailCard = ({
-  icon,
-  label,
-  children,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  children: React.ReactNode;
-}) => (
-  <div className="p-4 bg-[#0A0A0A] rounded-3xl shadow-inner shadow-white/20">
-    <div className="flex items-center gap-2 mb-2 text-gray-400">
-      {icon}
-      <span className="font-medium text-sm">{label}</span>
-    </div>
-    <p className="text-gray-300 text-sm">{children}</p>
-  </div>
-);
-
-export default BottomSheet;
+export default Navbar;
