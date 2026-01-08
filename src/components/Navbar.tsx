@@ -1,17 +1,25 @@
-import { Link, useLocation } from 'react-router-dom';
-import { Home, Info, Briefcase, Grid3x3, MessageSquare, Phone } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Link, useLocation } from "react-router-dom";
+import {
+  Home,
+  Info,
+  Briefcase,
+  Grid3x3,
+  MessageSquare,
+  Phone,
+  ArrowRight,
+} from "lucide-react";
+import { motion } from "framer-motion";
 
 const Navbar = () => {
   const location = useLocation();
 
   const links = [
-    { path: '/', label: 'Home', icon: Home },
-    { path: '/about', label: 'About', icon: Info },
-    { path: '/services', label: 'Services', icon: Briefcase },
-    { path: '/portfolio', label: 'Portfolio', icon: Grid3x3 },
-    { path: '/reviews', label: 'Reviews', icon: MessageSquare },
-    { path: '/contact', label: 'Contact', icon: Phone },
+    { path: "/", label: "Home", icon: Home },
+    { path: "/about", label: "About", icon: Info },
+    { path: "/services", label: "Services", icon: Briefcase },
+    { path: "/portfolio", label: "Portfolio", icon: Grid3x3 },
+    { path: "/reviews", label: "Reviews", icon: MessageSquare },
+    { path: "/contact", label: "Contact", icon: Phone },
   ];
 
   return (
@@ -44,8 +52,8 @@ const Navbar = () => {
                     to={link.path}
                     className={`text-sm font-playfair transition-all duration-300 ${
                       active
-                        ? 'text-white'
-                        : 'text-gray-400 group-hover:text-gray-200'
+                        ? "text-white"
+                        : "text-gray-400 group-hover:text-gray-200"
                     }`}
                   >
                     {link.label}
@@ -55,7 +63,11 @@ const Navbar = () => {
                     <motion.span
                       layoutId="activeUnderline"
                       className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
-                      transition={{ type: 'spring', duration: 0.5, bounce: 0.2 }}
+                      transition={{
+                        type: "spring",
+                        duration: 0.5,
+                        bounce: 0.2,
+                      }}
                     />
                   )}
 
@@ -70,8 +82,8 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 w-full z-40 bg-black/40 backdrop-blur-md border-b border-white/10">
-        <div className="px-6 h-14 flex items-center justify-center">
+      <div className="md:hidden fixed top-0 w-full z-40 bg-black/10 backdrop-blur-md border-b border-white/10">
+        <div className="px-6 h-14 flex items-center justify-start">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,6 +91,46 @@ const Navbar = () => {
             className="text-lg font-black font-transcity tracking-wider select-none"
           >
             MEET SAVANI
+          </motion.div>
+
+          {/* Hire Me Button */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="relative group inline-block ml-auto"
+          >
+            <Link
+              to="/contact"
+              className="relative group h-10 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+            >
+              <motion.div
+                className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                animate={{ x: ["-100%", "100%"] }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  repeatDelay: 2,
+                  ease: "easeInOut",
+                }}
+              />
+
+              <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                Let's Talk
+              </motion.span>
+
+              <motion.div
+                className="relative z-10"
+                animate={{ x: [0, 3, 0] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ArrowRight size={16} className="text-[#E1E1E1]" />
+              </motion.div>
+            </Link>
           </motion.div>
         </div>
       </div>
@@ -105,8 +157,8 @@ const Navbar = () => {
                   to={link.path}
                   className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
                     active
-                      ? 'bg-white/20 text-white'
-                      : 'text-gray-400 hover:text-white hover:bg-white/10'
+                      ? "bg-white/20 text-white"
+                      : "text-gray-400 hover:text-white hover:bg-white/10"
                   }`}
                   title={link.label}
                 >
