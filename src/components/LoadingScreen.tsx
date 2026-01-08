@@ -58,7 +58,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           >
             {/* Animated Name */}
             <motion.div
-              className="text-5xl md:text-6xl font-transcity sm:tracking-wider mb-4 bg-linear-to-b from-[#FFFAFA] to-[#545353] bg-clip-text text-transparent"
+              className="text-4xl md:text-6xl font-black font-transcity mb-4 bg-linear-to-b from-[#FFFAFA] to-[#545353] bg-clip-text text-transparent"
               initial={{
                 opacity: 0,
                 y: 50,
