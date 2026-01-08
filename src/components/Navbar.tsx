@@ -16,7 +16,7 @@ const Navbar = () => {
     { path: '/', label: 'Home', icon: Home },
     { path: '/about', label: 'About', icon: Info },
     { path: '/services', label: 'Services', icon: Briefcase },
-    { path: '/portfolio', label: 'Portfolio', icon: Grid3x3 },
+    { path: '/portfolio', label: 'My Work', icon: Grid3x3 },
     { path: '/reviews', label: 'Reviews', icon: MessageSquare },
     { path: '/contact', label: 'Contact', icon: Phone },
   ];
@@ -75,9 +75,9 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-2xl font-playfair select-none text-white px-8"
+            className="text-2xl font-grover select-none text-white px-8"
           >
-            MEET SAVANI
+            Portfolio
           </motion.div>
 
           {/* Right - Menu Items + CTA */}
@@ -122,31 +122,6 @@ const Navbar = () => {
                 </motion.div>
               );
             })}
-
-            {/* Primary CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                to="/contact"
-                className="h-10 px-6 rounded-full flex items-center gap-2 transition-all duration-500 font-semibold text-sm overflow-hidden border border-white/30 hover:border-white/80 bg-transparent hover:bg-white/5 text-white"
-                style={{
-                  boxShadow: '0 0 16px rgba(255, 250, 250, 0)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = '0 0 32px rgba(255, 250, 250, 0.5), 0 0 64px rgba(255, 250, 250, 0.25)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = '0 0 16px rgba(255, 250, 250, 0)';
-                }}
-              >
-                Get Started
-              </Link>
-            </motion.div>
           </div>
         </div>
       </nav>
