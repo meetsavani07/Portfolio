@@ -82,7 +82,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/contact"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -121,7 +121,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/portfolio"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
