@@ -31,7 +31,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-xl sm:text-2xl font-black font-transcity sm:tracking-wider select-none"
+            className="text-xl sm:text-2xl font-black font-transcity bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent sm:tracking-wider select-none"
           >
             MEET SAVANI
           </motion.div>
@@ -88,7 +88,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-lg font-black font-transcity tracking-wider select-none"
+            className="text-base font-black font-transcity bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent tracking-wider select-none"
           >
             MEET SAVANI
           </motion.div>
@@ -102,7 +102,7 @@ const Navbar = () => {
           >
             <Link
               to="/contact"
-              className="relative group h-10 px-8 py-3 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+              className="relative group h-10 px-4 py-2 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
             >
               <motion.div
                 className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
