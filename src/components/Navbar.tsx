@@ -1,12 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import {
-  Home,
-  Info,
-  Briefcase,
-  Grid3x3,
-  MessageSquare,
-  Phone,
-} from 'lucide-react';
+import { Home, Info, Briefcase, Grid3x3, MessageSquare, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Navbar = () => {
@@ -16,7 +9,7 @@ const Navbar = () => {
     { path: '/', label: 'Home', icon: Home },
     { path: '/about', label: 'About', icon: Info },
     { path: '/services', label: 'Services', icon: Briefcase },
-    { path: '/portfolio', label: 'My Work', icon: Grid3x3 },
+    { path: '/portfolio', label: 'Portfolio', icon: Grid3x3 },
     { path: '/reviews', label: 'Reviews', icon: MessageSquare },
     { path: '/contact', label: 'Contact', icon: Phone },
   ];
@@ -26,9 +19,17 @@ const Navbar = () => {
       {/* Desktop Navbar */}
       <nav className="hidden md:block fixed w-full z-50 top-0 bg-black/10 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Left - Menu Items */}
-          <div className="flex items-center gap-8 flex-1">
-            {links.slice(0, 3).map((link, i) => {
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-xl sm:text-2xl font-black font-transcity sm:tracking-wider select-none"
+          >
+            MEET SAVANI
+          </motion.div>
+
+          <div className="flex items-center gap-8">
+            {links.map((link, i) => {
               const active = location.pathname === link.path;
 
               return (
@@ -54,65 +55,7 @@ const Navbar = () => {
                     <motion.span
                       layoutId="activeUnderline"
                       className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
-                      transition={{
-                        type: 'spring',
-                        duration: 0.5,
-                        bounce: 0.2,
-                      }}
-                    />
-                  )}
-
-                  {!active && (
-                    <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Center - Brand Name */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-2xl font-grover select-none text-white px-8"
-          >
-            Portfolio
-          </motion.div>
-
-          {/* Right - Menu Items + CTA */}
-          <div className="flex items-center gap-8 flex-1 justify-end">
-            {links.slice(3).map((link, i) => {
-              const active = location.pathname === link.path;
-
-              return (
-                <motion.div
-                  key={link.path}
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: (i + 3) * 0.05 }}
-                  className="relative group"
-                >
-                  <Link
-                    to={link.path}
-                    className={`text-sm font-playfair transition-all duration-300 ${
-                      active
-                        ? 'text-white'
-                        : 'text-gray-400 group-hover:text-gray-200'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-
-                  {active && (
-                    <motion.span
-                      layoutId="activeUnderline"
-                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
-                      transition={{
-                        type: 'spring',
-                        duration: 0.5,
-                        bounce: 0.2,
-                      }}
+                      transition={{ type: 'spring', duration: 0.5, bounce: 0.2 }}
                     />
                   )}
 
@@ -127,21 +70,21 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 w-full z-40 bg-black/10 backdrop-blur-md border-b border-white/10">
+      <div className="md:hidden fixed top-0 w-full z-40 bg-black/40 backdrop-blur-md border-b border-white/10">
         <div className="px-6 h-14 flex items-center justify-center">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-lg font-black font-grover tracking-wider select-none"
+            className="text-lg font-black font-transcity tracking-wider select-none"
           >
-            Portfolio
+            MEET SAVANI
           </motion.div>
         </div>
       </div>
 
       {/* Mobile Floating Dock */}
-      <div className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50">
+      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
