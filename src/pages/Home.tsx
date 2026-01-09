@@ -48,7 +48,7 @@ const Home: React.FC = () => {
                 <span className="text-[#E1E1E1] font-black font-playfair">
                   to drive{" "}
                 </span>
-                <span className="text-[#E1E1E1] font-['Playfair_Display'] italic font-normal">
+                <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
                   Results
                 </span>
               </h1>
@@ -82,7 +82,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/contact"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -121,7 +121,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/portfolio"
-                  className="relative group h-12 px-8 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -151,8 +151,6 @@ const Home: React.FC = () => {
                   </motion.div>
                 </Link>
               </motion.div>
-
-              
             </motion.div>
           </motion.div>
 
@@ -257,19 +255,6 @@ const Home: React.FC = () => {
                   <div className="text-xs text-gray-400">Passion</div>
                 </motion.div>
               </div>
-
-              {/* Animated gradient overlay */}
-              <motion.div
-                animate={{
-                  background: [
-                    "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
-                    "radial-gradient(circle at 80% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
-                    "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 35%, transparent 70%)",
-                  ],
-                }}
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 pointer-events-none"
-              />
             </motion.div>
 
             {/* Secondary Info Cards */}
