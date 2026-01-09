@@ -179,11 +179,11 @@ const Home: React.FC = () => {
                 transition={{ delay: 0.8 }}
                 className="relative z-10 mb-6"
               >
-                <h3 className="text-sm font-inter tracking-[0.3em] text-gray-400 mb-2">
+                <h3 className="text-xs md:text-sm font-inter tracking-[0.3em] text-gray-400 mb-2">
                   GRAPHIC DESIGNER
                 </h3>
                 <div className="relative">
-                  <h2 className="text-4xl sm:text-5xl font-['Great_Vibes'] text-[#E1E1E1] leading-tight">
+                  <h2 className="text-3xl md:text-4xl sm:text-5xl font-['Great_Vibes'] text-[#E1E1E1] leading-tight">
                     Meet Savani
                   </h2>
                   <motion.div
@@ -201,7 +201,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-3 sm:px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
                 >
                   Designer
                 </motion.span>
@@ -209,7 +209,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1.1, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-3 sm:px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
                 >
                   Developer
                 </motion.span>
@@ -217,7 +217,7 @@ const Home: React.FC = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 1.2, type: "spring" }}
-                  className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
+                  className="px-3 sm:px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs text-gray-300 backdrop-blur-sm"
                 >
                   Creator
                 </motion.span>
