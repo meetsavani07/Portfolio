@@ -48,7 +48,7 @@ const Home: React.FC = () => {
                 <span className="text-[#E1E1E1] font-black font-playfair">
                   to drive{" "}
                 </span>
-                <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+                <span className="text-gray-400 font-playfair italic font-normal">
                   Results
                 </span>
               </h1>
@@ -82,7 +82,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/contact"
-                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -121,7 +121,7 @@ const Home: React.FC = () => {
               >
                 <Link
                   to="/portfolio"
-                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  className="relative group h-12 px-7 py-3 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -265,7 +265,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: -2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.7 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-lg"
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20"
               >
                 <div className="text-xl mb-2">📍</div>
                 <div className="text-xs text-gray-400 mb-1">Based in</div>
@@ -280,7 +280,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: 2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.8 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-lg"
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <motion.div

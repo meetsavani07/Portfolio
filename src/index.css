@@ -1,18 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-transcity: Transcity;
-  --font-playfair: 'Playfair Display', serif;
-  --font-inter: Inter;
-  --font-crimson: 'Crimson Pro', serif;
-  --font-pacifico: 'Pacifico', cursive;
-  --font-vibes: 'Great Vibes', cursive;
-  --font-hero: 'Instrument Serif', serif;
-  --font-merriweather: 'Merriweather', serif;
-  --font-lora: 'Lora', serif;
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-libre: 'Libre Baskerville', serif;
-  --font-grover: 'Irish Grover', system-ui;
+  --font-transcity: Transcity; /* Logo */
+  --font-grover: 'Irish Grover', system-ui; /* Page Header*/
+  --font-playfair: 'Playfair Display', serif; /*Tag Line*/
+  --font-inter: Inter; /* Body Text */
+  --font-pacifico: 'Pacifico', cursive; /* Cursive Font */
+  --font-merriweather: 'Merriweather', serif; /* Sub Line*/
 }
 
 body {
