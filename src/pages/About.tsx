@@ -48,7 +48,7 @@ const About: React.FC = () => {
         >
           <h1 className="text-2xl sm:text-4xl lg:text-5xl text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 text-3xl sm:text-4xl lg:text-5xl font-transcity font-normal">
+            <span className="text-gray-400  font-transcity font-normal">
               Myself
             </span>
           </h1>
@@ -244,7 +244,7 @@ const About: React.FC = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.4 + index * 0.05 }}
-                    className="px-1 sm:px-4 py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
+                    className="px-2 sm:px-4 py-1 sm:py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
                   >
                     {skill}
                   </motion.span>
@@ -272,12 +272,12 @@ const About: React.FC = () => {
                     className="flex items-start justify-between gap-4"
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-gray-400 text-sm">{exp.role}</p>
+                      <p className="text-gray-400 text-xs sm:text-sm">{exp.role}</p>
                       <p className="ttext-[#E1E1E1] font-semibold">
                         {exp.company}
                       </p>
                     </div>
-                    <div className="text-gray-500 text-sm whitespace-nowrap ml-4">
+                    <div className="text-gray-500 text-xs sm:text-sm whitespace-nowrap ml-4">
                       {exp.year}
                     </div>
                   </motion.div>
