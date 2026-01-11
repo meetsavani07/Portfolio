@@ -91,13 +91,13 @@ const Services = () => {
             transition={{ delay: 0.1, duration: 0.6 }}
             className="relative"
           >
-            <h2 className="text-4xl sm:text-6xl lg:text-6xl text-[#E1E1E1] mb-4 font-satoshi text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] text-center font-playfair font-black mb-4">
               Services &{" "}
-              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Expertise
               </span>
             </h2>
-            <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+            <p className="text-gray-500 text-sm sm:text-base text-center font-inter max-w-2xl mx-auto">
               I craft beautiful, functional designs and solutions that bridge
               creativity and technology. Each service is tailored to bring your
               vision to life with precision and passion.
@@ -121,18 +121,18 @@ const Services = () => {
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[0].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[0].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[0].description}
                   </p>
                 </div>
                 <img
                   src={image1}
                   alt="Website Design"
-                  className="mt-6 rounded-2xl w-130 h-55 mx-auto shadow-lg"
+                  className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto shadow-lg"
                 />
               </div>
             </motion.div>
@@ -150,11 +150,11 @@ const Services = () => {
                     <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[1].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[1].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[1].description}
                   </p>
                 </div>
@@ -174,32 +174,31 @@ const Services = () => {
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[2].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[2].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[2].description}
                   </p>
                 </div>
                 
                 <Marquee
-                  className="absolute bottom-4 left-0 w-full mt-10"
+                  className="absolute bottom-4 left-0 w-full mt-10 "
                   // speed={50}
                   gradient={true}
                   gradientWidth={70}
                   gradientColor="#0A0A0A" 
                 >
                   {[
-                    // Add images related to Framer Design service
-                    <img src={image2} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image3} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image4} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image5} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image6} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image7} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image8} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
-                    <img src={image9} className="h-50 mx-2 sm:mx-4 rounded-lg" />,
+                    <img src={image2} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image3} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image4} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image5} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image6} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image7} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image8} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image9} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
                   ]}
                 </Marquee>
               </div>
@@ -218,11 +217,11 @@ const Services = () => {
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[3].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[3].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[3].description}
                   </p>
                 </div>
@@ -242,11 +241,11 @@ const Services = () => {
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[4].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[4].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[4].description}
                   </p>
                 </div>
@@ -266,11 +265,11 @@ const Services = () => {
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[5].icon}
                     </div>
-                    <h3 className="text-2xl font-bold text-[#E1E1E1]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[5].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[5].description}
                   </p>
                 </div>

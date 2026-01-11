@@ -46,9 +46,9 @@ const About: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-16"
         >
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl text-center font-playfair font-black mb-4">
+          <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400  font-transcity font-normal">
+            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
               Myself
             </span>
           </h1>
