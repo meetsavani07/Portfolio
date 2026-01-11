@@ -92,7 +92,7 @@ const Portfolio = () => {
 
                 <button
                   onClick={() => setFilter(category)}
-                  className={`relative px-4 py-2 rounded-full text-sm sm:text-base font-medium font-transcity sm:tracking-wider transition-all duration-300 overflow-hidden ${
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium sm:font-transcity sm:tracking-wider transition-all duration-300 overflow-hidden ${
                     filter === category
                       ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
                       : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400 "
@@ -129,7 +129,7 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.7 }}
-            className="columns-1 sm:columns-3 lg:columns-4 gap-8"
+            className="columns-1 sm:columns-2 lg:columns-4 gap-8"
           >
             {filteredProjects.map((project) => (
               <motion.div
