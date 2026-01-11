@@ -1,13 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-transcity: Transcity; /* Logo */
-  --font-grover: 'Irish Grover', system-ui; /* Page Header*/
-  --font-playfair: 'Playfair Display', serif; /*Tag Line*/
-  --font-inter: Inter; /* Body Text */
-  --font-pacifico: 'Pacifico', cursive; /* Cursive Font */
-  --font-merriweather: 'Merriweather', serif; /* Sub Line*/
+  --font-transcity: 'Transcity', sans-serif; /* Brand / Logo */
+  --font-irish: 'Irish Grover', cursive; /* Fun / Playful */
+  --font-playfair: 'Playfair Display', serif; /* Headings */
+  --font-trade: "Trade Winds", system-ui; /* Headlines / Captions */
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; /* Body & UI */
+  --font-merriweather: 'Merriweather', serif; /* Subtext / Descriptions */
+  --font-pacifico: 'Pacifico', cursive; /* Decorative (Use Sparingly) */
 }
+
 
 body {
   @apply bg-black;

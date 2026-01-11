@@ -46,7 +46,7 @@ const About: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-16"
         >
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-center   mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-center font-playfair mb-4">
             Meet Savani,{" "}
             <span className="text-gray-400 font-lora italic font-normal">
               Your Designer

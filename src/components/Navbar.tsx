@@ -31,7 +31,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-xl sm:text-2xl font-black font-grover bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent sm:tracking-wider select-none"
+            className="text-xl sm:text-2xl font-black font-irish bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent sm:tracking-wider select-none"
           >
             MEET SAVANI
           </motion.div>
@@ -50,7 +50,7 @@ const Navbar = () => {
                 >
                   <Link
                     to={link.path}
-                    className={`text-sm font-playfair transition-all duration-300 ${
+                    className={`text-sm font-merriweather transition-all duration-300 ${
                       active
                         ? "text-white"
                         : "text-gray-400 group-hover:text-gray-200"
@@ -88,7 +88,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="text-xl sm:text-2xl font-black font-grover uppercase bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent tracking-wider select-none"
+            className="text-xl sm:text-2xl font-black font-irish uppercase bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent tracking-wider select-none"
           >
             Meet Savani
           </motion.div>

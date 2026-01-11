@@ -41,14 +41,14 @@ const Home: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] mb-6">
-                <span className="text-[#E1E1E1] font-black font-playfair block">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-playfair leading-[1.1] mb-6">
+                <span className="text-[#E1E1E1] font-black block">
                   Building brands
                 </span>
-                <span className="text-[#E1E1E1] font-black font-playfair">
+                <span className="text-[#E1E1E1] font-black">
                   to drive{" "}
                 </span>
-                <span className="text-gray-400 font-playfair italic font-normal">
+                <span className="text-gray-400 italic font-normal">
                   Results
                 </span>
               </h1>
@@ -59,7 +59,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="text-gray-400 font-satoshi text-base sm:text-lg leading-relaxed max-w-2xl"
+              className="text-gray-400 font-inter text-base sm:text-lg leading-relaxed max-w-2xl"
             >
               We merge bold strategy, compelling storytelling, and timeless
               design to craft unforgettable brand experiences that truly
@@ -90,7 +90,7 @@ const Home: React.FC = () => {
                     transition={{
                       duration: 1.5,
                       repeat: Infinity,
-                      repeatDelay: 2,
+                      repeatDelay: 0.5,
                       ease: "easeInOut",
                     }}
                   />
@@ -183,7 +183,7 @@ const Home: React.FC = () => {
                   GRAPHIC DESIGNER
                 </h3>
                 <div className="relative">
-                  <h2 className="text-3xl md:text-4xl sm:text-5xl font-['Great_Vibes'] text-[#E1E1E1] leading-tight">
+                  <h2 className="text-3xl md:text-4xl sm:text-5xl font-irish text-[#E1E1E1] leading-tight">
                     Meet Savani
                   </h2>
                   <motion.div
