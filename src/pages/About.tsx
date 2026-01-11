@@ -48,11 +48,11 @@ const About: React.FC = () => {
         >
           <h1 className="text-2xl sm:text-4xl lg:text-5xl text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 font-lora italic font-normal">
-              MYSELF
+            <span className="text-gray-400 text-3xl sm:text-4xl lg:text-5xl font-playfair  font-normal">
+              Myself
             </span>
           </h1>
-          <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+          <p className="text-gray-500 text-sm sm:text-base text-center font-inter max-w-2xl mx-auto">
             Brief initial presentation of myself and my previous experiences.
           </p>
         </motion.div>
