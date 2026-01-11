@@ -46,10 +46,10 @@ const About: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-16"
         >
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl text-center font-playfair mb-4">
-            Meet Savani,{" "}
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl text-center font-playfair font-black mb-4">
+            Let Me Introduce{" "}
             <span className="text-gray-400 font-lora italic font-normal">
-              Your Designer
+              MYSELF
             </span>
           </h1>
           <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
@@ -219,12 +219,11 @@ const About: React.FC = () => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] justify-center"
             >
-              <p className="text-gray-300 text-base leading-relaxed text-justify">
-                I’m Meet Savani, a graphic and digital designer focused on
-                building clean, functional, and conversion-driven design
-                systems. I don’t design to decorate screens. I design to solve
-                problems—whether that means improving clarity, strengthening
-                brand perception, or guiding users to take action.
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed text-justify">
+                I’m Meet Savani, a graphic and digital designer who builds
+                clean, functional, conversion-focused design systems. My work is
+                rooted in problem-solving—clarifying messages, strengthening
+                brand perception, and driving users toward meaningful action.
               </p>
             </motion.div>
 
@@ -245,7 +244,7 @@ const About: React.FC = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.4 + index * 0.05 }}
-                    className="px-4 py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
+                    className="px-1 sm:px-4 py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
                   >
                     {skill}
                   </motion.span>
