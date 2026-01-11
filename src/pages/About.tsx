@@ -48,7 +48,7 @@ const About: React.FC = () => {
         >
           <h1 className="text-2xl sm:text-4xl lg:text-5xl text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 text-3xl sm:text-4xl lg:text-5xl font-playfair  font-normal">
+            <span className="text-gray-400 text-3xl sm:text-4xl lg:text-5xl font-transcity font-normal">
               Myself
             </span>
           </h1>
