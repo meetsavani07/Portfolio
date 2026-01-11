@@ -165,7 +165,7 @@ export const projects: Project[] = [
 ];
 
 // Helper functions to get project statistics
-export const getProjectStats = () => {
+export const getProjectCount = () => {
   const totalProjects = projects.length;
 
   // Get unique technologies

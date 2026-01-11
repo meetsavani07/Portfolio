@@ -136,7 +136,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Floating Dock */}
-      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+      <div className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

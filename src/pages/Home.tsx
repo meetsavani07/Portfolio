@@ -3,8 +3,10 @@ import { motion } from "framer-motion";
 import { Monitor, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import BG from "../assets/BackGround/Home.jpeg";
+import { projects } from '../constants/portfolio';
 
 const Home: React.FC = () => {
+  
   return (
     <motion.section
       initial={{ opacity: 0, backgroundPositionY: "0px" }}
@@ -179,7 +181,7 @@ const Home: React.FC = () => {
                 transition={{ delay: 0.8 }}
                 className="relative z-10 mb-6"
               >
-                <h3 className="text-xs md:text-sm font-inter tracking-[0.3em] text-gray-400 mb-2">
+                <h3 className="text-sm font-inter tracking-[0.2em] text-gray-400 mb-2">
                   GRAPHIC DESIGNER
                 </h3>
                 <div className="relative">
@@ -231,7 +233,7 @@ const Home: React.FC = () => {
                   transition={{ delay: 1.3 }}
                   className="text-center"
                 >
-                  <div className="text-2xl font-black text-white mb-1">8+</div>
+                  <div className="text-2xl font-black text-white mb-1">{projects.length}+</div>
                   <div className="text-xs text-gray-400">Projects</div>
                 </motion.div>
                 <motion.div
@@ -240,7 +242,7 @@ const Home: React.FC = () => {
                   transition={{ delay: 1.4 }}
                   className="text-center border-x border-white/10"
                 >
-                  <div className="text-2xl font-black text-white mb-1">2+</div>
+                  <div className="text-2xl font-black text-white mb-1">1.5+</div>
                   <div className="text-xs text-gray-400">Years</div>
                 </motion.div>
                 <motion.div
@@ -265,7 +267,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: -2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.7 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20"
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20 flex flex-col items-center justify-center"
               >
                 <div className="text-xl mb-2">📍</div>
                 <div className="text-xs text-gray-400 mb-1">Based in</div>
@@ -280,7 +282,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: 2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.8 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20"
+                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20 flex flex-col items-center justify-center"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <motion.div

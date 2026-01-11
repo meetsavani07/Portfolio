@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
-import { getProjectStats, getRecentProjects } from '../constants/portfolio';
+import { getProjectCount } from '../constants/portfolio';
 
-export const useProjectStats = () => {
+export const useProjectCount = () => {
   const stats = useMemo(() => {
-    const projectStats = getProjectStats();
-    const recentProjects = getRecentProjects();
+    const projectCount = getProjectCount();
+    const recentProjects = projectCount.projects ?? [];
     
     return {
-      ...projectStats,
+      ...projectCount,
       recentProjects,
       recentProjectsCount: recentProjects.length,
     };
@@ -19,13 +19,13 @@ export const useProjectStats = () => {
 // Hook for getting filtered project data
 export const useFilteredProjects = (category: string = 'all') => {
   const filteredProjects = useMemo(() => {
-    const { projects } = getProjectStats();
+    const { projects } = getProjectCount();
     
     if (category === 'all') {
       return projects.all;
     }
     
-    return projects.all.filter(project => project.category === category);
+    return projects.all.filter((project: { category: string; }) => project.category === category);
   }, [category]);
 
   return filteredProjects;
