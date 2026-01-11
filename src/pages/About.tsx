@@ -52,7 +52,7 @@ const About: React.FC = () => {
               Myself
             </span>
           </h1>
-          <p className="text-gray-500 text-sm sm:text-base text-center font-inter max-w-2xl mx-auto">
+          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
             Brief initial presentation of myself and my previous experiences.
           </p>
         </motion.div>

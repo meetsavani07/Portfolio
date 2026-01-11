@@ -53,15 +53,15 @@ const Portfolio = () => {
           className="text-center mb-16"
         >
           {/* Header */}
-          <div className="relative inline-block mb-6">
-            <h2 className="text-4xl sm:text-6xl lg:text-6xl text-white font-satoshi font-bold">
+          <div className="relative inline-block">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
               Project{" "}
-              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Gallery
               </span>
             </h2>
           </div>
-          <p className="text-gray-400 max-w-2xl mx-auto mb-10 font-mono">
+          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
             A showcase of my recent projects and creative work. Each project
             represents a unique challenge and innovative solution.
           </p>
@@ -92,7 +92,7 @@ const Portfolio = () => {
 
                 <button
                   onClick={() => setFilter(category)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium  transition-all duration-300 overflow-hidden ${
+                  className={`relative px-4 py-2 rounded-full text-sm sm:text-base font-medium font-transcity sm:tracking-wider transition-all duration-300 overflow-hidden ${
                     filter === category
                       ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
                       : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400 "
@@ -126,10 +126,10 @@ const Portfolio = () => {
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="columns-1 sm:columns-2 lg:columns-4 gap-8"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.7 }}
+            className="columns-1 sm:columns-3 lg:columns-4 gap-8"
           >
             {filteredProjects.map((project) => (
               <motion.div

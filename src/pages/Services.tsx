@@ -91,13 +91,13 @@ const Services = () => {
             transition={{ delay: 0.1, duration: 0.6 }}
             className="relative"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-[3rem] text-center font-playfair font-black mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
               Services &{" "}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Expertise
               </span>
             </h2>
-            <p className="text-gray-500 text-sm sm:text-base text-center font-inter max-w-2xl mx-auto">
+            <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
               I craft beautiful, functional designs and solutions that bridge
               creativity and technology. Each service is tailored to bring your
               vision to life with precision and passion.
