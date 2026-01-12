@@ -61,7 +61,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="text-gray-400 font-inter text-base sm:text-lg leading-relaxed max-w-2xl"
+              className="text-gray-400 text-sm sm:text-lg font-merriweather leading-relaxed max-w-2xl"
             >
               We merge bold strategy, compelling storytelling, and timeless
               design to craft unforgettable brand experiences that truly
