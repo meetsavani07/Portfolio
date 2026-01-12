@@ -36,8 +36,9 @@ const Portfolio = () => {
     setSelectedProject(null);
     setIsBottomSheetOpen(false);
   };
-
+  
   return (
+    
     <motion.section
       id="portfolio"
       initial={{ opacity: 0 }}

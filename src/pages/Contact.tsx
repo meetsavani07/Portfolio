@@ -90,7 +90,7 @@ const Contact = () => {
           </h2>
 
           <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
-            Looking for a graphic designer who builds brands, not just visuals?
+            I help businesses build brands that communicate clearly and convert.
             Let’s create design that communicates clearly and converts.
           </p>
 
@@ -267,7 +267,7 @@ const Contact = () => {
                     required
                     name="Agreement_Details"
                   />
-                  <span className="text-xs sm:text-sm text-gray-400  transition-colors duration-300">
+                  <span className="text-xs sm:text-sm text-gray-400 transition-colors duration-300">
                     I agree to the{" "}
                     <Link
                       to="/terms"
