@@ -44,10 +44,10 @@ const Home: React.FC = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-playfair leading-[1.1] mb-6">
-                <span className="text-[#E1E1E1] font-black block">
+                <span className="text-[#E1E1E1] block">
                   Building brands
                 </span>
-                <span className="text-[#E1E1E1] font-black">
+                <span className="text-[#E1E1E1]">
                   to drive{" "}
                 </span>
                 <span className="text-gray-400 italic font-normal">

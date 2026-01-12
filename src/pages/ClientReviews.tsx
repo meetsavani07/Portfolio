@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { clients, getClientStats } from '../constants/clients';
 import { Star } from 'lucide-react';
+import { projects } from '../constants/portfolio';
 
 
 const ClientReviews: React.FC = () => {
@@ -26,7 +27,7 @@ const ClientReviews: React.FC = () => {
           
           <h1 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
             What My Clients{' '}
-            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
+            <span className="text-gray-400 font-transcity font-normal italic sm:tracking-wider">
               Say
             </span>
           </h1>
@@ -43,9 +44,9 @@ const ClientReviews: React.FC = () => {
           className="grid grid-cols-3 gap-4 sm:gap-6 mb-20 max-w-3xl mx-auto"
         >
           {[
-            { label: 'Happy Clients', value: clientStats.totalClients },
+            { label: 'Happy Clients', value: projects.length },
             { label: 'Rating', value: `${clientStats.averageRating}⭐` },
-            { label: '5-Star Reviews', value: clientStats.fiveStarReviews },
+            { label: 'Years', value: 1.5+`+` },
           ].map((stat, index) => (
             <motion.div
               key={index}
