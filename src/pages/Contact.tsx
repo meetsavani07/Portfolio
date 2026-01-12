@@ -82,22 +82,24 @@ const Contact = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-20"
         >
-          <h2 className="text-5xl font-satoshi mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
             Let’s Work{" "}
-            <span className="text-gray-400 italic font-normal">Together</span>
+            <span className="text-gray-400 font-tinos sm:tracking-wider">
+              Together
+            </span>
           </h2>
 
-          <p className="text-gray-300 max-w-3xl mx-auto text-lg font-mono leading-relaxed mb-6">
+          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
             Looking for a graphic designer who builds brands, not just visuals?
             Let’s create design that communicates clearly and converts.
           </p>
 
           <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 max-w-xl mx-auto">
-            <p className="text-gray-200 font-playfair">
+            <p className="text-gray-200 text-sm sm:text-base font-playfair">
               💼 Freelance Services: Click any method below for project
               discussions
             </p>
-            <p className="text-gray-400 text-sm mt-2">
+            <p className="text-gray-400 text-xs sm:text-sm font-merriweather mt-2">
               Or fill out the form for detailed project requirements and quotes
             </p>
           </div>
@@ -112,12 +114,14 @@ const Contact = () => {
             className="space-y-8"
           >
             {/* Contact Info Card */}
-            <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl backdrop-blur-xs p-8">
+            <div className="shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-3xl backdrop-blur-xs p-8">
               <div className="flex items-center gap-3 mb-8">
-                <div className="p-3 bg-[#0F0F0F] shadow-inner shadow-white/30 rounded-full">
+                <div className="p-3 bg-[#0F0F0F] shadow-inner shadow-white/20 rounded-full">
                   <User className="text-slate-100" size={24} />
                 </div>
-                <h3 className="text-2xl font-crimson">Contact Information</h3>
+                <h3 className="text-xl sm:text-2xl font-playfair">
+                  Contact Information
+                </h3>
               </div>
 
               <div className="space-y-4">
@@ -129,11 +133,11 @@ const Contact = () => {
                     transition={{ delay: 0.4 + index * 0.1 }}
                     onClick={method.action}
                     whileTap={{ scale: 0.98 }}
-                    className="group cursor-pointer p-4 shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-full transition-all duration-300 "
+                    className="group cursor-pointer p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300 "
                   >
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-12 h-12 rounded-full shadow-inner shadow-white/30 bg-[#0f0f0f] flex items-center justify-center`}
+                        className={`w-12 h-12 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] flex items-center justify-center`}
                       >
                         {method.icon}
                       </div>
@@ -158,7 +162,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="shadow-inner shadow-white/10 bg-[#0f0f0f] rounded-3xl p-8"
+            className="shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-3xl p-8"
           >
             <h3 className="text-2xl font-bold mb-6 font-crimson">
               Send a Message
@@ -179,15 +183,12 @@ const Contact = () => {
               <div className="grid md:grid-cols-2 gap-6">
                 <motion.div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-300">
-                    Name
+                    Name *
                   </label>
                   <input
                     type="text"
                     required
-                    className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-hidden
-focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+                    className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                     placeholder="Your Name"
                     name="Name"
                   />
@@ -195,15 +196,12 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
 
                 <motion.div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-300">
-                    Email
+                    Email *
                   </label>
                   <input
                     type="email"
                     required
-                    className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-hidden
-focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+                    className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                     placeholder="Your Email"
                     name="Email"
                   />
@@ -217,10 +215,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 <input
                   type="text"
                   required
-                  className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-hidden
-focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+                  className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Company Name || Website"
                   name="Company"
                 />
@@ -228,15 +223,12 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
 
               <motion.div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-300">
-                  Expertise *
+                  Services *
                 </label>
                 <input
                   type="text"
                   required
-                  className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-hidden
-focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+                  className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Service"
                   name="Expertise"
                 />
@@ -249,10 +241,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 <textarea
                   rows={6}
                   required
-                  className="input w-full px-4 py-3 rounded-2xl text-white bg-[#0f0f0f] 
-shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)]
-focus:outline-hidden
-focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
+                  className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden   focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Describe your project requirements, timeline, budget range, and any specific needs for freelance work..."
                   name="Message"
                 ></textarea>
@@ -263,9 +252,9 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
-                className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/20 rounded-2xl"
+                className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/10 rounded-2xl"
               >
-                <h4 className="text-lg font-semibold mb-4">
+                <h4 className="text-base sm:text-lg font-semibold mb-4">
                   Agreement Required
                 </h4>
 
@@ -278,11 +267,11 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                     required
                     name="Agreement_Details"
                   />
-                  <span className="text-sm text-gray-500  transition-colors duration-300">
+                  <span className="text-xs sm:text-sm text-gray-500  transition-colors duration-300">
                     I agree to the{" "}
                     <Link
                       to="/terms"
-                      className="text-gray-400 underline "
+                      className="text-gray-400 underline"
                       rel="noopener noreferrer"
                     >
                       Terms of Service
@@ -300,7 +289,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                   </span>
                 </motion.label>
 
-                <div className="mt-4 p-3 bg-[#0f0f0f] shadow-inner shadow-white/30 rounded-xl">
+                <div className="mt-4 p-2 bg-[#0A0A0A] shadow-inner shadow-white/20 rounded-xl">
                   <p className="text-xs text-gray-400">
                     <span className="text-gray-300">📋 Note:</span> Agreement is
                     required to send your message. Your information will be used
@@ -316,7 +305,7 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
               >
                 {/* Animated background glow */}
                 <motion.div
-                  className="absolute -inset-1 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
+                  className="absolute -inset-1 shadow-inner shadow-white/40 bg-[#0A0A0A] rounded-full blur-sm opacity-0 group-hover:opacity-75 transition-all duration-500"
                   transition={{
                     duration: 3,
                     repeat: Infinity,
@@ -327,10 +316,10 @@ focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67
                 <button
                   type="submit"
                   disabled={!agreedToTerms}
-                  className={`relative w-full px-6 py-4 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 font-semibold overflow-hidden ${
+                  className={`relative w-full px-6 py-4 rounded-3xl flex items-center justify-center gap-3 transition-all duration-300 font-semibold overflow-hidden ${
                     agreedToTerms
-                      ? "shadow-[2px_2px_5px_black,inset_2px_2px_5px_rgb(53,51,51),-1px_-1px_20px_rgba(59,56,56,0.781)] bg-[#0f0f0f] rounded-full cursor-pointer"
-                      : "bg-[#0a0a0a] shadow-inner shadow-white/10 text-slate-400 cursor-not-allowed"
+                      ? "shadow-inner shadow-white/40 bg-[#0A0A0A] cursor-pointer"
+                      : "bg-[#0A0A0A] shadow-inner shadow-white/20 text-slate-400 cursor-not-allowed"
                   }`}
                 >
                   {/* Button content */}

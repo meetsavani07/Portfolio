@@ -25,12 +25,12 @@ const ClientReviews: React.FC = () => {
           className="mb-20"
         >
           
-          <h1 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
             What My Clients{' '}
-            <span className="text-gray-400 font-transcity font-normal italic sm:tracking-wider">
+            <span className="text-gray-400 font-tinos">
               Say
             </span>
-          </h1>
+          </h2>
           <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
             Trusted by leading brands and individuals for delivering exceptional design solutions.
           </p>
