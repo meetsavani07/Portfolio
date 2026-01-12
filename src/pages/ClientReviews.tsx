@@ -24,13 +24,13 @@ const ClientReviews: React.FC = () => {
           className="mb-20"
         >
           
-          <h1 className="text-4xl sm:text-5xl lg:text-5xl text-center font-satoshi mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
             What My Clients{' '}
-            <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
               Say
             </span>
           </h1>
-          <p className="text-gray-500 text-base text-center font-inter max-w-2xl mx-auto">
+          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
             Trusted by leading brands and individuals for delivering exceptional design solutions.
           </p>
         </motion.div>
@@ -40,7 +40,7 @@ const ClientReviews: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="grid grid-cols-3 gap-4 sm:gap-6 mb-20 max-w-3xl mx-auto "
+          className="grid grid-cols-3 gap-4 sm:gap-6 mb-20 max-w-3xl mx-auto"
         >
           {[
             { label: 'Happy Clients', value: clientStats.totalClients },
