@@ -267,11 +267,11 @@ const Contact = () => {
                     required
                     name="Agreement_Details"
                   />
-                  <span className="text-xs sm:text-sm text-gray-500  transition-colors duration-300">
+                  <span className="text-xs sm:text-sm text-gray-400  transition-colors duration-300">
                     I agree to the{" "}
                     <Link
                       to="/terms"
-                      className="text-gray-400 underline"
+                      className="text-white underline"
                       rel="noopener noreferrer"
                     >
                       Terms of Service
@@ -279,7 +279,7 @@ const Contact = () => {
                     and{" "}
                     <Link
                       to="/privacy"
-                      className="text-gray-400 underline"
+                      className="text-white underline"
                       rel="noopener noreferrer"
                     >
                       Privacy Policy
@@ -290,10 +290,9 @@ const Contact = () => {
                 </motion.label>
 
                 <div className="mt-4 p-2 bg-[#0A0A0A] shadow-inner shadow-white/20 rounded-xl">
-                  <p className="text-xs text-gray-400">
+                  <p className="text-[12px] text-gray-400">
                     <span className="text-gray-300">📋 Note:</span> Agreement is
-                    required to send your message. Your information will be used
-                    solely for project communication and service delivery.
+                    required to send your message.
                   </p>
                 </div>
               </motion.div>
