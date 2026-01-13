@@ -4,11 +4,11 @@ import {
   AnimatePresence,
   type PanInfo,
   useDragControls,
-} from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
-import type { Project } from '../constants/portfolio';
-import defaultImage from '../assets/Gallery/none.png';
+} from "framer-motion";
+import { useState, useEffect } from "react";
+import { X } from "lucide-react";
+import type { Project } from "../constants/portfolio";
+import defaultImage from "../assets/Gallery/none.png";
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -34,22 +34,22 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     };
 
     checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    window.addEventListener("resize", checkScreenSize);
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
 
     return () => {
-      window.removeEventListener('resize', checkScreenSize);
-      document.body.style.overflow = 'unset';
+      window.removeEventListener("resize", checkScreenSize);
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isOpen) handleClose();
+      if (event.key === "Escape" && isOpen) handleClose();
     };
 
-    if (isOpen) document.addEventListener('keydown', handleEscKey);
-    return () => document.removeEventListener('keydown', handleEscKey);
+    if (isOpen) document.addEventListener("keydown", handleEscKey);
+    return () => document.removeEventListener("keydown", handleEscKey);
   }, [isOpen]);
 
   const handleClose = () => {
@@ -101,21 +101,21 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           {/* Container */}
           <div className="fixed inset-0 z-50 flex items-end mb-4 px-4 sm:px-8 lg:px-16">
             <motion.div
-              drag={isDesktop ? false : 'y'}
+              drag={isDesktop ? false : "y"}
               dragControls={dragControls}
               dragListener={false}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: isDesktop ? 0 : '100%', opacity: 0 }}
+              initial={{ y: isDesktop ? 0 : "100%", opacity: 0 }}
               animate={{
-                y: isClosing ? '100%' : isDragging ? Math.max(0, dragY) : 0,
+                y: isClosing ? "100%" : isDragging ? Math.max(0, dragY) : 0,
                 opacity: 1,
                 scale: isClosing ? 0.96 : 1,
               }}
-              exit={{ y: '100%', opacity: 0, scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+              exit={{ y: "100%", opacity: 0, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 200, damping: 25 }}
               className={`w-full ${
-                isDesktop ? 'max-w-300 max-h-[85vh] mx-auto' : 'max-h-[90vh]'
+                isDesktop ? "max-w-300 max-h-[85vh] mx-auto" : "max-h-[90vh]"
               } bg-[#0A0A0A] rounded-t-3xl shadow-inner shadow-white/20 overflow-hidden`}
             >
               {/* Drag Handle + Close */}
@@ -137,7 +137,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               {/* Scroll Content */}
               <div
                 className={`overflow-y-auto ${
-                  isDesktop ? 'max-h-[85vh]' : 'max-h-[calc(90vh-60px)]'
+                  isDesktop ? "max-h-[85vh]" : "max-h-[calc(90vh-60px)]"
                 }`}
               >
                 {/* Header Section */}
@@ -170,7 +170,9 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                           Tools
                         </span>
-                        <p className="text-gray-300">{project.technologies.slice(0, 2).join(', ')}</p>
+                        <p className="text-gray-300">
+                          {project.technologies.slice(0, 2).join(", ")}
+                        </p>
                       </div>
                       <div>
                         <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
@@ -183,7 +185,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
                   {/* Action Buttons */}
                   <div className="flex gap-3 flex-wrap">
-                    <button className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-gray-300 border border-white/20 hover:bg-white/5 transition-colors">
+                    <button className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden">
                       <span>✓</span>
                       Contact Me
                     </button>
