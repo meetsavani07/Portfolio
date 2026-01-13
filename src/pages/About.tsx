@@ -1,35 +1,11 @@
 import type React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import avatar from "../assets/avatar/Photo.png";
 import { skills, experience } from "../constants/about";
-import styled from "styled-components";
-import globe from "../assets/icons/globe.png";
-import mail from "../assets/icons/mail.png";
-import whatsapp from "../assets/icons/whatsapp.png";
-import call from "../assets/icons/call.png";
-import linkedin from "../assets/icons/linkedin.png";
-import pinterest from "../assets/icons/pinterest.png";
-import dribbble from "../assets/icons/dribbble.png";
-import behance from "../assets/icons/behance.png";
-import x from "../assets/icons/x.png";
+import { Instagram, Github, Mail } from "lucide-react";
 
 const About: React.FC = () => {
-  const handlePhoneClick = () => {
-    window.location.href = "https://wa.me/9824357565";
-  };
-
-  const handleEmailClick = () => {
-    window.location.href = "mailto:savanimeet11@gmail.com";
-  };
-
-  const handleLinkedinClick = () => {
-    window.open("https://www.linkedin.com/in/meet-savani-30088931b/", "_blank");
-  };
-
-  const handleCallClick = () => {
-    window.location.href = "tel:+919824357565";
-  };
-
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -48,9 +24,7 @@ const About: React.FC = () => {
         >
           <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 font-tinos">
-              Myself
-            </span>
+            <span className="text-gray-400 font-tinos">Myself</span>
           </h1>
           <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
             Brief initial presentation of myself and my previous experiences.
@@ -81,125 +55,64 @@ const About: React.FC = () => {
 
               {/* Profile Info Section */}
               <div className="px-4 sm:px-6">
-                <h2 className="text-xl sm:text-2xl font-black text-[#E1E1E1] mb-2 text-center">
+                <h2 className="text-xl sm:text-2xl font-playfair font-black text-[#E1E1E1] mb-2 text-center">
                   Hello I am Meet Savani
                 </h2>
-                <p className="text-gray-400 text-sm mb-6 text-center">
+                <p className="text-gray-400 text-sm font-merriweather mb-6 text-center">
                   UI/UX Interaction Designer Based in Surat, India.
                 </p>
 
                 {/* Social Icons */}
-                <p className="flex text-center justify-center mb-7 font-playfair">
-                  Connect With Me
-                </p>
-                <div className="flex items-center justify-center mb-5 hover:mt-5">
-                  <StyledWrapper>
-                    <div className="buttons">
-                      {/* Main Button */}
-                      <button className="main-button">
-                        <img src={globe} alt="" />
-                      </button>
+                <div className="flex items-center justify-center gap-4 mb-4">
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Mail
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Instagram
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                  <a
+                    href="#"
+                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                  >
+                    <Github
+                      size={18}
+                      className="text-gray-400 hover:text-[#E1E1E1]"
+                    />
+                  </a>
+                </div>
 
-                      {/* Mail  */}
-                      <button
-                        className="mail-button button"
-                        onClick={handleEmailClick}
-                        style={{
-                          transitionDelay: "0.1s, 0s, 0.1s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={mail} alt="Email" />
-                      </button>
-
-                      <button
-                        className="whatsapp-button button"
-                        onClick={handlePhoneClick}
-                        style={{
-                          transitionDelay: "0.1s, 0s, 0.1s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={whatsapp} alt="WhatsApp" />
-                      </button>
-
-                      {/* Call */}
-                      <button
-                        className="call-button button"
-                        onClick={handleCallClick}
-                        style={{
-                          transitionDelay: "0.2s, 0s, 0.2s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={call} alt="Call" />
-                      </button>
-
-                      {/* linkedin */}
-                      <button
-                        className="linkedin-button button"
-                        onClick={handleLinkedinClick}
-                        style={{
-                          transitionDelay: "0.3s, 0s, 0.3s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={linkedin} alt="LinkedIn" />
-                      </button>
-
-                      {/* pinterest */}
-                      <button
-                        className="pinterest-button button"
-                        style={{
-                          transitionDelay: "0.4s, 0s, 0.4s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={pinterest} alt="" />
-                      </button>
-
-                      {/* dribbble */}
-                      <button
-                        className="dribbble-button button"
-                        style={{
-                          transitionDelay: "0.5s, 0s, 0.5s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={dribbble} alt="" />
-                      </button>
-
-                      {/* behance */}
-                      <button
-                        className="behance-button button"
-                        style={{
-                          transitionDelay: "0.6s, 0s, 0.6s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={behance} alt="" />
-                      </button>
-
-                      {/* x */}
-                      <button
-                        className="x-button button"
-                        style={{
-                          transitionDelay: "0.7s, 0s, 0.7s",
-                          transitionProperty:
-                            "translate, background, box-shadow",
-                        }}
-                      >
-                        <img src={x} alt="" />
-                      </button>
-                    </div>
-                  </StyledWrapper>
+                {/* Connect Button */}
+                <div className="flex justify-center items-center pb-4 sm:pb-6">
+                  <Link
+                    to="/contact"
+                    className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                  >
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      animate={{ x: ["-100%", "100%"] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 0.5,
+                        ease: "easeInOut",
+                      }}
+                    />
+                    <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                      Let's Talk
+                    </motion.span>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -272,7 +185,9 @@ const About: React.FC = () => {
                     className="flex items-start justify-between gap-4"
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-gray-400 text-xs sm:text-sm">{exp.role}</p>
+                      <p className="text-gray-400 text-xs sm:text-sm">
+                        {exp.role}
+                      </p>
                       <p className="ttext-[#E1E1E1] font-semibold">
                         {exp.company}
                       </p>
@@ -290,88 +205,5 @@ const About: React.FC = () => {
     </motion.section>
   );
 };
-
-const StyledWrapper = styled.div`
-  .buttons {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: fit-content;
-    width: fit-content;
-    transition: 0.3s;
-    border-radius: 50%;
-  }
-
-  .buttons:hover {
-    padding: 50px;
-  }
-
-  .buttons:hover .button {
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1),
-      0 12px 30px rgba(0, 0, 0, 0.6);
-    cursor: pointer;
-  }
-
-  .main-button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: 10px;
-    border: none;
-    background: #0f0f0f;
-    box-shadow: inset 0 10px 10px rgba(255, 255, 255, 0.1),
-      0 12px 30px rgba(0, 0, 0, 0.7);
-    border-radius: 50%;
-    transition: 0.2s;
-    z-index: 100;
-  }
-
-  .button {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    padding: 10px;
-    border: none;
-    background: #0f0f0f;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08),
-      0 8px 20px rgba(255, 255, 255, 0);
-    transition: 0.3s;
-    border-radius: 50%;
-  }
-
-  /* BRAND COLORS ON HOVER — KEPT CLEAN */
-
-  .buttons:hover .mail-button {
-    translate: 0px -70px;
-  }
-
-  .buttons:hover .whatsapp-button {
-    translate: 47px -47px;
-  }
-
-  .buttons:hover .call-button {
-    translate: 70px 0px;
-  }
-
-  .buttons:hover .linkedin-button {
-    translate: -47px -47px;
-  }
-
-  .buttons:hover .pinterest-button {
-    translate: 47px 47px;
-  }
-
-  .buttons:hover .dribbble-button {
-    translate: -47px 47px;
-  }
-
-  .buttons:hover .behance-button {
-    translate: 0px 70px;
-  }
-
-  .buttons:hover .x-button {
-    translate: -70px 0px;
-  }
-`;
 
 export default About;
