@@ -13,7 +13,7 @@ import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { AnimatePresence } from "framer-motion";
 
-// import AntiScreenshot from "./components/AntiScreenshot";
+import AntiScreenshot from "./components/AntiScreenshot";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -36,7 +36,7 @@ function App() {
   }, [isLoading]);
   return (
     <>  
-      {/* <AntiScreenshot> */}
+      <AntiScreenshot>
         {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
         {showContent && (
@@ -60,7 +60,7 @@ function App() {
             </div>
           </Router>
         )}
-      {/* </AntiScreenshot> */}
+      </AntiScreenshot>
     </>
   );
 }
