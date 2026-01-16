@@ -99,7 +99,7 @@ export const projects: Project[] = [
     title: "Pitch Deck Design",
     category: "Pitch Deck Design",
     image: PitchDeckDesign,
-    technologies: ["OpenAI", "Botpress"],
+    technologies: [""],
     description: "",
     client: "",
     service: "",
