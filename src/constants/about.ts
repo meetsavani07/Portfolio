@@ -1,9 +1,9 @@
 export const skills = [
-  "Product Design",
+  "Branding",
   "UX Design",
   "UI Design",
+  "Product Design",
   "Photoshop",
-  "Branding",
   "Affinity",
   "Framer",
   "Figma",
