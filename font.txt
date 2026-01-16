@@ -13,8 +13,3 @@
 #111111   | 
 #000000   | 
 
-
-do Client review page all device responsive every single thing is responsive
-
-
-
