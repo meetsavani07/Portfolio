@@ -6,8 +6,8 @@ import AceAutomation from "../assets/Gallery/Ace Automation-Photoroom.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
-import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
-import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
+// import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
+// import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
 // import none from '../assets/Gallery/none.png';
 
 
@@ -118,28 +118,28 @@ export const projects: Project[] = [
   },
 
   // Self Project
-  {
-    id: "BeautyMakeup",
-    title: "Beauty Makeup Post",
-    category: "Social Media Design",
-    image: BeautyMakeup,
-    technologies: [""],
-    description: "",
-    client: "",
-    service: "",
-    clientNeed: "",
-  },
-  {
-    id: "BeautyMakeup",
-    title: "Beauty Makeup Post",
-    category: "Social Media Design",
-    image: BeautyMakeupA,
-    technologies: [""],
-    description: "",
-    client: "",
-    service: "",
-    clientNeed: "",
-  },
+  // {
+  //   id: "BeautyMakeup",
+  //   title: "Beauty Makeup Post",
+  //   category: "Social Media Design",
+  //   image: BeautyMakeup,
+  //   technologies: [""],
+  //   description: "",
+  //   client: "",
+  //   service: "",
+  //   clientNeed: "",
+  // },
+  // {
+  //   id: "BeautyMakeup",
+  //   title: "Beauty Makeup Post",
+  //   category: "Social Media Design",
+  //   image: BeautyMakeupA,
+  //   technologies: [""],
+  //   description: "",
+  //   client: "",
+  //   service: "",
+  //   clientNeed: "",
+  // },
 
   // {
   //   id: "",

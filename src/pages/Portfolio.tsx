@@ -48,6 +48,7 @@ const Portfolio = () => {
     >
       {/* PAGE-SPECIFIC ALERT */}
       <PortfolioNotice />
+
       <div className="max-w-7xl Z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
