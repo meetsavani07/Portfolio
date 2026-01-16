@@ -4,6 +4,7 @@ import { Eye } from "lucide-react";
 import { projects } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 import BottomSheet from "../components/BottomSheet";
+import PortfolioNotice from "../components/PortfolioAlert";
 
 const Portfolio = () => {
   const [filter, setFilter] = useState("all");
@@ -36,9 +37,8 @@ const Portfolio = () => {
     setSelectedProject(null);
     setIsBottomSheetOpen(false);
   };
-  
+
   return (
-    
     <motion.section
       id="portfolio"
       initial={{ opacity: 0 }}
@@ -46,6 +46,8 @@ const Portfolio = () => {
       exit={{ opacity: 0 }}
       className="pt-10 relative overflow-hidden"
     >
+      {/* PAGE-SPECIFIC ALERT */}
+      <PortfolioNotice />
       <div className="max-w-7xl Z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -56,10 +58,7 @@ const Portfolio = () => {
           {/* Header */}
           <div className="relative inline-block">
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
-              Project{" "}
-              <span className="text-gray-400 font-tinos">
-                Gallery
-              </span>
+              Project <span className="text-gray-400 font-tinos">Gallery</span>
             </h2>
           </div>
           <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
