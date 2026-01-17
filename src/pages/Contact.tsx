@@ -41,17 +41,18 @@ const Contact = () => {
 
   const contactMethods = [
     {
-      icon: <Mail size={20} />,
-      title: "Email",
-      description: "Send me an email",
-      action: handleEmailClick,
-    },
-    {
       icon: <MessageSquareText size={20} />,
       title: "WhatsApp",
       description: "Chat on WhatsApp",
       action: handlePhoneClick,
     },
+    {
+      icon: <Mail size={20} />,
+      title: "Email",
+      description: "Send me an email",
+      action: handleEmailClick,
+    },
+    
     {
       icon: <Phone size={20} />,
       title: "Call",
@@ -210,11 +211,10 @@ const Contact = () => {
 
               <motion.div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-300">
-                  Company *
+                  Company
                 </label>
                 <input
                   type="text"
-                  required
                   className="input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)]"
                   placeholder="Company Name || Website"
                   name="Company"
@@ -341,7 +341,7 @@ const Contact = () => {
                         : {}
                     }
                   >
-                    {agreedToTerms ? "Send Message" : "Please Agree to Terms"}
+                    {agreedToTerms ? "Let's Start My Project" : "Please Agree to Terms"}
                   </motion.span>
 
                   {/* Shimmer effect */}
