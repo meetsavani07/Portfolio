@@ -1,4 +1,7 @@
-import CoffeaBrandng from "../assets/Gallery/CoffeA-Branding.png";
+import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
+import CoffeaBrandngLogo from "../assets/Gallery/COFFEA Logo.png";
+import CoffeaBrandngA from "../assets/Gallery/COFFEA Packaging Design.png";
+import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Guidelines.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
 import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
@@ -15,7 +18,8 @@ export interface Project {
   id: string;
   title: string;
   category: string;
-  image: string;
+  image: string; // cover / thumbnail (keep this)
+  gallery?: string[]; // 👈 NEW (section images)
   technologies: string[];
   description: string;
   client: string;
@@ -30,6 +34,7 @@ export const projects: Project[] = [
     title: "CoffeA Branding",
     category: "Branding",
     image: CoffeaBrandng,
+    gallery: [CoffeaBrandngLogo, CoffeaBrandngA, CoffeaBrandngB],
     description:
       "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere",
     technologies: ["Figma", "Affinity"],

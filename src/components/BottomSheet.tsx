@@ -99,7 +99,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           />
 
           {/* Container */}
-          <div className="fixed inset-0 z-50 flex items-end mb-4 px-4 sm:px-8 lg:px-16">
+          <div className="fixed inset-0 z-50 flex items-end px-4 sm:px-8 lg:px-16">
             <motion.div
               drag={isDesktop ? false : "y"}
               dragControls={dragControls}
@@ -203,9 +203,11 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   >
                     <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                       <img
-                        src={project.image || defaultImage}
+                        src={
+                          project.gallery?.[0] || project.image || defaultImage
+                        }
                         alt={project.title}
-                        className="w-full max-h-full object-cover"
+                        className="w-full object-cover"
                       />
                     </div>
                     <div className="flex flex-col justify-center">
@@ -224,7 +226,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       transition={{ delay: 0.4 }}
                       className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
                     >
-                      <div className="flex flex-col justify-center md:order-2">
+                      <div className="flex flex-col justify-center md:order-1">
                         <h3 className="text-lg font-bold mb-4">Problem</h3>
                         <p className="text-gray-400 text-sm leading-relaxed">
                           {project.clientNeed}
@@ -232,9 +234,13 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       </div>
                       <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg md:order-1">
                         <img
-                          src={project.image || defaultImage}
+                          src={
+                            project.gallery?.[1] ||
+                            project.image ||
+                            defaultImage
+                          }
                           alt="Problem visualization"
-                          className="w-full max-h-full object-cover"
+                          className="w-full object-cover"
                         />
                       </div>
                     </motion.div>
@@ -250,9 +256,13 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     >
                       <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                         <img
-                          src={project.image || defaultImage}
+                          src={
+                            project.gallery?.[2] ||
+                            project.image ||
+                            defaultImage
+                          }
                           alt="Solution visualization"
-                          className="w-full max-h-full object-cover"
+                          className="w-full object-cover"
                         />
                       </div>
                       <div className="flex flex-col justify-center">
