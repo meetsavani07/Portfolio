@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import {
   Mail,
   MessageSquareText,
@@ -9,6 +8,7 @@ import {
   Phone,
   User,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Contact = () => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -17,7 +17,7 @@ const Contact = () => {
     if (!agreedToTerms) {
       e.preventDefault();
       alert(
-        "Please agree to the Terms of Service and Privacy Policy before sending your message."
+        "Please agree to the Terms of Service and Privacy Policy before sending your message.",
       );
       return;
     }
@@ -52,7 +52,7 @@ const Contact = () => {
       description: "Send me an email",
       action: handleEmailClick,
     },
-    
+
     {
       icon: <Phone size={20} />,
       title: "Call",
@@ -268,7 +268,8 @@ const Contact = () => {
                     name="Agreement_Details"
                   />
                   <span className="text-xs sm:text-sm text-gray-400 transition-colors duration-300">
-                    I agree to the{" "}
+                    I agree to be contacted about my project. My information
+                    will be kept private.{" "}
                     <Link
                       to="/terms"
                       className="text-white underline"
@@ -284,17 +285,8 @@ const Contact = () => {
                     >
                       Privacy Policy
                     </Link>
-                    , and consent to the collection and use of my information
-                    for project communication.
                   </span>
                 </motion.label>
-
-                <div className="mt-4 p-2 bg-[#0A0A0A] shadow-inner shadow-white/20 rounded-xl">
-                  <p className="text-[12px] text-gray-400">
-                    <span className="text-gray-300">📋 Note:</span> Agreement is
-                    required to send your message.
-                  </p>
-                </div>
               </motion.div>
 
               <motion.div
@@ -341,7 +333,9 @@ const Contact = () => {
                         : {}
                     }
                   >
-                    {agreedToTerms ? "Let's Start My Project" : "Please Agree to Terms"}
+                    {agreedToTerms
+                      ? "Let's Start My Project"
+                      : "Please Agree to Terms"}
                   </motion.span>
 
                   {/* Shimmer effect */}
