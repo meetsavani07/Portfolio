@@ -254,9 +254,9 @@ const Contact = () => {
                 transition={{ delay: 0.8 }}
                 className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/10 rounded-2xl"
               >
-                <h4 className="text-base sm:text-lg font-semibold mb-4">
+                {/* <h4 className="text-base sm:text-lg font-semibold mb-4">
                   Agreement Required
-                </h4>
+                </h4> */}
 
                 <motion.label className="flex items-start gap-3 cursor-pointer group">
                   <input
@@ -268,11 +268,10 @@ const Contact = () => {
                     name="Agreement_Details"
                   />
                   <span className="text-xs sm:text-sm text-gray-400 transition-colors duration-300">
-                    I agree to be contacted about my project. My information
-                    will be kept private.{" "}
+                    I agree to the{" "}
                     <Link
                       to="/terms"
-                      className="text-white underline"
+                      className="text-gray-300 underline"
                       rel="noopener noreferrer"
                     >
                       Terms of Service
@@ -280,11 +279,12 @@ const Contact = () => {
                     and{" "}
                     <Link
                       to="/privacy"
-                      className="text-white underline"
+                      className="text-gray-300 underline"
                       rel="noopener noreferrer"
                     >
                       Privacy Policy
                     </Link>
+                    , and consent to being contacted regarding my project.
                   </span>
                 </motion.label>
               </motion.div>
