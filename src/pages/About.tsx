@@ -65,7 +65,7 @@ const About: React.FC = () => {
                 {/* Social Icons */}
                 <div className="flex items-center justify-center gap-4 mb-4">
                   <a
-                    href="#"
+                    href="mailto:savanimeet11@gmail.com"
                     className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
                   >
                     <Mail
