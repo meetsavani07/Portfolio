@@ -22,7 +22,7 @@ const About: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="mb-16"
         >
-          <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-center font-playfair font-black mb-4">
+          <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] text-center font-playfair font-black mb-4">
             Let Me Introduce{" "}
             <span className="text-gray-400 font-tinos">Myself</span>
           </h1>
@@ -55,7 +55,7 @@ const About: React.FC = () => {
 
               {/* Profile Info Section */}
               <div className="px-4 sm:px-6">
-                <h2 className="text-xl sm:text-2xl font-playfair font-black text-[#E1E1E1] mb-2 text-center">
+                <h2 className="text-xl sm:text-2xl font-playfair font-black text-gray-300 mb-2 text-center">
                   Hello I am Meet Savani
                 </h2>
                 <p className="text-gray-400 text-sm font-merriweather mb-6 text-center">
@@ -109,7 +109,7 @@ const About: React.FC = () => {
                         ease: "easeInOut",
                       }}
                     />
-                    <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                    <motion.span className="relative z-10 font-['Playfair_Display'] text-gray-300">
                       Let's Talk
                     </motion.span>
                   </Link>
@@ -188,7 +188,7 @@ const About: React.FC = () => {
                       <p className="text-gray-400 text-xs sm:text-sm">
                         {exp.role}
                       </p>
-                      <p className="ttext-[#E1E1E1] font-semibold">
+                      <p className="font-semibold">
                         {exp.company}
                       </p>
                     </div>

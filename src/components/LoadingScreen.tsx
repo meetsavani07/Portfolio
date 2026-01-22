@@ -159,6 +159,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
                 />
               </motion.div>
             </div>
+            
             {/* Progress percentage */}
             <motion.div
               className="text-center mt-3 text-gray-300 font-mono text-lg font-semibold"

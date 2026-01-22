@@ -44,10 +44,10 @@ const Home: React.FC = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
             >
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-playfair leading-[1.1] mb-6">
-                <span className="text-[#E1E1E1] block">
+                <span className="text-[#F8F8F8] block">
                   Building brands
                 </span>
-                <span className="text-[#E1E1E1]">
+                <span className="text-[#F8F8F8]">
                   to drive{" "}
                 </span>
                 <span className="text-gray-400 italic font-normal">
@@ -97,7 +97,7 @@ const Home: React.FC = () => {
                     }}
                   />
 
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#F8F8F8]">
                     Let's Talk
                   </motion.span>
 
@@ -110,7 +110,7 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   >
-                    <ArrowRight size={16} className="text-[#E1E1E1]" />
+                    <ArrowRight size={16} className="text-[#F8F8F8]" />
                   </motion.div>
                 </Link>
               </motion.div>
@@ -136,7 +136,7 @@ const Home: React.FC = () => {
                     }}
                   />
 
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#F8F8F8]">
                     My Work
                   </motion.span>
 
@@ -149,7 +149,7 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   >
-                    <Monitor size={16} className="text-[#E1E1E1]" />
+                    <Monitor size={16} className="text-[#F8F8F8]" />
                   </motion.div>
                 </Link>
               </motion.div>
@@ -185,7 +185,7 @@ const Home: React.FC = () => {
                   GRAPHIC DESIGNER
                 </h3>
                 <div className="relative">
-                  <h2 className="text-3xl md:text-4xl sm:text-5xl font-irish text-[#E1E1E1] leading-tight">
+                  <h2 className="text-3xl md:text-4xl sm:text-5xl font-irish text-[#F8F8F8] leading-tight">
                     Meet Savani
                   </h2>
                   <motion.div
