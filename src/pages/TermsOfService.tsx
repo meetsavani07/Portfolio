@@ -102,7 +102,7 @@ const TermsOfService = () => {
                     outlining deliverables, timelines, and specifications. Any
                     changes or additions outside the agreed scope will be
                     treated as scope changes and may result in additional costs
-                    and revised timelines..
+                    and revised timelines.
                   </p>
                 </div>
 
@@ -130,7 +130,7 @@ const TermsOfService = () => {
                   <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
                     Revisions & Changes :-
                   </h3>
-                  <p className="text-gray-400 indent-8">
+                  <p className="text-gray-400 text-justify indent-8">
                     Each project includes up to three (3) revision rounds based
                     on the approved scope. Revisions apply only to existing
                     deliverables and do not include new concepts or features.
@@ -143,7 +143,7 @@ const TermsOfService = () => {
                   <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
                     Timeline & Delivery :-
                   </h3>
-                  <p className="text-gray-400 indent-8">
+                  <p className="text-gray-400 text-justify indent-8">
                     Project timelines are estimates and depend on timely client
                     feedback, approvals, and scope stability. Delays caused by
                     the client may affect delivery schedules. While every effort
@@ -164,7 +164,7 @@ const TermsOfService = () => {
                 </h2>
               </div>
               <div className="space-y-3">
-                <p className="text-gray-400 indent-8">
+                <p className="text-gray-400 text-justify indent-8">
                   Ownership of all final design deliverables is transferred to
                   the client only after full payment is received. Until then,
                   all work remains the property of Meet Savani.
@@ -193,12 +193,12 @@ const TermsOfService = () => {
                   Limitation of Liability
                 </h2>
               </div>
-              <p className="text-gray-400 mb-4 indent-8">
+              <p className="text-gray-400 text-justify mb-4 indent-8">
                 Liability is limited to the total amount paid for the specific
                 project. We are not responsible for any indirect, incidental, or
                 consequential damages.
               </p>
-              <p className="text-gray-400 indent-8">
+              <p className="text-gray-400 text-justify indent-8">
                 All services are provided “as is” without guarantees beyond the
                 agreed project scope.
               </p>
@@ -235,7 +235,7 @@ const TermsOfService = () => {
               </div>
               <p className="mb-4">
                 If you have any questions about these Terms of Service, please
-                contact us:
+                contact me:
               </p>
               <div className="space-y-2">
                 <p className="flex items-center gap-2">
