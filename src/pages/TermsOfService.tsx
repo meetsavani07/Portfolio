@@ -18,7 +18,7 @@ const TermsOfService = () => {
       exit={{ opacity: 0 }}
       className="pt-10 relative overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -27,9 +27,9 @@ const TermsOfService = () => {
           className="text-center mb-12"
         >
           <div className="relative inline-flex mb-4">
-            <h1 className="text-4xl md:text-5xl font-black font-satoshi">
+            <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] text-center font-playfair font-black">
               Terms of{" "}
-              <span className="text-gray-400 font-['Playfair_Display'] italic font-normal">
+              <span className="text-gray-400 font-tinos">
                 Service
               </span>
             </h1>
@@ -63,19 +63,19 @@ const TermsOfService = () => {
           <div className="space-y-8 text-gray-300 font-mono leading-relaxed">
             {/* Introduction */}
             <section>
-              <div className="flex items-center gap-3 mb-4">
+              <div className="font-black flex items-center gap-3 mb-4">
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
                   <FileText size={24} />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Introduction</h2>
+                <h2 className="text-2xl text-gray-500-">Introduction</h2>
               </div>
-              <p className="mb-4 text-gray-400 indent-8">
+              <p className="mb-4 text-gray-400 text-justify indent-8">
                 Welcome to Meet Savani’s freelance graphic design services.
                 These Terms of Service (“Terms”) outline how services are
                 provided and define the working relationship between you
                 (“Client”) and Meet Savani (“Service Provider”, “we”, “us”).
               </p>
-              <p className="text-gray-400 indent-8">
+              <p className="text-gray-400 text-justify indent-8">
                 By engaging our services or using this website, you acknowledge
                 that you have read, understood, and agreed to these Terms. If
                 you do not agree, please refrain from using our services.
@@ -97,7 +97,7 @@ const TermsOfService = () => {
                   <h3 className="text-xl underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
                     Project Scope :-
                   </h3>
-                  <p className="text-gray-400 indent-8">
+                  <p className="text-gray-400 text-justify indent-8">
                     All projects require a clearly defined scope of work
                     outlining deliverables, timelines, and specifications. Any
                     changes or additions outside the agreed scope will be

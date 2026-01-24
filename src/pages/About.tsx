@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import avatar from "../assets/avatar/Photo.png";
 import { skills, experience } from "../constants/about";
-import { Instagram, Github, Mail } from "lucide-react";
+import { Mail, MessageSquareText, Linkedin } from "lucide-react";
 
 const About: React.FC = () => {
   return (
@@ -74,19 +74,19 @@ const About: React.FC = () => {
                     />
                   </a>
                   <a
-                    href="#"
+                    href="https://wa.me/9824357565"
                     className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
                   >
-                    <Instagram
+                    <MessageSquareText
                       size={18}
                       className="text-gray-400 hover:text-[#E1E1E1]"
                     />
                   </a>
                   <a
-                    href="#"
+                    href="https://www.linkedin.com/in/meet-savani-30088931b/"
                     className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
                   >
-                    <Github
+                    <Linkedin
                       size={18}
                       className="text-gray-400 hover:text-[#E1E1E1]"
                     />
