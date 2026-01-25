@@ -18,7 +18,7 @@ const TermsOfService = () => {
       exit={{ opacity: 0 }}
       className="pt-10 relative overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-6xl  mx-auto px-3 sm:px-6 lg:px-10 py-20">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -27,12 +27,12 @@ const TermsOfService = () => {
           className="text-center mb-12"
         >
           <div className="relative inline-flex mb-4">
-            <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] text-center font-playfair font-black">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black">
               Terms of{" "}
               <span className="text-gray-400 font-tinos">
                 Service
               </span>
-            </h1>
+            </h2>
           </div>
 
           <p className="text-gray-500 text-lg font-mono mb-6">
@@ -67,7 +67,7 @@ const TermsOfService = () => {
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
                   <FileText size={24} />
                 </div>
-                <h2 className="text-2xl text-gray-500-">Introduction</h2>
+                <h2 className="text-xl sm:text-2xl text-gray-500-">Introduction</h2>
               </div>
               <p className="mb-4 text-gray-400 text-justify indent-8">
                 Welcome to Meet Savani’s freelance graphic design services.
@@ -88,7 +88,7 @@ const TermsOfService = () => {
                 <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
                   <Shield size={24} />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-xl sm:text-2xl font-bold text-white">
                   Project Terms & Conditions
                 </h2>
               </div>
