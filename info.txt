@@ -27,3 +27,4 @@
     * Contrast
     * Font size
     * Click targets
+16. Improvement tips

@@ -254,10 +254,6 @@ const Contact = () => {
                 transition={{ delay: 0.8 }}
                 className="space-y-4 p-6 bg-[#0f0f0f] shadow-inner shadow-white/10 rounded-2xl"
               >
-                {/* <h4 className="text-base sm:text-lg font-semibold mb-4">
-                  Agreement Required
-                </h4> */}
-
                 <motion.label className="flex items-start gap-3 cursor-pointer group">
                   <input
                     type="checkbox"

@@ -6,270 +6,411 @@ import {
   AlertCircle,
   Mail,
   Phone,
+  CheckCircle2,
+  Clock,
+  DollarSign,
+  RefreshCw,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const TermsOfService = () => {
+  const tableOfContents = [
+    { id: "introduction", label: "Introduction", icon: FileText },
+    { id: "project-terms", label: "Project Terms", icon: Shield },
+    {
+      id: "intellectual-property",
+      label: "Intellectual Property",
+      icon: CheckCircle2,
+    },
+    { id: "liability", label: "Liability", icon: AlertCircle },
+    { id: "termination", label: "Termination", icon: AlertCircle },
+    { id: "contact", label: "Contact", icon: Mail },
+  ];
+
   return (
     <motion.section
       id="terms-of-service"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-10 relative overflow-hidden"
+      className="pt-20 pb-20 relative overflow-hidden"
     >
-      <div className="max-w-6xl  mx-auto px-3 sm:px-6 lg:px-10 py-20">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-16 sm:mb-20"
         >
-          <div className="relative inline-flex mb-4">
-            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black">
-              Terms of{" "}
-              <span className="text-gray-400 font-tinos">
-                Service
-              </span>
-            </h2>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 mb-6 rounded-2xl bg-white/5 border border-white/10"
+          >
+            <FileText size={32} className="text-gray-300" />
+          </motion.div>
 
-          <p className="text-gray-500 text-lg font-mono mb-6">
-            Last updated:{" "}
-            {new Date().toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
+            Terms of <span className="text-gray-400">Service</span>
+          </h1>
+
+          <p className="text-sm sm:text-base text-gray-400 font-merriweather mb-8 max-w-2xl mx-auto">
+            Please read these terms carefully. They outline the relationship
+            between you and Meet Savani's freelance services.
           </p>
 
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 text-lg font-merriweather"
-          >
-            <ArrowLeft size={20} />
-            Back to Contact
-          </Link>
+          <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
+            Last updated:{" "}
+            <span className="text-gray-300 font-semibold">
+              {new Date().toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </span>
+          </p>
+
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 sm:px-8 sm:py-4 text-sm sm:text-base h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-merriweather"
+            >
+              <ArrowLeft size={18} />
+              Back to Contact
+            </Link>
+          </motion.div>
         </motion.div>
 
-        {/* Content */}
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="shadow-inner shadow-white/25 bg-[#0f0f0f] rounded-3xl p-8"
-        >
-          <div className="space-y-8 text-gray-300 font-mono leading-relaxed">
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+          {/* Sidebar - Table of Contents (Desktop) */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="hidden lg:block"
+          >
+            <div className="sticky top-32 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
+              <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
+                Table of Contents
+              </h3>
+              {tableOfContents.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 + idx * 0.05 }}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-300"
+                  >
+                    <Icon size={16} className="shrink-0" />
+                    <span>{item.label}</span>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Main Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="lg:col-span-3 space-y-10 sm:space-y-12"
+          >
             {/* Introduction */}
-            <section>
-              <div className="font-black flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <FileText size={24} />
+            <section id="introduction" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <FileText size={24} className="text-gray-300 " />
                 </div>
-                <h2 className="text-xl sm:text-2xl text-gray-500-">Introduction</h2>
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-3">
+                    Introduction
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                      Welcome to Meet Savani's freelance graphic design
+                      services. These Terms of Service ("Terms") outline how
+                      services are provided and define the working relationship
+                      between you ("Client") and Meet Savani ("Service
+                      Provider", "we", "us").
+                    </p>
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      By engaging our services or using this website, you
+                      acknowledge that you have read, understood, and agreed to
+                      these Terms. If you do not agree, please refrain from
+                      using our services.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="mb-4 text-gray-400 text-justify indent-8">
-                Welcome to Meet Savani’s freelance graphic design services.
-                These Terms of Service (“Terms”) outline how services are
-                provided and define the working relationship between you
-                (“Client”) and Meet Savani (“Service Provider”, “we”, “us”).
-              </p>
-              <p className="text-gray-400 text-justify indent-8">
-                By engaging our services or using this website, you acknowledge
-                that you have read, understood, and agreed to these Terms. If
-                you do not agree, please refrain from using our services.
-              </p>
             </section>
 
             {/* Project Terms */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <Shield size={24} />
+            <section id="project-terms" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <Shield size={24} className="text-gray-300" />
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-white">
-                  Project Terms & Conditions
-                </h2>
-              </div>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
-                    Project Scope :-
-                  </h3>
-                  <p className="text-gray-400 text-justify indent-8">
-                    All projects require a clearly defined scope of work
-                    outlining deliverables, timelines, and specifications. Any
-                    changes or additions outside the agreed scope will be
-                    treated as scope changes and may result in additional costs
-                    and revised timelines.
-                  </p>
-                </div>
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-6">
+                    Project Terms & Conditions
+                  </h2>
 
-                <div>
-                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
-                    Payment Terms :-
-                  </h3>
-                  <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
-                    <li>
-                      20% - 30% advance payment is required before project
-                      commencement
-                    </li>
-                    <li>The remaining balance is due before final delivery</li>
-                    <li>
-                      Invoices are payable within 15 days from the invoice date
-                    </li>
-                    <li>
-                      Late payments may result in delays and may incur
-                      additional fees
-                    </li>
-                  </ul>
-                </div>
+                  <div className="space-y-6">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300"
+                    >
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <CheckCircle2 size={20} className="text-gray-400" />
+                        Project Scope
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                        All projects require a clearly defined scope of work
+                        outlining deliverables, timelines, and specifications.
+                        Any changes or additions outside the agreed scope will
+                        be treated as scope changes and may result in additional
+                        costs and revised timelines.
+                      </p>
+                    </motion.div>
 
-                <div>
-                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
-                    Revisions & Changes :-
-                  </h3>
-                  <p className="text-gray-400 text-justify indent-8">
-                    Each project includes up to three (3) revision rounds based
-                    on the approved scope. Revisions apply only to existing
-                    deliverables and do not include new concepts or features.
-                    Additional revisions will be billed at the agreed hourly
-                    rate. Major changes require a new agreement.
-                  </p>
-                </div>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                    >
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <DollarSign size={20} className="text-gray-400" />
+                        Payment Terms
+                      </h3>
+                      <ul className="space-y-2 text-sm sm:text-base text-gray-400">
+                        <li className="flex gap-2">
+                          <span className="text-gray-500 shrink-0">•</span>
+                          <span>
+                            20% - 30% advance payment is required before project
+                            commencement
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-gray-500 shrink-0">•</span>
+                          <span>
+                            The remaining balance is due before final delivery
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-gray-500 shrink-0">•</span>
+                          <span>
+                            Invoices are payable within 15 days from the invoice
+                            date
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-gray-500 shrink-0">•</span>
+                          <span>
+                            Late payments may result in delays and may incur
+                            additional fees
+                          </span>
+                        </li>
+                      </ul>
+                    </motion.div>
 
-                <div>
-                  <h3 className="text-lg underline underline-offset-8 font-['Playfair_Display'] font-normal mb-2">
-                    Timeline & Delivery :-
-                  </h3>
-                  <p className="text-gray-400 text-justify indent-8">
-                    Project timelines are estimates and depend on timely client
-                    feedback, approvals, and scope stability. Delays caused by
-                    the client may affect delivery schedules. While every effort
-                    is made to meet deadlines, timelines are not guaranteed.
-                  </p>
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                    >
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <RefreshCw size={20} className="text-gray-400" />
+                        Revisions & Changes
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                        Each project includes up to three (3) revision rounds
+                        based on the approved scope. Revisions apply only to
+                        existing deliverables and do not include new concepts or
+                        features. Additional revisions will be billed at the
+                        agreed hourly rate. Major changes require a new
+                        agreement.
+                      </p>
+                    </motion.div>
+
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                    >
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <Clock size={20} className="text-gray-400" />
+                        Timeline & Delivery
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                        Project timelines are estimates and depend on timely
+                        client feedback, approvals, and scope stability. Delays
+                        caused by the client may affect delivery schedules.
+                        While every effort is made to meet deadlines, timelines
+                        are not guaranteed.
+                      </p>
+                    </motion.div>
+                  </div>
                 </div>
               </div>
             </section>
 
             {/* Intellectual Property */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <AlertCircle size={24} />
+            <section id="intellectual-property" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <CheckCircle2 size={24} className="text-gray-300" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
-                  Intellectual Property
-                </h2>
-              </div>
-              <div className="space-y-3">
-                <p className="text-gray-400 text-justify indent-8">
-                  Ownership of all final design deliverables is transferred to
-                  the client only after full payment is received. Until then,
-                  all work remains the property of Meet Savani.
-                </p>
-                <ul className="text-gray-400 list-disc list-inside space-y-1 ml-4">
-                  <li>
-                    Use general skills, techniques, and methodologies developed
-                    during the project
-                  </li>
-                  <li>
-                    Showcase completed work in portfolios and promotional
-                    materials unless otherwise agreed
-                  </li>
-                  <li>Reuse non-proprietary components and assets</li>
-                </ul>
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    Intellectual Property
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                      Ownership of all final design deliverables is transferred
+                      to the client only after full payment is received. Until
+                      then, all work remains the property of Meet Savani.
+                    </p>
+                    <p className="text-sm sm:text-base text-gray-300 font-semibold mb-3">
+                      I reserve the right to:
+                    </p>
+                    <ul className="space-y-2 text-sm sm:text-base text-gray-400">
+                      <li className="flex gap-2">
+                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span>
+                          Use general skills, techniques, and methodologies
+                          developed during the project
+                        </span>
+                      </li>
+                      <li className="flex gap-2">
+                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span>
+                          Showcase completed work in portfolios and promotional
+                          materials unless otherwise agreed
+                        </span>
+                      </li>
+                      <li className="flex gap-2">
+                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span>Reuse non-proprietary components and assets</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
               </div>
             </section>
 
             {/* Liability */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <Shield size={24} />
+            <section id="liability" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <AlertCircle size={24} className="text-gray-300" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
-                  Limitation of Liability
-                </h2>
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    Limitation of Liability
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                      Liability is limited to the total amount paid for the
+                      specific project. We are not responsible for any indirect,
+                      incidental, or consequential damages.
+                    </p>
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      All services are provided "as is" without guarantees
+                      beyond the agreed project scope.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="text-gray-400 text-justify mb-4 indent-8">
-                Liability is limited to the total amount paid for the specific
-                project. We are not responsible for any indirect, incidental, or
-                consequential damages.
-              </p>
-              <p className="text-gray-400 text-justify indent-8">
-                All services are provided “as is” without guarantees beyond the
-                agreed project scope.
-              </p>
             </section>
 
             {/* Termination */}
-            <section>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <AlertCircle size={24} />
+            <section id="termination" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <AlertCircle size={24} className="text-gray-300" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">Termination</h2>
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    Termination
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      Either party may terminate the agreement with 7 days
+                      written notice. Upon termination, the client is
+                      responsible for payment of all work completed up to the
+                      termination date.
+                    </p>
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      Completed and paid deliverables will be provided. Delivery
+                      of work in progress is at our discretion.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="text-gray-400 mb-4 indent-8">
-                Either party may terminate the agreement with 7 days written
-                notice. Upon termination, the client is responsible for payment
-                of all work completed up to the termination date.
-              </p>
-              <p className="text-gray-400 indent-8">
-                Completed and paid deliverables will be provided. Delivery of
-                work in progress is at our discretion.
-              </p>
             </section>
 
             {/* Contact Information */}
-            <section className="bg-[#0f0f0f] shadow-inner shadow-white/20 p-6 rounded-3xl">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-55 p-3 rounded-full">
-                  <Mail size={24} />
+            <section id="contact" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                  <Mail size={24} className="text-gray-300" />
                 </div>
-                <h2 className="text-2xl font-bold text-white">
-                  Contact Information
-                </h2>
-              </div>
-              <p className="mb-4">
-                If you have any questions about these Terms of Service, please
-                contact me:
-              </p>
-              <div className="space-y-2">
-                <p className="flex items-center gap-2">
-                  <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
-                    <Mail size={16} />
+                <div className="flex-1">
+                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    Contact Information
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
+                      If you have any questions about these Terms of Service,
+                      please contact me:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      <a
+                        href="mailto:savanimeet11@gmail.com"
+                        className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300"
+                      >
+                        <Mail size={20} className="text-gray-400 shrink-0" />
+                        <div>
+                          <p className="text-xs text-gray-500 uppercase tracking-wider">
+                            Email
+                          </p>
+                          <p className="text-sm text-white">
+                            savanimeet11@gmail.com
+                          </p>
+                        </div>
+                      </a>
+                      <a
+                        href="tel:+919824357565"
+                        className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300"
+                      >
+                        <Phone size={20} className="text-gray-400 shrink-0" />
+                        <div>
+                          <p className="text-xs text-gray-500 uppercase tracking-wider">
+                            Phone
+                          </p>
+                          <p className="text-sm text-white">+91 9824357565</p>
+                        </div>
+                      </a>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-400 mt-3">
+                      We reserve the right to update these Terms of Service at
+                      any time. Clients will be notified of any significant
+                      changes via email.
+                    </p>
                   </div>
-                  <span>Email: savanimeet11@gmail.com</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <div className="shadow-inner shadow-slate-50 bg-[#0f0f0f] opacity-35 p-2 rounded-full">
-                    <Phone size={16} />
-                  </div>
-                  <span>Phone: +00 0000000000</span>
-                </p>
+                </div>
               </div>
             </section>
-
-            {/* Updates */}
-            <section className="text-center pt-6 border-t border-slate-700/50">
-              <p className="text-sm text-gray-400 mb-4">
-                We reserve the right to update these Terms of Service at any
-                time. Clients will be notified of any significant changes via
-                email.
-              </p>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 text-lg font-merriweather"
-              >
-                <ArrowLeft size={20} />
-                Back to Contact
-              </Link>
-            </section>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </motion.section>
   );

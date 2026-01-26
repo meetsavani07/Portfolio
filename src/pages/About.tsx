@@ -109,7 +109,7 @@ const About: React.FC = () => {
                         ease: "easeInOut",
                       }}
                     />
-                    <motion.span className="relative z-10 font-['Playfair_Display'] text-gray-300">
+                    <motion.span className="relative z-10 font-merriweather text-gray-300">
                       Let's Talk
                     </motion.span>
                   </Link>

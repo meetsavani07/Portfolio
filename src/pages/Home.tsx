@@ -97,7 +97,7 @@ const Home: React.FC = () => {
                     }}
                   />
 
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#F8F8F8]">
+                  <motion.span className="relative z-10 font-merriweather text-[#F8F8F8]">
                     Let's Talk
                   </motion.span>
 
@@ -136,7 +136,7 @@ const Home: React.FC = () => {
                     }}
                   />
 
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-[#F8F8F8]">
+                  <motion.span className="relative z-10 font-merriweather text-[#F8F8F8]">
                     My Work
                   </motion.span>
 
