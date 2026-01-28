@@ -12,6 +12,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import JumpToTop from "../components/JumpToTop";
 
 const TermsOfService = () => {
   const tableOfContents = [
@@ -33,7 +34,7 @@ const TermsOfService = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-20 pb-20 relative overflow-hidden"
+      className="pt-20 relative overflow-hidden"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
         {/* Header */}
@@ -43,21 +44,13 @@ const TermsOfService = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-16 sm:mb-20"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 mb-6 rounded-2xl bg-white/5 border border-white/10"
-          >
-            <FileText size={32} className="text-gray-300" />
-          </motion.div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
             Terms of <span className="text-gray-400">Service</span>
           </h1>
 
           <p className="text-sm sm:text-base text-gray-400 font-merriweather mb-8 max-w-2xl mx-auto">
-            Please read these terms carefully. They outline the relationship
+            Please read these terms carefully, as they explain payment,
+            ownership, timelines, and liability, and outline the relationship
             between you and Meet Savani's freelance services.
           </p>
 
@@ -90,7 +83,7 @@ const TermsOfService = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="hidden lg:block"
+            className="block"
           >
             <div className="sticky top-32 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
               <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
@@ -125,14 +118,14 @@ const TermsOfService = () => {
             {/* Introduction */}
             <section id="introduction" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <FileText size={24} className="text-gray-300 " />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-3">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-3">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <FileText size={24} className="text-gray-300 " />
+                    </div>
                     Introduction
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Welcome to Meet Savani's freelance graphic design
                       services. These Terms of Service ("Terms") outline how
@@ -154,25 +147,24 @@ const TermsOfService = () => {
             {/* Project Terms */}
             <section id="project-terms" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Shield size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-6">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <Shield size={24} className="text-gray-300" />
+                    </div>
                     Project Terms & Conditions
                   </h2>
-
                   <div className="space-y-6">
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300"
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300"
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <CheckCircle2 size={20} className="text-gray-400" />
                         Project Scope
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
                         All projects require a clearly defined scope of work
                         outlining deliverables, timelines, and specifications.
                         Any changes or additions outside the agreed scope will
@@ -230,7 +222,7 @@ const TermsOfService = () => {
                         <RefreshCw size={20} className="text-gray-400" />
                         Revisions & Changes
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
                         Each project includes up to three (3) revision rounds
                         based on the approved scope. Revisions apply only to
                         existing deliverables and do not include new concepts or
@@ -249,7 +241,7 @@ const TermsOfService = () => {
                         <Clock size={20} className="text-gray-400" />
                         Timeline & Delivery
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
                         Project timelines are estimates and depend on timely
                         client feedback, approvals, and scope stability. Delays
                         caused by the client may affect delivery schedules.
@@ -265,15 +257,15 @@ const TermsOfService = () => {
             {/* Intellectual Property */}
             <section id="intellectual-property" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <CheckCircle2 size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <Shield size={24} className="text-gray-300" />
+                    </div>
                     Intellectual Property
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 text-justify">
                       Ownership of all final design deliverables is transferred
                       to the client only after full payment is received. Until
                       then, all work remains the property of Meet Savani.
@@ -309,14 +301,14 @@ const TermsOfService = () => {
             {/* Liability */}
             <section id="liability" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <AlertCircle size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <AlertCircle size={24} className="text-gray-300" />
+                    </div>
                     Limitation of Liability
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Liability is limited to the total amount paid for the
                       specific project. We are not responsible for any indirect,
@@ -334,14 +326,14 @@ const TermsOfService = () => {
             {/* Termination */}
             <section id="termination" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <AlertCircle size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <AlertCircle size={24} className="text-gray-300" />
+                    </div>
                     Termination
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       Either party may terminate the agreement with 7 days
                       written notice. Upon termination, the client is
@@ -360,11 +352,11 @@ const TermsOfService = () => {
             {/* Contact Information */}
             <section id="contact" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Mail size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <Mail size={24} className="text-gray-300" />
+                    </div>
                     Contact Information
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
@@ -412,6 +404,7 @@ const TermsOfService = () => {
           </motion.div>
         </div>
       </div>
+      <JumpToTop />
     </motion.section>
   );
 };

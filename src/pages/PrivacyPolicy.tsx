@@ -10,6 +10,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import JumpToTop from "../components/JumpToTop";
 
 const PrivacyPolicy = () => {
   const tableOfContents = [
@@ -35,7 +36,7 @@ const PrivacyPolicy = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-20 pb-20 relative overflow-hidden"
+      className="pt-20 relative overflow-hidden"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
         {/* Header */}
@@ -45,22 +46,12 @@ const PrivacyPolicy = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-16 sm:mb-20"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 mb-6 rounded-2xl bg-white/5 border border-white/10"
-          >
-            <Shield size={32} className="text-gray-300" />
-          </motion.div>
-
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
             Privacy <span className="text-gray-400">Policy</span>
           </h1>
-
           <p className="text-sm sm:text-base text-gray-400 font-merriweather mb-8 max-w-2xl mx-auto">
-            Please read our privacy policy carefully to understand our practices
-            regarding your personal data and privacy.
+            Please read our Privacy Policy carefully to understand how we handle
+            your personal data and protect your privacy.
           </p>
 
           <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
@@ -92,7 +83,7 @@ const PrivacyPolicy = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="hidden lg:block"
+            className="block"
           >
             <div className="sticky top-32 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
               <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
@@ -127,14 +118,15 @@ const PrivacyPolicy = () => {
             {/* Introduction */}
             <section id="introduction" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Shield size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-3">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-3">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                      <Shield size={24} className="text-gray-300" />
+                    </div>
                     Introduction
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
+
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Meet Savani ("we", "us", or "our") respects your privacy
                       and is committed to protecting the personal information
@@ -155,11 +147,11 @@ const PrivacyPolicy = () => {
             {/* Information We Collect */}
             <section id="information-collect" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Database size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-6">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                      <Database size={24} className="text-gray-300" />
+                    </div>
                     Information We Collect
                   </h2>
 
@@ -206,7 +198,7 @@ const PrivacyPolicy = () => {
                         <span className="text-gray-400">•</span>
                         Automatically Collected Information
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
                         When you visit our website, limited technical
                         information may be collected automatically, including IP
                         address, browser type, device information, pages
@@ -222,13 +214,14 @@ const PrivacyPolicy = () => {
             {/* How We Use Information */}
             <section id="how-use" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Eye size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
-                    How We Use Your Information
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                      <Eye size={24} className="text-gray-300" />
+                    </div>
+                    <span>How We Use Your Information</span>
                   </h2>
+
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       We use collected information to:
@@ -265,14 +258,14 @@ const PrivacyPolicy = () => {
             {/* Information Sharing */}
             <section id="information-sharing" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <AlertCircle size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <AlertCircle size={24} className="text-gray-300" />
+                    </div>
                     Information Sharing & Disclosure
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       We do not sell or rent your personal information.
                       Information may be shared only in the following cases:
@@ -305,14 +298,14 @@ const PrivacyPolicy = () => {
             {/* Data Security */}
             <section id="data-security" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Lock size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <Lock size={24} className="text-gray-300" />
+                    </div>
                     Data Security
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       Reasonable technical and organizational safeguards are
                       used to protect your information, including secure
@@ -332,11 +325,11 @@ const PrivacyPolicy = () => {
             {/* Contact Information */}
             <section id="contact" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
-                <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                  <Mail size={24} className="text-gray-300" />
-                </div>
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-playfair font-black mb-4">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <Mail size={24} className="text-gray-300" />
+                    </div>
                     Contact Information
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
@@ -384,6 +377,7 @@ const PrivacyPolicy = () => {
           </motion.div>
         </div>
       </div>
+      <JumpToTop />
     </motion.section>
   );
 };
