@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Shield,
@@ -8,17 +8,25 @@ import {
   Mail,
   Phone,
   AlertCircle,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
 const PrivacyPolicy = () => {
   const tableOfContents = [
-    { id: 'introduction', label: 'Introduction', icon: Shield },
-    { id: 'information-collect', label: 'Information Collected', icon: Database },
-    { id: 'how-use', label: 'How We Use Information', icon: Eye },
-    { id: 'information-sharing', label: 'Information Sharing', icon: AlertCircle },
-    { id: 'data-security', label: 'Data Security', icon: Lock },
-    { id: 'contact', label: 'Contact', icon: Mail },
+    { id: "introduction", label: "Introduction", icon: Shield },
+    {
+      id: "information-collect",
+      label: "Information Collected",
+      icon: Database,
+    },
+    { id: "how-use", label: "How We Use Information", icon: Eye },
+    {
+      id: "information-sharing",
+      label: "Information Sharing",
+      icon: AlertCircle,
+    },
+    { id: "data-security", label: "Data Security", icon: Lock },
+    { id: "contact", label: "Contact", icon: Mail },
   ];
 
   return (
@@ -56,12 +64,12 @@ const PrivacyPolicy = () => {
           </p>
 
           <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
-            Last updated:{' '}
+            Last updated:{" "}
             <span className="text-gray-300 font-semibold">
-              {new Date().toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
+              {new Date().toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
               })}
             </span>
           </p>
@@ -176,11 +184,15 @@ const PrivacyPolicy = () => {
                         </li>
                         <li className="flex gap-2">
                           <span className="text-gray-500 shrink-0">•</span>
-                          <span>Business or company details (if applicable)</span>
+                          <span>
+                            Business or company details (if applicable)
+                          </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-gray-500 shrink-0">•</span>
-                          <span>Project requirements and related communication</span>
+                          <span>
+                            Project requirements and related communication
+                          </span>
                         </li>
                       </ul>
                     </motion.div>
@@ -195,11 +207,11 @@ const PrivacyPolicy = () => {
                         Automatically Collected Information
                       </h3>
                       <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                        When you visit our website, limited technical information
-                        may be collected automatically, including IP address,
-                        browser type, device information, pages visited, and
-                        general usage data. This information is used solely for
-                        performance and security purposes.
+                        When you visit our website, limited technical
+                        information may be collected automatically, including IP
+                        address, browser type, device information, pages
+                        visited, and general usage data. This information is
+                        used solely for performance and security purposes.
                       </p>
                     </motion.div>
                   </div>
@@ -228,15 +240,21 @@ const PrivacyPolicy = () => {
                       </li>
                       <li className="flex gap-2">
                         <span className="text-gray-500 shrink-0">•</span>
-                        <span>Communicate regarding inquiries, projects, and support</span>
+                        <span>
+                          Communicate regarding inquiries, projects, and support
+                        </span>
                       </li>
                       <li className="flex gap-2">
                         <span className="text-gray-500 shrink-0">•</span>
-                        <span>Improve website performance and user experience</span>
+                        <span>
+                          Improve website performance and user experience
+                        </span>
                       </li>
                       <li className="flex gap-2">
                         <span className="text-gray-500 shrink-0">•</span>
-                        <span>Comply with legal obligations and protect our rights</span>
+                        <span>
+                          Comply with legal obligations and protect our rights
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -273,7 +291,10 @@ const PrivacyPolicy = () => {
                       </li>
                       <li className="flex gap-2">
                         <span className="text-gray-500 shrink-0">•</span>
-                        <span>In the event of a business transition, with prior notice</span>
+                        <span>
+                          In the event of a business transition, with prior
+                          notice
+                        </span>
                       </li>
                     </ul>
                   </div>
@@ -294,8 +315,9 @@ const PrivacyPolicy = () => {
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       Reasonable technical and organizational safeguards are
-                      used to protect your information, including secure hosting,
-                      encryption where applicable, and limited access to data.
+                      used to protect your information, including secure
+                      hosting, encryption where applicable, and limited access
+                      to data.
                     </p>
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       While we take security seriously, no online system can be
