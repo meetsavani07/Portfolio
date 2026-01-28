@@ -4,8 +4,8 @@ import CoffeaBrandngA from "../assets/Gallery/COFFEA Packaging Design.png";
 import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Guidelines.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
-import omGrosryStoreLogo from "../assets/Gallery/Om-Logo.jpeg";
-import AceAutomation from "../assets/Gallery/Ace Automation-Photoroom.png";
+import Drapora from "../assets/Gallery/Drapora.jpg";
+import AceAutomation from "../assets/Gallery/Ace Automation.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
@@ -68,8 +68,8 @@ export const projects: Project[] = [
   {
     id: "OM Grosry Store Logo",
     title: "OM Grosry Store Logo",
-    category: "Logos",
-    image: omGrosryStoreLogo,
+    category: "UI/UX Design",
+    image: Drapora,
     technologies: [""],
     description: "",
     client: "",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
   {
     id: "Ace Automation",
     title: "Ace Automation",
-    category: "Logos",
+    category: "UI/UX Design",
     image: AceAutomation,
     technologies: [""],
     description: "",

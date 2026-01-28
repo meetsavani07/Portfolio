@@ -125,7 +125,7 @@ const TermsOfService = () => {
                     </div>
                     Introduction
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300 text-justify">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Welcome to Meet Savani's freelance graphic design
                       services. These Terms of Service ("Terms") outline how
@@ -158,7 +158,7 @@ const TermsOfService = () => {
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300"
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300"
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <CheckCircle2 size={20} className="text-gray-400" />
@@ -176,7 +176,7 @@ const TermsOfService = () => {
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <DollarSign size={20} className="text-gray-400" />
@@ -216,7 +216,7 @@ const TermsOfService = () => {
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <RefreshCw size={20} className="text-gray-400" />
@@ -235,7 +235,7 @@ const TermsOfService = () => {
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 hover:border-white/20 transition-colors duration-300"
+                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <Clock size={20} className="text-gray-400" />
@@ -264,7 +264,7 @@ const TermsOfService = () => {
                     </div>
                     Intellectual Property
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 transition-colors duration-300">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 text-justify">
                       Ownership of all final design deliverables is transferred
                       to the client only after full payment is received. Until
@@ -308,7 +308,7 @@ const TermsOfService = () => {
                     </div>
                     Limitation of Liability
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 text-justify">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Liability is limited to the total amount paid for the
                       specific project. We are not responsible for any indirect,
@@ -333,7 +333,7 @@ const TermsOfService = () => {
                     </div>
                     Termination
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6 space-y-4 text-justify">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       Either party may terminate the agreement with 7 days
                       written notice. Upon termination, the client is
@@ -351,7 +351,7 @@ const TermsOfService = () => {
 
             {/* Contact Information */}
             <section id="contact" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
+              <div className="flex items-start gap-4 mb-24 sm:mb-6">
                 <div className="flex-1">
                   <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
                     <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
@@ -359,7 +359,7 @@ const TermsOfService = () => {
                     </div>
                     Contact Information
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-4 sm:p-6transition-colors duration-300">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 sm:p-6transition-colors duration-300">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
                       If you have any questions about these Terms of Service,
                       please contact me:

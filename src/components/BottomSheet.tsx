@@ -186,7 +186,6 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   {/* Action Buttons */}
                   <div className="flex gap-3 flex-wrap">
                     <button className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden">
-                      <span>✓</span>
                       Contact Me
                     </button>
                   </div>
