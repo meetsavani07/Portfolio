@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
   FileText,
   Shield,
   AlertCircle,
@@ -42,7 +41,7 @@ const TermsOfService = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="text-center mb-16 sm:mb-20"
+          className="text-center justify-center items-center mb-16 sm:mb-20"
         >
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
             Terms of <span className="text-gray-400">Service</span>
@@ -65,13 +64,29 @@ const TermsOfService = () => {
             </span>
           </p>
 
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+          {/* Connect Button */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex justify-center w-52 mx-auto"
+          >
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 sm:px-8 sm:py-4 text-sm sm:text-base h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-merriweather"
+              className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
             >
-              <ArrowLeft size={18} />
-              Back to Contact
+              <motion.div
+                className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                initial={{ x: "-100%" }}
+                whileHover={{ x: "100%" }}
+                transition={{
+                  duration: 1.5,
+                  ease: "easeInOut",
+                }}
+              />
+
+              <motion.span className="relative z-10 font-merriweather text-gray-300">
+                Back To Contact
+              </motion.span>
             </Link>
           </motion.div>
         </motion.div>
@@ -119,21 +134,21 @@ const TermsOfService = () => {
             <section id="introduction" className="scroll-mt-32">
               <div className="flex items-start gap-4 mb-6">
                 <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-3">
+                  <h1 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-3">
                     <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
                       <FileText size={24} className="text-gray-300 " />
                     </div>
                     Introduction
-                  </h2>
+                  </h1>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 text-justify">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 indent-8">
                       Welcome to Meet Savani's freelance graphic design
                       services. These Terms of Service ("Terms") outline how
                       services are provided and define the working relationship
                       between you ("Client") and Meet Savani ("Service
                       Provider", "we", "us").
                     </p>
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed indent-8">
                       By engaging our services or using this website, you
                       acknowledge that you have read, understood, and agreed to
                       these Terms. If you do not agree, please refrain from
@@ -155,74 +170,70 @@ const TermsOfService = () => {
                     Project Terms & Conditions
                   </h2>
                   <div className="space-y-6">
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300"
-                    >
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <CheckCircle2 size={20} className="text-gray-400" />
                         Project Scope
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-8">
                         All projects require a clearly defined scope of work
                         outlining deliverables, timelines, and specifications.
                         Any changes or additions outside the agreed scope will
                         be treated as scope changes and may result in additional
                         costs and revised timelines.
                       </p>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
-                    >
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <DollarSign size={20} className="text-gray-400" />
                         Payment Terms
                       </h3>
-                      <ul className="space-y-2 text-sm sm:text-base text-gray-400">
+                      <ul className="space-y-2 text-sm sm:text-base text-gray-400 ">
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             20% - 30% advance payment is required before project
                             commencement
                           </span>
                         </li>
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             The remaining balance is due before final delivery
                           </span>
                         </li>
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             Invoices are payable within 15 days from the invoice
                             date
                           </span>
                         </li>
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             Late payments may result in delays and may incur
                             additional fees
                           </span>
                         </li>
                       </ul>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
-                    >
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <RefreshCw size={20} className="text-gray-400" />
                         Revisions & Changes
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-8">
                         Each project includes up to three (3) revision rounds
                         based on the approved scope. Revisions apply only to
                         existing deliverables and do not include new concepts or
@@ -230,25 +241,21 @@ const TermsOfService = () => {
                         agreed hourly rate. Major changes require a new
                         agreement.
                       </p>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300"
-                    >
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <Clock size={20} className="text-gray-400" />
                         Timeline & Delivery
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-8">
                         Project timelines are estimates and depend on timely
                         client feedback, approvals, and scope stability. Delays
                         caused by the client may affect delivery schedules.
                         While every effort is made to meet deadlines, timelines
                         are not guaranteed.
                       </p>
-                    </motion.div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -265,7 +272,7 @@ const TermsOfService = () => {
                     Intellectual Property
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 text-justify">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 text-justify indent-8">
                       Ownership of all final design deliverables is transferred
                       to the client only after full payment is received. Until
                       then, all work remains the property of Meet Savani.
@@ -275,21 +282,27 @@ const TermsOfService = () => {
                     </p>
                     <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span className="text-gray-500 shrink-0 indent-2">
+                          ✓
+                        </span>
                         <span>
                           Use general skills, techniques, and methodologies
                           developed during the project
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span className="text-gray-500 shrink-0 indent-2">
+                          ✓
+                        </span>
                         <span>
                           Showcase completed work in portfolios and promotional
                           materials unless otherwise agreed
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">✓</span>
+                        <span className="text-gray-500 shrink-0 indent-2">
+                          ✓
+                        </span>
                         <span>Reuse non-proprietary components and assets</span>
                       </li>
                     </ul>
@@ -309,7 +322,7 @@ const TermsOfService = () => {
                     Limitation of Liability
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 text-justify">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4 indent-8">
                       Liability is limited to the total amount paid for the
                       specific project. We are not responsible for any indirect,
                       incidental, or consequential damages.
@@ -334,7 +347,7 @@ const TermsOfService = () => {
                     Termination
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed indent-8">
                       Either party may terminate the agreement with 7 days
                       written notice. Upon termination, the client is
                       responsible for payment of all work completed up to the

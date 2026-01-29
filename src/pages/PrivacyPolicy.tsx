@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
   Shield,
   Eye,
   Database,
@@ -65,13 +64,29 @@ const PrivacyPolicy = () => {
             </span>
           </p>
 
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+          {/* Connect Button */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex justify-center w-52 mx-auto"
+          >
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 sm:px-8 sm:py-4 text-sm sm:text-base h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-merriweather"
+              className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
             >
-              <ArrowLeft size={18} />
-              Back to Contact
+              <motion.div
+                className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                initial={{ x: "-100%" }}
+                whileHover={{ x: "100%" }}
+                transition={{
+                  duration: 1.5,
+                  ease: "easeInOut",
+                }}
+              />
+
+              <motion.span className="relative z-10 font-merriweather text-gray-300">
+                Back To Contact
+              </motion.span>
             </Link>
           </motion.div>
         </motion.div>
@@ -126,7 +141,7 @@ const PrivacyPolicy = () => {
                     Introduction
                   </h2>
 
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify indent-8">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
                       Meet Savani ("we", "us", or "our") respects your privacy
                       and is committed to protecting the personal information
@@ -156,32 +171,34 @@ const PrivacyPolicy = () => {
                   </h2>
 
                   <div className="space-y-6">
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300"
-                    >
+                    <motion.div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <span className="text-gray-400">•</span>
                         Personal Information
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-3">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-3 indent-4">
                         We collect only the information you voluntarily provide,
                         such as:
                       </p>
                       <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>Name, email address, and phone number</span>
                         </li>
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             Business or company details (if applicable)
                           </span>
                         </li>
                         <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0">•</span>
+                          <span className="text-gray-500 shrink-0 indent-4">
+                            •
+                          </span>
                           <span>
                             Project requirements and related communication
                           </span>
@@ -198,7 +215,7 @@ const PrivacyPolicy = () => {
                         <span className="text-gray-400">•</span>
                         Automatically Collected Information
                       </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify">
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-4">
                         When you visit our website, limited technical
                         information may be collected automatically, including IP
                         address, browser type, device information, pages
@@ -223,28 +240,29 @@ const PrivacyPolicy = () => {
                   </h2>
 
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+                    <h3 className="flex items-center text-lg text-white gap-2 leading-relaxed mb-4">
+                      <span className="text-gray-500 shrink-0">•</span>
                       We use collected information to:
-                    </p>
+                    </h3>
                     <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>Deliver and manage freelance services</span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>
                           Communicate regarding inquiries, projects, and support
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>
                           Improve website performance and user experience
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>
                           Comply with legal obligations and protect our rights
                         </span>
@@ -266,24 +284,25 @@ const PrivacyPolicy = () => {
                     Information Sharing & Disclosure
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
-                      We do not sell or rent your personal information.
+                    <h3 className="flex items-center text-lg text-white gap-2 leading-relaxed mb-4">
+                      
+                      • We do not sell or rent your personal information.
                       Information may be shared only in the following cases:
-                    </p>
+                    </h3>
                     <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>
                           With trusted service providers (such as hosting or
                           payment platforms) strictly for service delivery
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>When required by law or legal process</span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">•</span>
                         <span>
                           In the event of a business transition, with prior
                           notice
@@ -305,7 +324,7 @@ const PrivacyPolicy = () => {
                     </div>
                     Data Security
                   </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify">
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify indent-8">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       Reasonable technical and organizational safeguards are
                       used to protect your information, including secure

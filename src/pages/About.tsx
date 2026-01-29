@@ -94,7 +94,11 @@ const About: React.FC = () => {
                 </div>
 
                 {/* Connect Button */}
-                <div className="flex justify-center items-center pb-4 sm:pb-6">
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex justify-center items-center pb-4 sm:pb-6"
+                >
                   <Link
                     to="/contact"
                     className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
@@ -113,7 +117,7 @@ const About: React.FC = () => {
                       Let's Talk
                     </motion.span>
                   </Link>
-                </div>
+                </motion.div>
               </div>
             </div>
           </motion.div>
@@ -188,9 +192,7 @@ const About: React.FC = () => {
                       <p className="text-gray-400 text-xs sm:text-sm">
                         {exp.role}
                       </p>
-                      <p className="font-semibold">
-                        {exp.company}
-                      </p>
+                      <p className="font-semibold">{exp.company}</p>
                     </div>
                     <div className="text-gray-500 text-xs sm:text-sm whitespace-nowrap ml-4">
                       {exp.year}
