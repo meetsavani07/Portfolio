@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Monitor, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import BG from "../assets/BackGround/Home.jpeg";
+import BG from "../assets/BackGround/Home1.jpeg";
 import { projects } from '../constants/portfolio';
 
 const Home: React.FC = () => {
