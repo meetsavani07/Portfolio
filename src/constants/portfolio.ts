@@ -1,5 +1,6 @@
 import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
-import CoffeaBrandngA from "../assets/Gallery/COFFEA Packaging Design.png";
+import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png"
+import CoffeaBrandngA from "../assets/Gallery/COFFEA Brand Elements.png";
 import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
@@ -33,7 +34,7 @@ export const projects: Project[] = [
     title: "CoffeA Branding",
     category: "Branding",
     image: CoffeaBrandng,
-    gallery: [CoffeaBrandng, CoffeaBrandngA, CoffeaBrandngB],
+    gallery: [CoffeaLogo, CoffeaBrandngA, CoffeaBrandngB],
     description:
       "COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.",
     technologies: ["Figma", "Affinity"],
