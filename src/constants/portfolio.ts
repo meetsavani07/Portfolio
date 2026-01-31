@@ -1,7 +1,6 @@
 import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
-import CoffeaBrandngLogo from "../assets/Gallery/COFFEA Logo.png";
 import CoffeaBrandngA from "../assets/Gallery/COFFEA Packaging Design.png";
-import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Guidelines.png";
+import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import SnipHair from "../assets/Gallery/Snip_Hair  hair salon.png";
 import Drapora from "../assets/Gallery/Drapora.jpg";
@@ -13,19 +12,19 @@ import Gleamy from "../assets/Gallery/Gleamy.png";
 // import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
 // import none from '../assets/Gallery/none.png';
 
-
 export interface Project {
   id: string;
   title: string;
   category: string;
-  image: string; // cover / thumbnail (keep this)
-  gallery?: string[]; // 👈 NEW (section images)
+  image: string;
+  gallery?: string[];
   technologies: string[];
   description: string;
   client: string;
   service: string;
-  clientNeed: string;
-  clientNeed1?: string;
+  introduction: string;
+  problem?: string[];
+  solution?: string;
 }
 
 export const projects: Project[] = [
@@ -34,14 +33,20 @@ export const projects: Project[] = [
     title: "CoffeA Branding",
     category: "Branding",
     image: CoffeaBrandng,
-    gallery: [CoffeaBrandngLogo, CoffeaBrandngA, CoffeaBrandngB],
+    gallery: [CoffeaBrandng, CoffeaBrandngA, CoffeaBrandngB],
     description:
-      "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere",
+      "COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.",
     technologies: ["Figma", "Affinity"],
     client: "CoffeA — Coffee Shop",
     service: "Branding & Visual Identity",
-    clientNeed: "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere",
-    clientNeed1: "A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart. I am alone, and feel the charm of existence in this spot, which was created for the bliss of souls like mine. I am so happy, my dear friend, so absorbed in the exquisite sense of mere",
+    introduction:
+      "The COFFEA branding project focuses on creating a high-end artisan coffee identity that reflects quality, tradition, and sophistication. The visual language draws inspiration from classic café culture, using warm coffee tones, elegant typography, and ornamental details to establish a premium feel. The brand system was designed to work seamlessly across brochures, packaging, business cards, menus, signage, and digital assets, ensuring consistency and strong brand recognition. Every element—from the logo badge to the packaging mockups—reinforces COFFEA’s positioning as a refined coffee experience rather than a casual takeaway brand.",
+    problem: [
+      "The challenge was to develop a cohesive brand identity for COFFEA that would differentiate it in a crowded market of coffee shops. The brand needed to convey a sense of artisanal quality and tradition while appealing to discerning coffee enthusiasts. Additionally, the visual identity had to be versatile enough to maintain consistency across various applications, from packaging to digital media.",
+      "Key considerations included selecting a color palette that evoked warmth and sophistication, choosing typography that balanced elegance with readability, and incorporating design elements that reflected the craftsmanship behind COFFEA's coffee offerings.",
+    ],
+    solution:
+      "By utilizing a warm color palette inspired by coffee tones, elegant serif typography, and intricate ornamental details, we created a cohesive visual identity that communicated craftsmanship and tradition. The brand system was designed to be versatile, ensuring consistency across various touchpoints such as packaging, signage, and digital media, ultimately establishing COFFEA as a premium coffee brand.",
   },
   {
     id: "Street-Feast-food-truck",
@@ -52,7 +57,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
   {
     id: "Snip-Hair-hair-salon",
@@ -63,7 +68,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
   {
     id: "OM Grosry Store Logo",
@@ -74,7 +79,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
 
   {
@@ -86,7 +91,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
   {
     id: "MEDICARE",
@@ -97,7 +102,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
   {
     id: "Pitch Deck Design",
@@ -108,7 +113,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
   {
     id: "Gleamy",
@@ -119,7 +124,7 @@ export const projects: Project[] = [
     description: "",
     client: "",
     service: "",
-    clientNeed: "",
+    introduction: "",
   },
 
   // Self Project
@@ -132,7 +137,7 @@ export const projects: Project[] = [
   //   description: "",
   //   client: "",
   //   service: "",
-  //   clientNeed: "",
+  //   introduction: "",
   // },
   // {
   //   id: "BeautyMakeup",
@@ -143,7 +148,7 @@ export const projects: Project[] = [
   //   description: "",
   //   client: "",
   //   service: "",
-  //   clientNeed: "",
+  //   introduction: "",
   // },
 
   // {
@@ -155,7 +160,7 @@ export const projects: Project[] = [
   //   description: "",
   //   client: "",
   //   service: "",
-  //   clientNeed: ""
+  //   introduction: ""
   // },
 ];
 

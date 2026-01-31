@@ -62,7 +62,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDrag = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
+    info: PanInfo,
   ) => {
     setIsDragging(true);
     setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.1);
@@ -70,7 +70,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDragEnd = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
+    info: PanInfo,
   ) => {
     setIsDragging(false);
 
@@ -99,7 +99,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           />
 
           {/* Container */}
-          <div className="fixed inset-0 z-50 flex items-end px-4 sm:px-8 lg:px-16">
+          <div className="fixed inset-0 z-50 flex items-end px-4 sm:px-8">
             <motion.div
               drag={isDesktop ? false : "y"}
               dragControls={dragControls}
@@ -210,15 +210,19 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <h3 className="text-lg font-bold mb-4">Introduction</h3>
-                      <p className="text-gray-400 text-sm leading-relaxed">
-                        {project.description}
+                      <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-2.5 w-fit text-center rounded-3xl">
+                        <span className="text-gray-500 shrink-0 mr-2">•</span>
+                        Introduction
+                        <span className="text-gray-500 shrink-0 ml-2">•</span>
+                      </h3>
+                      <p className="text-gray-400 text-sm font-semibold leading-relaxed">
+                        {project.introduction} {/* introduction*/}
                       </p>
                     </div>
                   </motion.div>
 
                   {/* Section 2 - Text Left, Image Right */}
-                  {project.clientNeed && (
+                  {project.introduction && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -226,9 +230,14 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
                     >
                       <div className="flex flex-col justify-center md:order-1">
-                        <h3 className="text-lg font-bold mb-4">Problem</h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                          {project.clientNeed}
+                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-3 w-fit inline-flex text-center rounded-3xl">
+                          <span className="text-gray-500 shrink-0 mr-2">•</span>
+                          Problem
+                          <span className="text-gray-500 shrink-0 ml-2">•</span>
+                        </h3>
+
+                        <p className="text-gray-400 text-sm font-semibold leading-relaxed">
+                          {project.problem}
                         </p>
                       </div>
                       <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg md:order-1">
@@ -246,7 +255,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   )}
 
                   {/* Section 3 - Image Left, Text Right */}
-                  {project.clientNeed1 && (
+                  {project.problem && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -265,9 +274,13 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         />
                       </div>
                       <div className="flex flex-col justify-center">
-                        <h3 className="text-lg font-bold mb-4">Solution</h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                          {project.clientNeed1}
+                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-3 w-fit inline-flex text-center rounded-3xl">
+                          <span className="text-gray-500 shrink-0 mr-2">•</span>
+                          Solution
+                          <span className="text-gray-500 shrink-0 ml-2">•</span>
+                        </h3>
+                        <p className="text-gray-400 text-sm font-semibold leading-relaxed">
+                          {project.problem}
                         </p>
                       </div>
                     </motion.div>
