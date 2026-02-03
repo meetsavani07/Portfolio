@@ -98,9 +98,6 @@ const ClientReviews: React.FC = () => {
                     <h3 className="text-lg sm:text-xl font-black text-[#E1E1E1] mb-1">
                       {client.name}
                     </h3>
-                    <p className="text-gray-400 text-xs sm:text-sm font-inter tracking-wider">
-                      {client.role}
-                    </p>
                     <p className="text-gray-500 text-xs sm:text-sm">
                       {client.company}
                     </p>

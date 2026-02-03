@@ -4,7 +4,6 @@ import { Eye } from "lucide-react";
 import { projects } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 import BottomSheet from "../components/BottomSheet";
-import PortfolioNotice from "../components/PortfolioAlert";
 
 const Portfolio = () => {
   const [filter, setFilter] = useState("all");
@@ -46,9 +45,6 @@ const Portfolio = () => {
       exit={{ opacity: 0 }}
       className="pt-10 relative overflow-hidden"
     >
-      {/* PAGE-SPECIFIC ALERT */}
-      <PortfolioNotice />
-
       <div className="max-w-7xl Z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

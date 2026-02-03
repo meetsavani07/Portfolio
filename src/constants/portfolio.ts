@@ -1,5 +1,5 @@
 import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
-import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png"
+import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png";
 import CoffeaBrandngA from "../assets/Gallery/COFFEA Brand Elements.png";
 import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
@@ -37,7 +37,7 @@ export const projects: Project[] = [
     gallery: [CoffeaLogo, CoffeaBrandngA, CoffeaBrandngB],
     description:
       "COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.",
-    technologies: ["Figma", "Affinity"],
+    technologies: ["Figma", "Adobe Photoshop"],
     client: "CoffeA — Coffee Shop",
     service: "Branding & Visual Identity",
     introduction:
@@ -54,11 +54,13 @@ export const projects: Project[] = [
     title: "Street Feast Food truck",
     category: "Print Design",
     image: StreetFeastfoodtruck,
-    technologies: [""],
-    description: "",
+    technologies: ["Canva"],
+    description:
+      "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
     client: "",
     service: "",
-    introduction: "",
+    introduction:
+      "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
   },
   {
     id: "Snip-Hair-hair-salon",

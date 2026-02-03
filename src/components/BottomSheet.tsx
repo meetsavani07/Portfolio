@@ -255,7 +255,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   )}
 
                   {/* Section 3 - Image Left, Text Right */}
-                  {project.problem && (
+                  {project.solution && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -280,7 +280,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           <span className="text-gray-500 shrink-0 ml-2">•</span>
                         </h3>
                         <p className="text-gray-400 text-sm font-semibold leading-relaxed">
-                          {project.problem}
+                          {project.solution}
                         </p>
                       </div>
                     </motion.div>
