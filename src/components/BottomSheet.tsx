@@ -4,11 +4,11 @@ import {
   AnimatePresence,
   type PanInfo,
   useDragControls,
-} from "framer-motion";
-import { useState, useEffect } from "react";
-import { X } from "lucide-react";
-import type { Project } from "../constants/portfolio";
-import defaultImage from "../assets/Gallery/none.png";
+} from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import type { Project } from '../constants/portfolio';
+import defaultImage from '../assets/Gallery/none.png';
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -28,28 +28,30 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const dragControls = useDragControls();
 
+  const galleryImages = project?.gallery || (Array.isArray(project?.image) ? project.image : [project?.image || defaultImage]);
+
   useEffect(() => {
     const checkScreenSize = () => {
       setIsDesktop(window.innerWidth >= 1024);
     };
 
     checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    window.addEventListener('resize', checkScreenSize);
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
 
     return () => {
-      window.removeEventListener("resize", checkScreenSize);
-      document.body.style.overflow = "unset";
+      window.removeEventListener('resize', checkScreenSize);
+      document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isOpen) handleClose();
+      if (event.key === 'Escape' && isOpen) handleClose();
     };
 
-    if (isOpen) document.addEventListener("keydown", handleEscKey);
-    return () => document.removeEventListener("keydown", handleEscKey);
+    if (isOpen) document.addEventListener('keydown', handleEscKey);
+    return () => document.removeEventListener('keydown', handleEscKey);
   }, [isOpen]);
 
   const handleClose = () => {
@@ -62,7 +64,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDrag = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(true);
     setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.1);
@@ -70,7 +72,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDragEnd = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(false);
 
@@ -101,21 +103,21 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           {/* Container */}
           <div className="fixed inset-0 z-50 flex items-end px-4 sm:px-8">
             <motion.div
-              drag={isDesktop ? false : "y"}
+              drag={isDesktop ? false : 'y'}
               dragControls={dragControls}
               dragListener={false}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: isDesktop ? 0 : "100%", opacity: 0 }}
+              initial={{ y: isDesktop ? 0 : '100%', opacity: 0 }}
               animate={{
-                y: isClosing ? "100%" : isDragging ? Math.max(0, dragY) : 0,
+                y: isClosing ? '100%' : isDragging ? Math.max(0, dragY) : 0,
                 opacity: 1,
                 scale: isClosing ? 0.96 : 1,
               }}
-              exit={{ y: "100%", opacity: 0, scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 200, damping: 25 }}
+              exit={{ y: '100%', opacity: 0, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 25 }}
               className={`w-full ${
-                isDesktop ? "max-w-300 max-h-[85vh] mx-auto" : "max-h-[90vh]"
+                isDesktop ? 'max-w-300 max-h-[85vh] mx-auto' : 'max-h-[90vh]'
               } bg-[#0A0A0A] rounded-t-3xl shadow-inner shadow-white/20 overflow-hidden`}
             >
               {/* Drag Handle + Close */}
@@ -137,7 +139,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               {/* Scroll Content */}
               <div
                 className={`overflow-y-auto ${
-                  isDesktop ? "max-h-[85vh]" : "max-h-[calc(90vh-60px)]"
+                  isDesktop ? 'max-h-[85vh]' : 'max-h-[calc(90vh-60px)]'
                 }`}
               >
                 {/* Header Section */}
@@ -171,7 +173,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           Tools
                         </span>
                         <p className="text-gray-300">
-                          {project.technologies.slice(0, 2).join(", ")}
+                          {project.technologies.slice(0, 2).join(', ')}
                         </p>
                       </div>
                       <div>
@@ -193,7 +195,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
                 {/* Content Sections - Alternating Layout */}
                 <div className="px-6 sm:px-8 py-8 space-y-12">
-                  {/* Section 1 - Image Left, Text Right */}
+                  {/* Image 1 - Left, Introduction/Text - Right */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -202,10 +204,8 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   >
                     <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                       <img
-                        src={
-                          project.gallery?.[0] || project.image || defaultImage
-                        }
-                        alt={project.title}
+                        src={galleryImages[0] || defaultImage}
+                        alt={`${project.title} - 1`}
                         className="w-full object-cover"
                       />
                     </div>
@@ -216,46 +216,41 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         <span className="text-gray-500 shrink-0 ml-2">•</span>
                       </h3>
                       <p className="text-gray-400 text-sm font-semibold leading-relaxed">
-                        {project.introduction} {/* introduction*/}
+                        {project.introduction}
                       </p>
                     </div>
                   </motion.div>
 
-                  {/* Section 2 - Text Left, Image Right */}
-                  {project.introduction && (
+                  {/* Image 2 - Right, Text - Left */}
+                  {galleryImages.length > 1 && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.4 }}
                       className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start"
                     >
-                      <div className="flex flex-col justify-center md:order-1">
-                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-3 w-fit inline-flex text-center rounded-3xl">
+                      <div className="flex flex-col justify-center md:order-2">
+                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-2.5 w-fit text-center rounded-3xl">
                           <span className="text-gray-500 shrink-0 mr-2">•</span>
                           Problem
                           <span className="text-gray-500 shrink-0 ml-2">•</span>
                         </h3>
-
                         <p className="text-gray-400 text-sm font-semibold leading-relaxed">
                           {project.problem}
                         </p>
                       </div>
-                      <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg md:order-1">
+                      <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg md:order-3">
                         <img
-                          src={
-                            project.gallery?.[1] ||
-                            project.image ||
-                            defaultImage
-                          }
-                          alt="Problem visualization"
+                          src={galleryImages[1]}
+                          alt={`${project.title} - 2`}
                           className="w-full object-cover"
                         />
                       </div>
                     </motion.div>
                   )}
 
-                  {/* Section 3 - Image Left, Text Right */}
-                  {project.solution && (
+                  {/* Image 3 - Left */}
+                  {galleryImages.length > 2 && (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -264,17 +259,13 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     >
                       <div className="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                         <img
-                          src={
-                            project.gallery?.[2] ||
-                            project.image ||
-                            defaultImage
-                          }
-                          alt="Solution visualization"
+                          src={galleryImages[2]}
+                          alt={`${project.title} - 3`}
                           className="w-full object-cover"
                         />
                       </div>
-                      <div className="flex flex-col justify-center">
-                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-3 w-fit inline-flex text-center rounded-3xl">
+                      <div className="flex flex-col justify-center md:order-2">
+                        <h3 className="text-lg font-bold mb-4 bg-[#0A0A0A] shadow-inner shadow-white/20 p-2.5 w-fit text-center rounded-3xl">
                           <span className="text-gray-500 shrink-0 mr-2">•</span>
                           Solution
                           <span className="text-gray-500 shrink-0 ml-2">•</span>

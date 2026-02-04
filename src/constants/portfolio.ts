@@ -23,7 +23,7 @@ export interface Project {
   description: string;
   client: string;
   service: string;
-  introduction: string;
+  introduction?: string;
   problem?: string[];
   solution?: string;
 }
