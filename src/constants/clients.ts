@@ -10,9 +10,9 @@ export interface ClientReview {
 export const clients: ClientReview[] = [
   {
     id: "client-1",
-    name: "Sarah Johnson",
-    company: "TechVision Inc.",
-    review: "Meet delivered exceptional design work that exceeded our expectations. The attention to detail and creative approach transformed our brand vision into reality.",
+    name: "Street Feast",
+    company: "Street Feast Team",
+    review: "The poster design perfectly captured the fun and bold personality of Street Feast. The illustration style, colors, and layout made the announcement stand out on social media, and all the event details were clear and easy to read. We received great engagement and positive feedback after posting it.",
     rating: 5,
   },
   {

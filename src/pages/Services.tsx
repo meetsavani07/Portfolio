@@ -18,15 +18,15 @@ import {
   SplinePointer,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/COFFEA Branding Benner.png";
-import image2 from "../assets/Gallery/Beauty-Makeup.jpg";
-import image3 from "../assets/Gallery/Beauty-Makeup-1.jpg";
-import image4 from "../assets/Gallery/Chair Discount.png";
-import image5 from "../assets/Gallery/Coffee Poster.jpg";
-import image6 from "../assets/Gallery/Deliciously Simple.png";
-import image7 from "../assets/Gallery/Flight Ticket Booking Services Instagram Post.png";
-import image8 from "../assets/Gallery/Reusable Cup.png";
-import image9 from "../assets/Gallery/Snip_Hair  hair salon.png";
+import image1 from "../assets/Gallery/COFFEA Branding Benner.png"; // Do Not Remove This Image, It is used in Services Page
+import image2 from "../assets/Gallery/Chair Discount.png";
+import image3 from "../assets/Gallery/Coffee Poster.jpg";
+import image4 from "../assets/Gallery/Deliciously Simple.png";
+import image5 from "../assets/Gallery/Luminous Skincare Product on Moss.png";
+import image6 from "../assets/Gallery/Reusable Cup.png";
+import image7 from "../assets/Gallery/Snip_Hair salon.png";
+import image8 from "../assets/Gallery/Street Feast food truck.png";
+import image9 from "../assets/Gallery/Timeless Style.png";
 
 const Services = () => {
   const services = [
