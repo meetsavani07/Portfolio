@@ -182,6 +182,12 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         </span>
                         <p className="text-gray-300">{project.client}</p>
                       </div>
+                      <div>
+                        <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                          Date
+                        </span>
+                        <p className="text-gray-300">{project.datetime}</p>
+                      </div>
                     </div>
                   </div>
 
