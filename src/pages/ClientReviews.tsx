@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { clients, getClientStats } from "../constants/clients";
 import { Star } from "lucide-react";
 import { projects } from "../constants/portfolio";
-import PortfolioNotice from "../components/PortfolioAlert";
+// import PortfolioNotice from "../components/PortfolioAlert";
 
 const ClientReviews: React.FC = () => {
   const clientStats = getClientStats();
@@ -17,7 +17,7 @@ const ClientReviews: React.FC = () => {
       className="pt-10 relative overflow-hidden"
     >
       {/* PAGE-SPECIFIC ALERT */}
-      <PortfolioNotice />
+      {/* <PortfolioNotice /> */}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
         {/* Header */}

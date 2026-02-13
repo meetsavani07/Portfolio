@@ -5,7 +5,7 @@ import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png"
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import SnipHair from "../assets/Gallery/Snip_Hair salon.png";
 import Drapora from "../assets/Gallery/Drapora.jpg";
-import AceAutomation from "../assets/Gallery/Ace Automation.png";
+import AceHealthcare from "../assets/Gallery/Ace-Healthcare-Home.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
@@ -83,45 +83,14 @@ export const projects: Project[] = [
     solution: "",
   },
   {
-    id: "Drapora",
-    title: "Drapora",
-    category: "UI/UX Design",
-    client: "Drapora",
-    service: "UI/UX Design",
-    datetime: "",
-    image: Drapora,
-    gallery: [],
-    technologies: ["Figma"],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
-  {
-    id: "Ace Automation",
-    title: "Ace Automation",
-    category: "UI/UX Design",
+    id: "Luminous-Skincare-Product-on-Moss",
+    title: "Luminous Skincare",
+    category: "Social Media Design",
     client: "",
     service: "",
     datetime: "",
-    image: AceAutomation,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
-  {
-    id: "MEDICARE",
-    title: "MEDICARE",
-    category: "UI/UX Design",
-    client: "",
-    service: "",
-    datetime: "",
-    image: MEDICARE,
-    gallery: [],
-    technologies: [""],
+    image: LuminousSkincare,
+    technologies: [],
     description: "",
     introduction: "",
     problem: [],
@@ -142,6 +111,52 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
+  {
+    id: "Ace Automation",
+    title: "Ace Automation",
+    category: "UI/UX Design",
+    client: "",
+    service: "",
+    datetime: "",
+    image: AceHealthcare,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+  {
+    id: "Drapora",
+    title: "Drapora",
+    category: "UI/UX Design",
+    client: "Drapora",
+    service: "UI/UX Design",
+    datetime: "",
+    image: Drapora, 
+    technologies: ["Figma"],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+  
+  {
+    id: "MEDICARE",
+    title: "MEDICARE",
+    category: "UI/UX Design",
+    client: "",
+    service: "",
+    datetime: "",
+    image: MEDICARE,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+  
 
   {
     id: "Gleamy",
@@ -158,21 +173,7 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-  {
-    id: "Luminous-Skincare-Product-on-Moss",
-    title: "Luminous Skincare",
-    category: "Social Media Design",
-    client: "",
-    service: "",
-    datetime: "",
-    image: LuminousSkincare,
-    gallery: [],
-    technologies: [],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
+  
 ];
 
 // Helper functions to get project statistics
