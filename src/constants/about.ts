@@ -7,6 +7,7 @@ export const skills = [
   "Affinity",
   "Framer",
   "Figma",
+  "Wix Studio",
 ];
 
 export const experience = [
