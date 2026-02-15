@@ -3,16 +3,17 @@ import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png";
 import CoffeaBrandngA from "../assets/Gallery/COFFEA Brand Elements.png";
 import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
+import TableLight from "../assets/Gallery/Table Light.png";
 import SnipHair from "../assets/Gallery/Snip_Hair salon.png";
 import Drapora from "../assets/Gallery/Drapora.jpg";
-import AceHealthcare from "../assets/Gallery/Ace-Healthcare-Home.png";
+import AceAutomation from "../assets/Gallery/Ace Automation.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
 import LuminousSkincare from "../assets/Gallery/Luminous Skincare Product on Moss.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
 // import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
-// import none from '../assets/Gallery/none.png';
+import none from "../assets/Gallery/none.png";
 
 export interface Project {
   id: string;
@@ -67,6 +68,20 @@ export const projects: Project[] = [
       "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
   },
   {
+    id: "none",
+    title: "none",
+    category: "none",
+    client: "none",
+    service: "none",
+    datetime: "",
+    image: TableLight,
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+  {
     id: "Snip-Hair-salon",
     title: "Snip Hair salon",
     category: "Social Media Design",
@@ -91,8 +106,10 @@ export const projects: Project[] = [
     datetime: "",
     image: LuminousSkincare,
     technologies: ["ChatGPT", "Canva"],
-    description: "Applis Sandaliz is a sustainable skincare brand committed to pure, plant-based formulations. This project presents a premium promotional design that emphasizes natural ingredients and eco-conscious beauty through warm tones and organic visual elements.",
-    introduction: "Applis Sandaliz is a natural skincare product crafted with plant-based ingredients including Aloe Vera, Chamomile, and Jojoba. The objective of this project was to create a visually refined promotional design that communicates purity, sustainability, and luxury. Using earthy tones, botanical imagery, and a minimal composition, the design highlights the brand’s commitment to nourishing skin while respecting the planet, creating a calm and trustworthy aesthetic.",
+    description:
+      "Applis Sandaliz is a sustainable skincare brand committed to pure, plant-based formulations. This project presents a premium promotional design that emphasizes natural ingredients and eco-conscious beauty through warm tones and organic visual elements.",
+    introduction:
+      "Applis Sandaliz is a natural skincare product crafted with plant-based ingredients including Aloe Vera, Chamomile, and Jojoba. The objective of this project was to create a visually refined promotional design that communicates purity, sustainability, and luxury. Using earthy tones, botanical imagery, and a minimal composition, the design highlights the brand’s commitment to nourishing skin while respecting the planet, creating a calm and trustworthy aesthetic.",
     problem: [],
     solution: "",
   },
@@ -105,8 +122,10 @@ export const projects: Project[] = [
     datetime: "",
     image: PitchDeckDesign,
     technologies: ["Figma"],
-    description: "Graph Studio is a creative photographic studio focused on delivering high-quality visual storytelling. This project presents a modern and professional presentation designed to showcase the studio’s services, portfolio, and artistic expertise.",
-    introduction: "The presentation for Graph Studio was designed to reflect creativity, professionalism, and strong visual identity. Using a clean layout, bold typography, and high-impact imagery, the design highlights the studio’s photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility",
+    description:
+      "Graph Studio is a creative photographic studio focused on delivering high-quality visual storytelling. This project presents a modern and professional presentation designed to showcase the studio’s services, portfolio, and artistic expertise.",
+    introduction:
+      "The presentation for Graph Studio was designed to reflect creativity, professionalism, and strong visual identity. Using a clean layout, bold typography, and high-impact imagery, the design highlights the studio’s photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility",
     problem: [],
     solution: "",
   },
@@ -117,7 +136,7 @@ export const projects: Project[] = [
     client: "",
     service: "",
     datetime: "",
-    image: AceHealthcare,
+    image: AceAutomation,
     gallery: [],
     technologies: [""],
     description: "",
@@ -132,14 +151,14 @@ export const projects: Project[] = [
     client: "Drapora",
     service: "UI/UX Design",
     datetime: "",
-    image: Drapora, 
+    image: Drapora,
     technologies: ["Figma"],
     description: "",
     introduction: "",
     problem: [],
     solution: "",
   },
-  
+
   {
     id: "MEDICARE",
     title: "MEDICARE",
@@ -155,7 +174,6 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-  
 
   {
     id: "Gleamy",
@@ -172,7 +190,21 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-  
+  {
+    id: "none",
+    title: "none",
+    category: "none",
+    client: "none",
+    service: "none",
+    datetime: "",
+    image: none,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
 ];
 
 // Helper functions to get project statistics
