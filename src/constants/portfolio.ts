@@ -27,6 +27,7 @@ export interface Project {
   technologies: string[];
   description: string;
   introduction?: string;
+  introduction2?: string;
   problem?: string[];
   solution?: string;
 }
@@ -78,6 +79,7 @@ export const projects: Project[] = [
     technologies: ["ChatGPT", "Canva"],
     description: "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
     introduction: "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
+    introduction2: "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
     problem: [],
     solution: "",
   },

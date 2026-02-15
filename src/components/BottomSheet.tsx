@@ -224,6 +224,9 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       <p className="text-gray-400 text-sm font-semibold leading-relaxed">
                         {project.introduction}
                       </p>
+                      <p className="text-gray-400 text-sm font-semibold leading-relaxed mt-4">
+                        {project.introduction2}
+                      </p>
                     </div>
                   </motion.div>
 
