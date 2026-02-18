@@ -10,9 +10,8 @@ import AceAutomation from "../assets/Gallery/Ace Automation.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
-import ApplisSandaliz from "../assets/Gallery/Luminous Skincare Product on Moss.png";
+import ApplisSandaliz from "../assets/Gallery/Applis Sandaliz.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
-// import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
 // import none from "../assets/Gallery/none.png";
 
 export interface Project {

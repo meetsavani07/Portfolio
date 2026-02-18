@@ -18,15 +18,16 @@ import {
   SplinePointer,
   Zap,
 } from "lucide-react";
-import image1 from "../assets/Gallery/COFFEA Branding Benner.png"; // Do Not Remove This Image, It is used in Services Page
-import image2 from "../assets/Gallery/Chair Discount.png";
-import image3 from "../assets/Gallery/Coffee Poster.jpg";
-import image4 from "../assets/Gallery/Deliciously Simple.png";
-import image5 from "../assets/Gallery/Luminous Skincare Product on Moss.png";
+import image1 from "../assets/Gallery/COFFEA Branding Benner.png";
+import image2 from "../assets/Gallery/Street Feast food truck.png";
+import image3 from "../assets/Gallery/Table Light.png";
+import image4 from "../assets/Gallery/Snip_Hair salon.png";
+import image5 from "../assets/Gallery/Applis Sandaliz.png";
 import image6 from "../assets/Gallery/Reusable Cup.png";
-import image7 from "../assets/Gallery/Snip_Hair salon.png";
-import image8 from "../assets/Gallery/Street Feast food truck.png";
+import image7 from "../assets/Gallery/Deliciously Simple.png";
+import image8 from "../assets/Gallery/Chair Discount.png";
 import image9 from "../assets/Gallery/Timeless Style.png";
+import image10 from "../assets/Gallery/Coffee Poster.jpg";
 
 const Services = () => {
   const services = [
@@ -199,6 +200,7 @@ const Services = () => {
                     <img src={image7} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
                     <img src={image8} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
                     <img src={image9} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
+                    <img src={image10} className="h-50 mx-2 sm:mx-4 rounded-lg"/>,
                   ]}
                 </Marquee>
               </div>
