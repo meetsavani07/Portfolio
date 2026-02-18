@@ -10,10 +10,10 @@ import AceAutomation from "../assets/Gallery/Ace Automation.png";
 import MEDICARE from "../assets/Gallery/Medicare.png";
 import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
 import Gleamy from "../assets/Gallery/Gleamy.png";
-import LuminousSkincare from "../assets/Gallery/Luminous Skincare Product on Moss.png";
+import ApplisSandaliz from "../assets/Gallery/Luminous Skincare Product on Moss.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
 // import BeautyMakeupA from "../assets/Gallery/Beauty-Makeup-1.jpg";
-import none from "../assets/Gallery/none.png";
+// import none from "../assets/Gallery/none.png";
 
 export interface Project {
   id: string;
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   {
     id: "TableLight",
     title: "Table Light",
-    category: "",
+    category: "Social Media Design",
     client: "Table Light",
     service: "none",
     datetime: "",
@@ -80,8 +80,6 @@ export const projects: Project[] = [
     description: "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
     introduction: "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
     introduction2: "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
-    problem: [],
-    solution: "",
   },
   {
     id: "Snip-Hair-salon",
@@ -100,13 +98,13 @@ export const projects: Project[] = [
     solution: "",
   },
   {
-    id: "Luminous-Skincare-Product-on-Moss",
-    title: "Luminous Skincare",
+    id: "Applis-Sandaliz",
+    title: "Applis Sandaliz",
     category: "Social Media Design",
     client: "Applis Sandaliz",
     service: "Social Media Design",
     datetime: "",
-    image: LuminousSkincare,
+    image: ApplisSandaliz,
     technologies: ["ChatGPT", "Canva"],
     description:
       "Applis Sandaliz is a sustainable skincare brand committed to pure, plant-based formulations. This project presents a premium promotional design that emphasizes natural ingredients and eco-conscious beauty through warm tones and organic visual elements.",
@@ -192,21 +190,21 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-  {
-    id: "none",
-    title: "none",
-    category: "none",
-    client: "none",
-    service: "none",
-    datetime: "",
-    image: none,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
+  // {
+  //   id: "none",
+  //   title: "none",
+  //   category: "none",
+  //   client: "none",
+  //   service: "none",
+  //   datetime: "",
+  //   image: none,
+  //   gallery: [],
+  //   technologies: [""],
+  //   description: "",
+  //   introduction: "",
+  //   problem: [],
+  //   solution: "",
+  // },
 ];
 
 // Helper functions to get project statistics
