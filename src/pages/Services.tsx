@@ -18,7 +18,7 @@ import {
   SplinePointer,
   Zap,
 } from 'lucide-react';
-import image1 from '../assets/Gallery/none.png';
+import image1 from '../assets/Gallery/COFFEA Branding Benner.png';
 import image2 from '../assets/Gallery/none.png';
 import image3 from '../assets/Gallery/none.png';
 import image4 from '../assets/Gallery/none.png';
@@ -77,13 +77,13 @@ const Services = () => {
       id="services"
       className="min-h-screen pt-10 relative overflow-hidden"
     >
-      <div className="w-full max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* ================= HEADER ================= */}
         <motion.section
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="mb-12 sm:mb-16 lg:mb-20"
+          className="mb-20"
         >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -91,11 +91,13 @@ const Services = () => {
             transition={{ delay: 0.1, duration: 0.6 }}
             className="relative"
           >
-            <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-3 sm:mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
               Services &{' '}
-              <span className="text-gray-400 font-tinos">Expertise</span>
+              <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
+                Expertise
+              </span>
             </h2>
-            <p className="text-gray-500 text-xs xs:text-sm sm:text-base lg:text-lg text-center font-merriweather max-w-2xl mx-auto px-2">
+            <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
               I craft beautiful, functional designs and solutions that bridge
               creativity and technology. Each service is tailored to bring your
               vision to life with precision and passion.
@@ -104,33 +106,33 @@ const Services = () => {
         </motion.section>
 
         {/* ================= SERVICES GRID ================= */}
-        <div className="relative mb-12 sm:mb-16 lg:mb-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 lg:grid-rows-3 gap-3 xs:gap-4 sm:gap-5 lg:gap-6">
+        <div className="relative mb-16">
+          <div className="grid sm:grid-cols-6 sm:grid-rows-3 gap-4 lg:gap-6 min-h-150">
             {/* Service 1 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-1 sm:col-span-2 lg:col-span-3 lg:row-span-2"
+              className="col-span-3 row-span-2 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
-                <div className="flex flex-col gap-4 sm:gap-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[0].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[0].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[0].description}
                   </p>
                 </div>
                 <img
                   src={image1}
                   alt="Website Design"
-                  className="mt-4 sm:mt-6 rounded-lg sm:rounded-2xl w-full max-w-full shadow-lg"
+                  className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto shadow-lg"
                 />
               </div>
             </motion.div>
@@ -140,19 +142,19 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-1 sm:col-span-2 lg:col-span-3"
+              className="col-span-3 row-span-0 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 h-full">
-                <div className="flex flex-col gap-4 sm:gap-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25 shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
                       {services[1].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[1].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[1].description}
                   </p>
                 </div>
@@ -164,69 +166,62 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-1 sm:col-span-2 lg:col-span-3 lg:row-span-2"
+              className="col-span-3 row-span-2 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-white/10 h-full overflow-hidden">
-                <div className="flex flex-col gap-4 sm:gap-6 mb-4 sm:mb-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[2].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[2].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[2].description}
                   </p>
                 </div>
 
                 <Marquee
-                  className="mt-4 sm:mt-6"
+                  className="absolute bottom-4 left-0 w-full mt-10 "
+                  // speed={50}
                   gradient={true}
-                  gradientWidth={40}
+                  gradientWidth={70}
                   gradientColor="#0A0A0A"
                 >
                   {[
                     <img
-                      key="img2"
                       src={image2}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img3"
                       src={image3}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img4"
                       src={image4}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img5"
                       src={image5}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img6"
                       src={image6}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img7"
                       src={image7}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img8"
                       src={image8}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                     <img
-                      key="img9"
                       src={image9}
-                      className="h-32 xs:h-40 sm:h-48 mx-1 xs:mx-2 sm:mx-3 rounded-lg"
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                   ]}
                 </Marquee>
@@ -238,19 +233,19 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-1 sm:col-span-1 lg:col-span-3"
+              className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-white/10 h-full">
-                <div className="flex flex-col gap-4 sm:gap-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[3].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[3].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[3].description}
                   </p>
                 </div>
@@ -262,19 +257,19 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-1 sm:col-span-1 lg:col-span-3"
+              className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-white/10 h-full">
-                <div className="flex flex-col gap-4 sm:gap-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[4].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[4].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[4].description}
                   </p>
                 </div>
@@ -286,19 +281,19 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-1 sm:col-span-2 lg:col-span-3"
+              className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 border border-white/10 h-full">
-                <div className="flex flex-col gap-4 sm:gap-6">
-                  <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center shrink-0">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
                       {services[5].icon}
                     </div>
-                    <h3 className="text-base xs:text-lg sm:text-xl lg:text-2xl font-bold text-[#E1E1E1] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#E1E1E1]">
                       {services[5].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs xs:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
                     {services[5].description}
                   </p>
                 </div>
@@ -307,9 +302,9 @@ const Services = () => {
           </div>
         </div>
         {/* ================= MARQUEE ================= */}
-        <div className="relative overflow-hidden mb-6 sm:mb-8">
-          <div className="absolute left-0 top-0 bottom-0 w-8 xs:w-12 sm:w-24 lg:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 xs:w-12 sm:w-24 lg:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
+        <div className="relative overflow-hidden">
+          <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee>
             {[
               { name: 'Brand Identity Design', icon: Fingerprint },
@@ -323,10 +318,10 @@ const Services = () => {
             ].map((item, index) => (
               <div
                 key={index}
-                className="mx-2 xs:mx-3 sm:mx-4 flex items-center gap-2 xs:gap-2.5 sm:gap-3 px-4 xs:px-5 sm:px-6 py-2 sm:py-3 lg:py-4 rounded-xl sm:rounded-2xl shadow-inner transition-colors whitespace-nowrap text-xs xs:text-sm sm:text-base"
+                className="mx-4 flex items-center gap-3 px-6 py-4 rounded-2xl shadow-inner transition-colors whitespace-nowrap"
               >
-                <item.icon size={16} className="text-white/80 shrink-0 hidden xs:block" />
-                <span className="font-medium text-gray-300">
+                <item.icon size={18} className="text-white/80" />
+                <span className="text-sm font-medium text-gray-300">
                   {item.name}
                 </span>
               </div>
@@ -334,8 +329,8 @@ const Services = () => {
           </Marquee>
         </div>
         <div className="relative overflow-hidden">
-          <div className="absolute left-0 top-0 bottom-0 w-8 xs:w-12 sm:w-24 lg:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 xs:w-12 sm:w-24 lg:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-r from-black via-black to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee direction="right">
             {[
               { name: 'Website Design', icon: Layout },
@@ -351,10 +346,10 @@ const Services = () => {
             ].map((item, index) => (
               <div
                 key={index}
-                className="mx-2 xs:mx-3 sm:mx-4 flex items-center gap-2 xs:gap-2.5 sm:gap-3 px-4 xs:px-5 sm:px-6 py-2 sm:py-3 lg:py-4 rounded-xl sm:rounded-2xl shadow-inner transition-colors whitespace-nowrap text-xs xs:text-sm sm:text-base"
+                className="mx-4 flex items-center gap-3 px-6 py-4 rounded-2xl shadow-inner transition-colors whitespace-nowrap"
               >
-                <item.icon size={16} className="text-white/80 shrink-0 hidden xs:block" />
-                <span className="font-medium text-gray-300">
+                <item.icon size={18} className="text-white/80" />
+                <span className="text-sm font-medium text-gray-300">
                   {item.name}
                 </span>
               </div>
