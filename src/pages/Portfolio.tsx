@@ -17,6 +17,7 @@ const Portfolio = () => {
     "Logos",
     "UI/UX Design",
     "Social Media Design",
+    "Promotional Design",
     "Pitch Deck Design",
   ];
 
