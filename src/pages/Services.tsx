@@ -115,7 +115,7 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-2 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
@@ -125,7 +125,7 @@ const Services = () => {
                       {services[0].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs font-bold sm:text-sm leading-relaxed text-justify">
                     {services[0].description}
                   </p>
                 </div>
@@ -144,7 +144,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-0 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shadow-inner shadow-slate-50 opacity-25">
@@ -168,7 +168,7 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-2 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
@@ -235,7 +235,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
@@ -259,7 +259,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
@@ -283,7 +283,7 @@ const Services = () => {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="col-span-3 row-span-1 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-8 border border-white/10 h-full">
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 text-[#ffffff] bg-white/10 shadow-inner shadow-slate-50 opacity-25 rounded-full flex items-center justify-center">
