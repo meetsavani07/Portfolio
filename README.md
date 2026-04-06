@@ -64,7 +64,9 @@ To test the website, follow these steps:
 3. Test the website manually by opening it in a web browser and navigating through the different pages and features.
 
 ## 📸 Screenshots
-<img width="1920" height="1080" alt="Meet-Savani" src="https://github.com/user-attachments/assets/83783f59-ad6d-40c5-b556-a48efbeeeacb" />
+![home](https://github.com/user-attachments/assets/2d3f1479-b4ff-47de-8603-1bf2367bd87d)
+
+
 
 
 ## 📦 API Reference
