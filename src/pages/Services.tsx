@@ -154,7 +154,7 @@ const Services = () => {
                       {services[1].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
                     {services[1].description}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ const Services = () => {
                       {services[2].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
                     {services[2].description}
                   </p>
                 </div>
@@ -245,7 +245,7 @@ const Services = () => {
                       {services[3].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
                     {services[3].description}
                   </p>
                 </div>
@@ -269,7 +269,7 @@ const Services = () => {
                       {services[4].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
                     {services[4].description}
                   </p>
                 </div>
@@ -293,7 +293,7 @@ const Services = () => {
                       {services[5].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
                     {services[5].description}
                   </p>
                 </div>
