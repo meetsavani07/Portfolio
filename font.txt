@@ -13,3 +13,41 @@
 #111111   | 
 #000000   | 
 
+Design a modern, high-conversion portfolio homepage hero section for a graphic designer.
+
+Style:
+- Minimal, dark theme with high contrast
+- Clean, sharp UI (no heavy blur or excessive glow)
+- Focus on clarity and hierarchy
+
+Layout:
+- Left side: strong headline, short positioning statement, single primary CTA
+- Right side: one clean card or visual (not multiple competing cards)
+- Remove clutter and reduce visual noise
+
+Typography:
+- Bold, large headline (clear hierarchy)
+- Simple, readable paragraph text with high contrast
+- Limit to 2 font weights
+
+Color:
+- Primary: White / Off-white
+- Background: Deep black or dark gray
+- Accent: One highlight color (subtle, not overused)
+
+Components:
+- One dominant CTA button (high contrast)
+- Secondary CTA minimal or removed
+- Stats simplified or moved below fold
+
+Design Goals:
+- Clear value proposition in first 3 seconds
+- Strong visual hierarchy
+- Premium but not overdesigned
+- Focus on conversion (client contact)
+
+Avoid:
+- Overuse of blur backgrounds
+- Too many floating cards
+- Low contrast text
+- Generic portfolio look
