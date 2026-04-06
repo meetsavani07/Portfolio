@@ -36,3 +36,7 @@
 4. Problem
 5. Solution
 6. Client Review
+
+
+*** pencil MCP Server Code for VS Code ***
+{"name":"pencil","transport":"stdio","command":"c:\\Users\\Meet\\.vscode\\extensions\\highagency.pencildev-0.6.36\\out\\mcp-server-windows-x64.exe","args":["--app","visual_studio_code"],"env":{}}
