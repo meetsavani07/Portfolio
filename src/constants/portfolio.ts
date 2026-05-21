@@ -2,7 +2,7 @@ import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png";
 import CoffeaBrandngA from "../assets/Gallery/COFFEA Brand Elements.png";
 import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
-import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
+// import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
 import TableLight from "../assets/Gallery/Table Light.png";
 import SnipHair from "../assets/Gallery/Snip_Hair salon.png";
 import Drapora from "../assets/Gallery/Drapora.jpg";
@@ -53,20 +53,20 @@ export const projects: Project[] = [
     solution:
       "By utilizing a warm color palette inspired by coffee tones, elegant serif typography, and intricate ornamental details, we created a cohesive visual identity that communicated craftsmanship and tradition. The brand system was designed to be versatile, ensuring consistency across various touchpoints such as packaging, signage, and digital media, ultimately establishing COFFEA as a premium coffee brand.",
   },
-  {
-    id: "Street-Feast-food-truck",
-    title: "Street Feast Food truck",
-    category: "Promotional Design",
-    client: "Street Feast",
-    service: "Promotional Design",
-    datetime: "2024-09-06",
-    image: StreetFeastfoodtruck,
-    technologies: ["Canva"],
-    description:
-      "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
-    introduction:
-      "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
-  },
+  // {
+  //   id: "Street-Feast-food-truck",
+  //   title: "Street Feast Food truck",
+  //   category: "Promotional Design",
+  //   client: "Street Feast",
+  //   service: "Promotional Design",
+  //   datetime: "2024-09-06",
+  //   image: StreetFeastfoodtruck,
+  //   technologies: ["Canva"],
+  //   description:
+  //     "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
+  //   introduction:
+  //     "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
+  // },
   {
     id: "TableLight",
     title: "Table Light",
