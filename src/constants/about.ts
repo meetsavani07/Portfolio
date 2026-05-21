@@ -8,5 +8,4 @@ export const skills = [
 
 export const experience = [
   { role: "Freelance Graphic Designer", company: "Independent Designer", year: "2026" },
-  { role: "Graphic Designer", company: "Telegraph Solutions", year: "2024" },
 ];
