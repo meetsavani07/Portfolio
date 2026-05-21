@@ -51,3 +51,11 @@ Avoid:
 - Too many floating cards
 - Low contrast text
 - Generic portfolio look
+
+
+
+
+git status 
+>> git add .
+>> git commit -m "update"
+>> git push

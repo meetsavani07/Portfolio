@@ -1,12 +1,8 @@
 export const skills = [
   "Branding",
-  "UX Design",
   "UI Design",
   "Product Design",
-  "Photoshop",
-  "Affinity",
-  "Framer",
-  "Figma",
+  "Prodcut AI Photo Generation",
   "Wix Studio",
 ];
 
