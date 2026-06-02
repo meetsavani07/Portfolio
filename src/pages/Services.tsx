@@ -18,13 +18,13 @@ import {
   SplinePointer,
   Zap,
 } from 'lucide-react';
-import image1 from '../assets/Gallery/COFFEA Branding Benner.png';
+import image1 from '../assets/Gallery/COFFEA/COFFEA Branding Benner.png';
 import image2 from '../assets/Gallery/Street Feast food truck.png';
-import image3 from '../assets/Gallery/Table Light.png';
+import image3 from '../assets/Gallery/TableLight/Table Light.png';
 import image4 from '../assets/Gallery/Snip_Hair salon.png';
 import image5 from '../assets/Gallery/Applis Sandaliz.png';
-import image6 from '../assets/Gallery/Coffee Poster.jpg';
-import image7 from '../assets/Gallery/Chair Discount.png';
+import image6 from '../assets/Gallery/COFFEA/Coffee Poster.jpg';
+import image7 from '../assets/Gallery/Concept Work/Chair Discount.png';
 import image8 from '../assets/Gallery/Reusable Cup.png';
 import image9 from '../assets/Gallery/ZEROWASTE.png';
 
@@ -98,9 +98,7 @@ const Services = () => {
               </span>
             </h2>
             <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
-              I craft beautiful, functional designs and solutions that bridge
-              creativity and technology. Each service is tailored to bring your
-              vision to life with precision and passion.
+             Crafting beautiful, functional designs that bridge creativity and technology. Each service tailored to bring your vision to life with precision.
             </p>
           </motion.div>
         </motion.section>

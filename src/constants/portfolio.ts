@@ -1,16 +1,21 @@
-import CoffeaBrandng from "../assets/Gallery/COFFEA Branding Benner.png";
-import CoffeaLogo from "../assets/Gallery/COFFEA Logos.png";
-import CoffeaBrandngA from "../assets/Gallery/COFFEA Brand Elements.png";
-import CoffeaBrandngB from "../assets/Gallery/COFFEA Brand Identity Palette.png";
-// import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
-import TableLight from "../assets/Gallery/Table Light.png";
+import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
+import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
+import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
+import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
+import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
+import TableLight from "../assets/Gallery/TableLight/Table Light.png";
 import SnipHair from "../assets/Gallery/Snip_Hair salon.png";
-import Drapora from "../assets/Gallery/Drapora.jpg";
-import AceAutomation from "../assets/Gallery/Ace Automation.png";
-import MEDICARE from "../assets/Gallery/Medicare.png";
-import PitchDeckDesign from "../assets/Gallery/Pitch Deck.jpeg";
-import Gleamy from "../assets/Gallery/Gleamy.png";
 import ApplisSandaliz from "../assets/Gallery/Applis Sandaliz.png";
+import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
+
+import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
+import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
+import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
+import Gleamy from "../assets/Gallery/Gleamy/Gleamy - Creative Agency Web Sections.png";
+
+// Concept Work
+import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
+import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
 // import none from "../assets/Gallery/none.png";
 
@@ -40,7 +45,7 @@ export const projects: Project[] = [
     service: "Branding & Visual Identity",
     datetime: "2023-08-15",
     image: CoffeaBrandng,
-    gallery: [CoffeaLogo, CoffeaBrandngA, CoffeaBrandngB],
+    gallery: [CoffeaLogo, CoffeaA, CoffeaB],
     technologies: ["Figma", "Adobe Photoshop"],
     description:
       "COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.",
@@ -53,20 +58,20 @@ export const projects: Project[] = [
     solution:
       "By utilizing a warm color palette inspired by coffee tones, elegant serif typography, and intricate ornamental details, we created a cohesive visual identity that communicated craftsmanship and tradition. The brand system was designed to be versatile, ensuring consistency across various touchpoints such as packaging, signage, and digital media, ultimately establishing COFFEA as a premium coffee brand.",
   },
-  // {
-  //   id: "Street-Feast-food-truck",
-  //   title: "Street Feast Food truck",
-  //   category: "Promotional Design",
-  //   client: "Street Feast",
-  //   service: "Promotional Design",
-  //   datetime: "2024-09-06",
-  //   image: StreetFeastfoodtruck,
-  //   technologies: ["Canva"],
-  //   description:
-  //     "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
-  //   introduction:
-  //     "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
-  // },
+  {
+    id: "Street-Feast-food-truck",
+    title: "Street Feast Food truck",
+    category: "Promotional Design",
+    client: "Street Feast",
+    service: "Promotional Design",
+    datetime: "2024-09-06",
+    image: StreetFeastfoodtruck,
+    technologies: ["Canva"],
+    description:
+      "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
+    introduction:
+      "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
+  },
   {
     id: "TableLight",
     title: "Table Light",
@@ -116,7 +121,7 @@ export const projects: Project[] = [
     id: "Pitch Deck Design",
     title: "Pitch Deck Design",
     category: "Pitch Deck Design",
-    client: "Graph Studio",
+    client: "Vanshi Infotech",
     service: "Pitch Deck Design",
     datetime: "",
     image: PitchDeckDesign,
@@ -132,48 +137,17 @@ export const projects: Project[] = [
     id: "Ace Automation",
     title: "Ace Automation",
     category: "UI/UX Design",
-    client: "",
-    service: "",
-    datetime: "",
-    image: AceAutomation,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
-  {
-    id: "Drapora",
-    title: "Drapora",
-    category: "UI/UX Design",
-    client: "Drapora",
+    client: "Ace Automation",
     service: "UI/UX Design",
-    datetime: "",
-    image: Drapora,
+    datetime: "13-09-2025",
+    image: AceAutomation,
+    gallery: [AceAutomation, AceAutomation2, AceAutomation3],
     technologies: ["Figma"],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
+    description: "Ace Automation is a trusted industrial automation company that delivers advanced automation solutions for manufacturing and industrial operations. The company focuses on improving productivity, efficiency, and operational performance through innovative technologies and engineering expertise.",
+    introduction: "The goal of this project was to design a modern and professional website that effectively showcases Ace Automation's services, technical capabilities, and industry experience. The website was created with a clean user interface, intuitive navigation, and responsive layouts to provide a seamless user experience across all devices.",
+    problem: ["Ace Automation needed a strong digital presence to communicate its automation solutions and expertise. The challenge was to present complex technical services in a clear and engaging way while building trust and credibility with potential clients."],
+    solution: "A modern website was designed with a structured layout, clear content hierarchy, and user-focused navigation. The design highlights the company's services, expertise, and achievements while making information easy to access. The final solution improves user engagement, strengthens brand credibility, and supports business growth through effective lead generation.",
   },
-
-  {
-    id: "MEDICARE",
-    title: "MEDICARE",
-    category: "UI/UX Design",
-    client: "",
-    service: "",
-    datetime: "",
-    image: MEDICARE,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
-
   {
     id: "Gleamy",
     title: "Gleamy",
@@ -189,6 +163,40 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
+
+  // Concept Work
+  {
+    id: "Drapora",
+    title: "Drapora",
+    category: "Concept Work",
+    client: "Drapora",
+    service: "UI/UX Design",
+    datetime: "",
+    image: Drapora,
+    technologies: ["Figma"],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+
+  {
+    id: "MEDICARE",
+    title: "MEDICARE",
+    category: "Concept Work",
+    client: "",
+    service: "",
+    datetime: "",
+    image: MEDICARE,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
+
+  
   // {
   //   id: "none",
   //   title: "none",

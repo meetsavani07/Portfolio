@@ -18,12 +18,12 @@ const Portfolio = () => {
     "Social Media Design",
     "Promotional Design",
     "Pitch Deck Design",
-    "Concept Work", 
+    "Concept Work",
   ];
 
   const filteredProjects =
     filter === "all"
-      ? projects
+      ? projects.filter((project) => project.category !== "Concept Work")
       : projects.filter((project) => project.category === filter);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,12 +55,13 @@ const Portfolio = () => {
           {/* Header */}
           <div className="relative inline-block">
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
-              Project <span className="text-gray-400 font-tinos">Gallery</span>
+              Creative <span className="text-gray-400 font-tinos">Gallery</span>
             </h2>
           </div>
           <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
-            A showcase of my recent projects and creative work. Each project
-            represents a unique challenge and innovative solution.
+            Curated collection of design work spanning branding, UI/UX, and
+            visual storytelling. Each project crafted with precision and
+            purpose.
           </p>
 
           {/* Project Menu Option */}
