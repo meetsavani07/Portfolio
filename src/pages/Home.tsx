@@ -239,7 +239,7 @@ const Home: React.FC = () => {
                   className="text-center border-x border-white/10"
                 >
                   <div className="text-2xl font-black text-white mb-1">
-                    1.5+
+                    1+
                   </div>
                   <div className="text-xs text-gray-400">Years</div>
                 </motion.div>

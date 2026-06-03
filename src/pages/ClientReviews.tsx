@@ -60,7 +60,7 @@ const ClientReviews: React.FC = () => {
             },
             {
               label: 'Experience',
-              value: '1.5+',
+              value: '1+',
               suffix: '',
               icon: Calendar,
               color: 'from-blue-500/50 to-transparent'
