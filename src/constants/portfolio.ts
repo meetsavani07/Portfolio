@@ -11,7 +11,6 @@ import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech P
 import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
 import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
 import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
-import Gleamy from "../assets/Gallery/Gleamy/Gleamy - Creative Agency Web Sections.png";
 
 // Concept Work
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
@@ -43,7 +42,7 @@ export const projects: Project[] = [
     category: "Branding",
     client: "CoffeA — Coffee Shop",
     service: "Branding & Visual Identity",
-    datetime: "2023-08-15",
+    datetime: "2025-08-15",
     image: CoffeaBrandng,
     gallery: [CoffeaLogo, CoffeaA, CoffeaB],
     technologies: ["Figma", "Adobe Photoshop"],
@@ -64,7 +63,7 @@ export const projects: Project[] = [
     category: "Promotional Design",
     client: "Street Feast",
     service: "Promotional Design",
-    datetime: "2024-09-06",
+    datetime: "2025-06-06",
     image: StreetFeastfoodtruck,
     technologies: ["Canva"],
     description:
@@ -78,7 +77,7 @@ export const projects: Project[] = [
     category: "Promotional Design",
     client: "Table Light",
     service: "Promotional Design",
-    datetime: "",
+    datetime: "2026-01-11",
     image: TableLight,
     technologies: ["ChatGPT", "Canva"],
     description: "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
@@ -91,7 +90,7 @@ export const projects: Project[] = [
     category: "Social Media Design",
     client: "Snip Hair Salon",
     service: "Social Media Design",
-    datetime: "",
+    datetime: "2025-12-25",
     image: SnipHair,
     technologies: ["Canva"],
     description:
@@ -148,21 +147,8 @@ export const projects: Project[] = [
     problem: ["Ace Automation needed a strong digital presence to communicate its automation solutions and expertise. The challenge was to present complex technical services in a clear and engaging way while building trust and credibility with potential clients."],
     solution: "A modern website was designed with a structured layout, clear content hierarchy, and user-focused navigation. The design highlights the company's services, expertise, and achievements while making information easy to access. The final solution improves user engagement, strengthens brand credibility, and supports business growth through effective lead generation.",
   },
-  {
-    id: "Gleamy",
-    title: "Gleamy",
-    category: "UI/UX Design",
-    client: "",
-    service: "",
-    datetime: "",
-    image: Gleamy,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
-  },
+  
+  
 
   // Concept Work
   {
@@ -195,8 +181,6 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-
-  
   // {
   //   id: "none",
   //   title: "none",
