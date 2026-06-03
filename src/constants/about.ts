@@ -1,14 +1,19 @@
 export const skills = [
-  "Branding",
-  "UI Design",
+  "Brand Identity Design",
+  "UI/UX Design",
   "Product Design",
-  "Wix Studio",
+  "Marketing Creative Design",
   "Pitch Deck Design",
-  "Prodcut AI Photo Generation",
+  "AI Product Visualization",
+  "Creative Direction",
 ];
 
-export const experience = [
-  { role: "Freelance Graphic Designer", company: "Independent Designer", year: "2025-2026" },
-  // { role: "Graphic Designer", company: "Graph Vision Solutions", year: "2024" },
+export const tools = [
+  "Figma",
+  "Midjourney",
+  "Adobe Photoshop",
+  "ChatGPT",
+  "Flux AI",
+  "Ideogram",
+  "Leonardo AI",
 ];
-  

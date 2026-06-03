@@ -2,7 +2,7 @@ import type React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import avatar from "../assets/avatar/Photo.png";
-import { skills, experience } from "../constants/about";
+import { skills, tools } from "../constants/about";
 import { Mail, MessageSquareText, Linkedin } from "lucide-react";
 
 const About: React.FC = () => {
@@ -173,31 +173,23 @@ const About: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
               className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A]"
             >
               <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
-                Experience
+                Tools
               </h3>
-              <div className="space-y-5">
-                {experience.map((exp, index) => (
-                  <motion.div
+              <div className="flex flex-wrap gap-3">
+                {tools.map((skill, index) => (
+                  <motion.span
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 + index * 0.08 }}
-                    className="flex items-start justify-between gap-4"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.4 + index * 0.05 }}
+                    className="px-2 sm:px-4 py-1 sm:py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
                   >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-gray-400 text-xs sm:text-sm">
-                        {exp.role}
-                      </p>
-                      <p className="font-semibold">{exp.company}</p>
-                    </div>
-                    <div className="text-gray-500 text-xs sm:text-sm whitespace-nowrap ml-4">
-                      {exp.year}
-                    </div>
-                  </motion.div>
+                    {skill}
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
