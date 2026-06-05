@@ -1,61 +1,26 @@
-*****   White   *****
-#ffffff   | 
-#f6f6f6   | 
-#ececec   | 
-#e1e1e1   | 	
-#d0d0d0   | 	
-
-
-*****   Black   *****
-#4d4d4d   | #0e0e0e
-#3c3c3c   | #121212
-#1e1e1e   | 
-#111111   | 
-#000000   | 
-
-Design a modern, high-conversion portfolio homepage hero section for a graphic designer.
-
-Style:
-- Minimal, dark theme with high contrast
-- Clean, sharp UI (no heavy blur or excessive glow)
-- Focus on clarity and hierarchy
-
-Layout:
-- Left side: strong headline, short positioning statement, single primary CTA
-- Right side: one clean card or visual (not multiple competing cards)
-- Remove clutter and reduce visual noise
-
-Typography:
-- Bold, large headline (clear hierarchy)
-- Simple, readable paragraph text with high contrast
-- Limit to 2 font weights
-
-Color:
-- Primary: White / Off-white
-- Background: Deep black or dark gray
-- Accent: One highlight color (subtle, not overused)
-
-Components:
-- One dominant CTA button (high contrast)
-- Secondary CTA minimal or removed
-- Stats simplified or moved below fold
-
-Design Goals:
-- Clear value proposition in first 3 seconds
-- Strong visual hierarchy
-- Premium but not overdesigned
-- Focus on conversion (client contact)
-
-Avoid:
-- Overuse of blur backgrounds
-- Too many floating cards
-- Low contrast text
-- Generic portfolio look
-
-
-
-
-git status 
->> git add .
->> git commit -m "update"
->> git push
+| 03 Apr 2025 | Snip Hair       | Social Media Design |
+| 18 Apr 2025 | Chair           | Promotional Design  |
+| 12 Jun 2025 | Mobile House    | Promotional Design  |
+| 09 Sep 2025 | Street Feast    | Promotional Design  |
+| 15 Oct 2025 | COFFEA          | Branding            |
+| 28 Nov 2025 | Applis Sandaliz | Promotional Design  |
+| 22 Jan 2026 | Table Light     | Promotional Design  |
+| 18 Feb 2026 | Ace Automation  | UI/UX Design        |
+| 10 Apr 2026 | Vanshi Infotech | Pitch Deck Design   |
+| 28 Apr 2026 | Graph Vision    | Web Design          |
+| 29 May 2026 | Good Fresh      | Branding            |
+{
+    id: "none",
+    title: "none",
+    category: "none",
+    client: "none",
+    service: "none",
+    datetime: "",
+    image: none,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+},

@@ -1,11 +1,14 @@
+import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
+
+
+
 import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
 import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
 import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
-import StreetFeastfoodtruck from "../assets/Gallery/Street Feast food truck.png";
+import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
 import TableLight from "../assets/Gallery/TableLight/Table Light.png";
-import SnipHair from "../assets/Gallery/Snip_Hair salon.png";
-import ApplisSandaliz from "../assets/Gallery/Applis Sandaliz.png";
+import ApplisSandaliz from "../assets/Gallery/Client/Applis Sandaliz.png";
 import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
 
 import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
@@ -16,7 +19,7 @@ import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.pn
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
 import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
-// import none from "../assets/Gallery/none.png";
+import none from "../assets/Gallery/none.png";
 
 export interface Project {
   id: string;
@@ -36,6 +39,37 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "Snip-Hair-salon",
+    title: "Snip Hair salon",
+    category: "Social Media Design",
+    client: "Snip Hair Salon",
+    service: "Social Media Design",
+    datetime: "03-04-2025",
+    image: SnipHair,
+    technologies: ["Canva"],
+    description:
+      "Snip Hair is a contemporary hair salon focused on delivering expert styling and premium beauty services. This project showcases a promotional social media poster designed to attract new clients and drive bookings through a clean, elegant visual approach.",
+    introduction:
+      "Snip Hair is a professional hair salon offering high-quality haircuts, coloring, blow-dry, and makeup extension services. The goal of this project was to design a promotional social media poster that communicates luxury and trust while highlighting a limited-time discount. Using soft neutral tones, lifestyle imagery, and structured typography, the design balances elegance with clarity, ensuring strong visual impact and clear service communication.",
+    problem: [],
+    solution: "",
+  },
+  {
+    id: "Avira Furniture",
+    title: "Avira Furniture",
+    category: "Promotional Design",
+    client: "Avira Furniture",
+    service: "Promotional Design",
+    datetime: "18-04-2025",
+    image: none,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+},
   {
     id: "CoffeA-Branding",
     title: "CoffeA Branding",
@@ -84,22 +118,7 @@ export const projects: Project[] = [
     introduction: "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
     introduction2: "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
   },
-  {
-    id: "Snip-Hair-salon",
-    title: "Snip Hair salon",
-    category: "Social Media Design",
-    client: "Snip Hair Salon",
-    service: "Social Media Design",
-    datetime: "2025-12-25",
-    image: SnipHair,
-    technologies: ["Canva"],
-    description:
-      "Snip Hair is a contemporary hair salon focused on delivering expert styling and premium beauty services. This project showcases a promotional social media poster designed to attract new clients and drive bookings through a clean, elegant visual approach.",
-    introduction:
-      "Snip Hair is a professional hair salon offering high-quality haircuts, coloring, blow-dry, and makeup extension services. The goal of this project was to design a promotional social media poster that communicates luxury and trust while highlighting a limited-time discount. Using soft neutral tones, lifestyle imagery, and structured typography, the design balances elegance with clarity, ensuring strong visual impact and clear service communication.",
-    problem: [],
-    solution: "",
-  },
+  
   {
     id: "Applis-Sandaliz",
     title: "Applis Sandaliz",

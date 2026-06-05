@@ -19,14 +19,14 @@ import {
   Zap,
 } from 'lucide-react';
 import image1 from '../assets/Gallery/COFFEA/COFFEA Branding Benner.png';
-import image2 from '../assets/Gallery/Street Feast food truck.png';
+import image2 from '../assets/Gallery/Client/Street Feast food truck.png';
 import image3 from '../assets/Gallery/TableLight/Table Light.png';
-import image4 from '../assets/Gallery/Snip_Hair salon.png';
-import image5 from '../assets/Gallery/Applis Sandaliz.png';
+import image4 from '../assets/Gallery/Client/Snip_Hair salon.png';
+import image5 from '../assets/Gallery/Client/Applis Sandaliz.png';
 import image6 from '../assets/Gallery/COFFEA/Coffee Poster.jpg';
-import image7 from '../assets/Gallery/Concept Work/Chair Discount.png';
-import image8 from '../assets/Gallery/Reusable Cup.png';
-import image9 from '../assets/Gallery/ZEROWASTE.png';
+import image7 from '../assets/Gallery/Client/Avira Furniture.png';
+import image8 from '../assets/Gallery/Client/Reusable Cup.png';
+import image9 from '../assets/Gallery/Client/Flight Ticket Booking Services Instagram Post.png';
 
 const Services = () => {
   const services = [
