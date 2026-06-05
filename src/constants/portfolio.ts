@@ -1,5 +1,6 @@
 import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
 import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
+import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
 
 import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
@@ -41,9 +42,9 @@ export const projects: Project[] = [
   {
     id: "Snip-Hair-salon",
     title: "Snip Hair salon",
-    category: "Social Media Design",
+    category: "Promotional Design",
     client: "Snip Hair Salon",
-    service: "Social Media Design",
+    service: "Promotional Design",
     datetime: "03-04-2025",
     image: SnipHair,
     technologies: ["Canva"],
@@ -51,8 +52,6 @@ export const projects: Project[] = [
       "Snip Hair is a contemporary hair salon focused on delivering expert styling and premium beauty services. This project showcases a promotional social media poster designed to attract new clients and drive bookings through a clean, elegant visual approach.",
     introduction:
       "Snip Hair is a professional hair salon offering high-quality haircuts, coloring, blow-dry, and makeup extension services. The goal of this project was to design a promotional social media poster that communicates luxury and trust while highlighting a limited-time discount. Using soft neutral tones, lifestyle imagery, and structured typography, the design balances elegance with clarity, ensuring strong visual impact and clear service communication.",
-    problem: [],
-    solution: "",
   },
   {
     id: "Avira Furniture",
@@ -62,14 +61,11 @@ export const projects: Project[] = [
     service: "Promotional Design",
     datetime: "18-04-2025",
     image: AviraFurniture,
-    gallery: [AviraFurniture],
     technologies: ["Canva"],
     description:
       "Created a premium AI-powered product visualization for Avira Furniture, showcasing a modern accent chair within a sophisticated interior setting. The design highlights the product's elegance, craftsmanship, and contemporary appeal while supporting promotional and marketing objectives.",
     introduction:
       "Avira Furniture specializes in modern and stylish furniture designed to elevate contemporary living spaces. This project focused on creating a high-quality AI product visualization that presents a featured chair in a realistic and aesthetically pleasing interior environment. The objective was to enhance the product's visual appeal, communicate its premium quality, and create engaging marketing content. The final design combines realistic rendering, clean composition, and modern styling to attract potential customers and strengthen brand perception.",
-    problem: [],
-    solution: "",
   },
   {
     id: "Mobile House",
@@ -77,14 +73,27 @@ export const projects: Project[] = [
     category: "Promotional Design",
     client: "Mobile House",
     service: "Promotional Design",
-    datetime: "",
-    image: none,
-    gallery: [],
-    technologies: [""],
-    description: "",
-    introduction: "",
-    problem: [],
-    solution: "",
+    datetime: "12-06-2025",
+    image: MobileHouse,
+    technologies: ["Canva"],
+    description:
+      "Designed a promotional marketing poster for Mobile House to advertise its smartphone exchange bonus offer. The campaign focuses on highlighting customer savings, exchange benefits, and special promotional value through a bold and attention-grabbing visual design.",
+    introduction:
+      "Mobile House introduced a smartphone exchange offer to help customers upgrade their devices while receiving extra value for their old phones. The goal of this project was to create an eye-catching promotional poster that highlights the offer's benefits and attracts potential buyers. The design emphasizes savings, exchange value, and key customer advantages through clear visual communication.",
+  },
+  {
+    id: "Street-Feast-food-truck",
+    title: "Street Feast Food truck",
+    category: "Promotional Design",
+    client: "Street Feast",
+    service: "Promotional Design",
+    datetime: "09-09-2025",
+    image: StreetFeastfoodtruck,
+    technologies: ["Canva"],
+    description:
+      "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
+    introduction:
+      "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
   },
   {
     id: "CoffeA-Branding",
@@ -92,7 +101,7 @@ export const projects: Project[] = [
     category: "Branding",
     client: "CoffeA — Coffee Shop",
     service: "Branding & Visual Identity",
-    datetime: "2025-08-15",
+    datetime: "15-10-2025",
     image: CoffeaBrandng,
     gallery: [CoffeaLogo, CoffeaA, CoffeaB],
     technologies: ["Figma", "Adobe Photoshop"],
@@ -108,43 +117,12 @@ export const projects: Project[] = [
       "By utilizing a warm color palette inspired by coffee tones, elegant serif typography, and intricate ornamental details, we created a cohesive visual identity that communicated craftsmanship and tradition. The brand system was designed to be versatile, ensuring consistency across various touchpoints such as packaging, signage, and digital media, ultimately establishing COFFEA as a premium coffee brand.",
   },
   {
-    id: "Street-Feast-food-truck",
-    title: "Street Feast Food truck",
-    category: "Promotional Design",
-    client: "Street Feast",
-    service: "Promotional Design",
-    datetime: "2025-06-06",
-    image: StreetFeastfoodtruck,
-    technologies: ["Canva"],
-    description:
-      "Street Feast is a bold street food brand known for quick, flavorful meals served from a vibrant food truck. This project focuses on creating a high-impact social media poster to announce a new opening, using bright colors, strong typography, and playful illustration to instantly grab attention and communicate essential event details clearly.",
-    introduction:
-      "Street Feast is a lively street food brand that brings fast, flavorful meals directly to the streets through a visually distinctive food truck. The objective of this project was to design a promotional social media poster for a new opening event that would immediately stand out in crowded digital feeds. By using a bold green and yellow color palette, strong typography, and a playful food-truck illustration, the design creates instant visual impact while clearly presenting the event date, time, and location. The result is an engaging, mobile-friendly poster that reflects the energetic spirit of street food culture and encourages audience turnout.",
-  },
-  {
-    id: "TableLight",
-    title: "Table Light",
-    category: "Promotional Design",
-    client: "Table Light",
-    service: "Promotional Design",
-    datetime: "2026-01-11",
-    image: TableLight,
-    technologies: ["ChatGPT", "Canva"],
-    description:
-      "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
-    introduction:
-      "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
-    introduction2:
-      "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
-  },
-
-  {
     id: "Applis-Sandaliz",
     title: "Applis Sandaliz",
     category: "Promotional Design",
     client: "Applis Sandaliz",
     service: "Promotional Design",
-    datetime: "",
+    datetime: "28-11-2025",
     image: ApplisSandaliz,
     technologies: ["ChatGPT", "Canva"],
     description:
@@ -155,20 +133,20 @@ export const projects: Project[] = [
     solution: "",
   },
   {
-    id: "Pitch Deck Design",
-    title: "Pitch Deck Design",
-    category: "Pitch Deck Design",
-    client: "Vanshi Infotech",
-    service: "Pitch Deck Design",
-    datetime: "",
-    image: PitchDeckDesign,
-    technologies: ["Figma"],
+    id: "TableLight",
+    title: "Table Light",
+    category: "Promotional Design",
+    client: "Table Light",
+    service: "Promotional Design",
+    datetime: "22-01-2026",
+    image: TableLight,
+    technologies: ["ChatGPT", "Canva"],
     description:
-      "Graph Studio is a creative photographic studio focused on delivering high-quality visual storytelling. This project presents a modern and professional presentation designed to showcase the studio’s services, portfolio, and artistic expertise.",
+      "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
     introduction:
-      "The presentation for Graph Studio was designed to reflect creativity, professionalism, and strong visual identity. Using a clean layout, bold typography, and high-impact imagery, the design highlights the studio’s photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility",
-    problem: [],
-    solution: "",
+      "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
+    introduction2:
+      "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
   },
   {
     id: "Ace Automation",
@@ -176,7 +154,7 @@ export const projects: Project[] = [
     category: "UI/UX Design",
     client: "Ace Automation",
     service: "UI/UX Design",
-    datetime: "13-09-2025",
+    datetime: "18-02-2026",
     image: AceAutomation,
     gallery: [AceAutomation, AceAutomation2, AceAutomation3],
     technologies: ["Figma"],
@@ -190,13 +168,30 @@ export const projects: Project[] = [
     solution:
       "A modern website was designed with a structured layout, clear content hierarchy, and user-focused navigation. The design highlights the company's services, expertise, and achievements while making information easy to access. The final solution improves user engagement, strengthens brand credibility, and supports business growth through effective lead generation.",
   },
+  {
+    id: "Vanshi-Infotech-Pitch-Deck",
+    title: "Vanshi Infotech",
+    category: "Pitch Deck Design",
+    client: "Vanshi Infotech",
+    service: "Pitch Deck Design",
+    datetime: "10-04-2026",
+    image: PitchDeckDesign,
+    technologies: ["Figma"],
+    description:
+      "Graph Studio is a creative photographic studio focused on delivering high-quality visual storytelling. This project presents a modern and professional presentation designed to showcase the studio’s services, portfolio, and artistic expertise.",
+    introduction:
+      "The presentation for Graph Studio was designed to reflect creativity, professionalism, and strong visual identity. Using a clean layout, bold typography, and high-impact imagery, the design highlights the studio’s photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility",
+    problem: [],
+    solution: "",
+  },
+  
 
   // Concept Work
   {
     id: "Drapora",
     title: "Drapora",
     category: "Concept Work",
-    client: "Drapora",
+    client: "Concept Project",
     service: "UI/UX Design",
     datetime: "",
     image: Drapora,
@@ -206,12 +201,11 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-
   {
     id: "MEDICARE",
     title: "MEDICARE",
     category: "Concept Work",
-    client: "",
+    client: "Concept Project",
     service: "",
     datetime: "",
     image: MEDICARE,
