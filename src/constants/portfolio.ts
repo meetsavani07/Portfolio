@@ -1,6 +1,5 @@
 import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
-
-
+import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
 
 import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
@@ -62,6 +61,23 @@ export const projects: Project[] = [
     client: "Avira Furniture",
     service: "Promotional Design",
     datetime: "18-04-2025",
+    image: AviraFurniture,
+    gallery: [AviraFurniture],
+    technologies: ["Canva"],
+    description:
+      "Created a premium AI-powered product visualization for Avira Furniture, showcasing a modern accent chair within a sophisticated interior setting. The design highlights the product's elegance, craftsmanship, and contemporary appeal while supporting promotional and marketing objectives.",
+    introduction:
+      "Avira Furniture specializes in modern and stylish furniture designed to elevate contemporary living spaces. This project focused on creating a high-quality AI product visualization that presents a featured chair in a realistic and aesthetically pleasing interior environment. The objective was to enhance the product's visual appeal, communicate its premium quality, and create engaging marketing content. The final design combines realistic rendering, clean composition, and modern styling to attract potential customers and strengthen brand perception.",
+    problem: [],
+    solution: "",
+  },
+  {
+    id: "Mobile House",
+    title: "Mobile House",
+    category: "Promotional Design",
+    client: "Mobile House",
+    service: "Promotional Design",
+    datetime: "",
     image: none,
     gallery: [],
     technologies: [""],
@@ -69,7 +85,7 @@ export const projects: Project[] = [
     introduction: "",
     problem: [],
     solution: "",
-},
+  },
   {
     id: "CoffeA-Branding",
     title: "CoffeA Branding",
@@ -114,11 +130,14 @@ export const projects: Project[] = [
     datetime: "2026-01-11",
     image: TableLight,
     technologies: ["ChatGPT", "Canva"],
-    description: "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
-    introduction: "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
-    introduction2: "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
+    description:
+      "Table Light is a handcrafted soy candle brand designed to bring calm and warmth into living spaces. This project presents a clean and minimal promotional design that emphasizes natural elegance and premium quality.",
+    introduction:
+      "The promotional design for Table Light was created to reflect simplicity, warmth, and sophistication. Using soft neutral tones, natural elements like lavender and wood textures, and clean typography, the composition communicates relaxation and authenticity. The minimal layout ensures the product remains the focal point while reinforcing the brand’s premium positioning. The final design delivers a calm, refined aesthetic that aligns perfectly with modern home décor and lifestyle branding.",
+    introduction2:
+      "The minimal layout ensures the product remains the primary focus while refined serif typography reinforces elegance and sophistication. Careful spacing and balanced composition create a clean, modern aesthetic suitable for both digital marketing and premium print applications. Overall, the design positions Table Light as a luxury yet natural home décor product that enhances ambiance while promoting a mindful lifestyle.",
   },
-  
+
   {
     id: "Applis-Sandaliz",
     title: "Applis Sandaliz",
@@ -161,13 +180,16 @@ export const projects: Project[] = [
     image: AceAutomation,
     gallery: [AceAutomation, AceAutomation2, AceAutomation3],
     technologies: ["Figma"],
-    description: "Ace Automation is a trusted industrial automation company that delivers advanced automation solutions for manufacturing and industrial operations. The company focuses on improving productivity, efficiency, and operational performance through innovative technologies and engineering expertise.",
-    introduction: "The goal of this project was to design a modern and professional website that effectively showcases Ace Automation's services, technical capabilities, and industry experience. The website was created with a clean user interface, intuitive navigation, and responsive layouts to provide a seamless user experience across all devices.",
-    problem: ["Ace Automation needed a strong digital presence to communicate its automation solutions and expertise. The challenge was to present complex technical services in a clear and engaging way while building trust and credibility with potential clients."],
-    solution: "A modern website was designed with a structured layout, clear content hierarchy, and user-focused navigation. The design highlights the company's services, expertise, and achievements while making information easy to access. The final solution improves user engagement, strengthens brand credibility, and supports business growth through effective lead generation.",
+    description:
+      "Ace Automation is a trusted industrial automation company that delivers advanced automation solutions for manufacturing and industrial operations. The company focuses on improving productivity, efficiency, and operational performance through innovative technologies and engineering expertise.",
+    introduction:
+      "The goal of this project was to design a modern and professional website that effectively showcases Ace Automation's services, technical capabilities, and industry experience. The website was created with a clean user interface, intuitive navigation, and responsive layouts to provide a seamless user experience across all devices.",
+    problem: [
+      "Ace Automation needed a strong digital presence to communicate its automation solutions and expertise. The challenge was to present complex technical services in a clear and engaging way while building trust and credibility with potential clients.",
+    ],
+    solution:
+      "A modern website was designed with a structured layout, clear content hierarchy, and user-focused navigation. The design highlights the company's services, expertise, and achievements while making information easy to access. The final solution improves user engagement, strengthens brand credibility, and supports business growth through effective lead generation.",
   },
-  
-  
 
   // Concept Work
   {
@@ -200,21 +222,21 @@ export const projects: Project[] = [
     problem: [],
     solution: "",
   },
-  // {
-  //   id: "none",
-  //   title: "none",
-  //   category: "none",
-  //   client: "none",
-  //   service: "none",
-  //   datetime: "",
-  //   image: none,
-  //   gallery: [],
-  //   technologies: [""],
-  //   description: "",
-  //   introduction: "",
-  //   problem: [],
-  //   solution: "",
-  // },
+  {
+    id: "none",
+    title: "none",
+    category: "none",
+    client: "none",
+    service: "none",
+    datetime: "",
+    image: none,
+    gallery: [],
+    technologies: [""],
+    description: "",
+    introduction: "",
+    problem: [],
+    solution: "",
+  },
 ];
 
 // Helper functions to get project statistics
