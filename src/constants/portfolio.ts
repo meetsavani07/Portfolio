@@ -1,19 +1,19 @@
 import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
 import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
 import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
-
+import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
 import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
 import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
 import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
-import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
-import TableLight from "../assets/Gallery/TableLight/Table Light.png";
 import ApplisSandaliz from "../assets/Gallery/Client/Applis Sandaliz.png";
-import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
-
+import TableLight from "../assets/Gallery/TableLight/Table Light.png";
 import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
 import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
 import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
+import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
+
+
 
 // Concept Work
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
