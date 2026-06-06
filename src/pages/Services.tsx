@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import Marquee from 'react-fast-marquee';
+import { motion } from "framer-motion";
+import Marquee from "react-fast-marquee";
 import {
   FileText,
   Fingerprint,
@@ -17,42 +17,51 @@ import {
   Palette,
   SplinePointer,
   Zap,
-} from 'lucide-react';
-import image1 from '../assets/Gallery/COFFEA/COFFEA Branding Benner.png';
-import image2 from '../assets/Gallery/Client/Street Feast food truck.png';
-import image3 from '../assets/Gallery/TableLight/Table Light.png';
-import image4 from '../assets/Gallery/Client/Snip_Hair salon.png';
-import image5 from '../assets/Gallery/Client/Applis Sandaliz.png';
-import image6 from '../assets/Gallery/COFFEA/Coffee Poster.jpg';
-import image7 from '../assets/Gallery/Client/Avira Furniture.png';
-import image8 from '../assets/Gallery/Client/Reusable Cup.png';
-import image9 from '../assets/Gallery/Client/Flight Ticket Booking Services Instagram Post.png';
+} from "lucide-react";
+import image1 from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
+import image2 from "../assets/Gallery/Client/Street Feast food truck.png";
+import image3 from "../assets/Gallery/TableLight/Table Light.png";
+import image4 from "../assets/Gallery/Client/Snip_Hair salon.png";
+import image5 from "../assets/Gallery/Client/Applis Sandaliz.png";
+import image6 from "../assets/Gallery/COFFEA/Coffee Poster.jpg";
+import image7 from "../assets/Gallery/Client/Avira Furniture.png";
+import image8 from "../assets/Gallery/Client/Reusable Cup.png";
+import image9 from "../assets/Gallery/Client/Flight Ticket Booking Services Instagram Post.png";
+import image10 from "../assets/Gallery/Client/Mobile House.png";
+import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
+
+
+// Concept Works
+import image12 from "../assets/Gallery/Concept Work/Medicare.png";
+import image13 from "../assets/Gallery/Concept Work/Drapora.jpg";
+import image14 from "../assets/Gallery/Concept Work/Beauty-Makeup.jpg"
+import image15 from "../assets/Gallery/Concept Work/Deliciously Simple.png";
 
 const Services = () => {
   const services = [
     {
       icon: <Fingerprint />,
-      title: 'Brand Identity Design',
+      title: "Brand Identity Design",
       description:
-        'I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.',
+        "I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.",
     },
     {
       icon: <LayoutDashboard />,
-      title: 'UI/UX Design',
+      title: "UI/UX Design",
       description:
-        'I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.',
+        "I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.",
     },
     {
       icon: <Megaphone />,
-      title: 'Promotional Design',
+      title: "Promotional Design",
       description:
-        'I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.',
+        "I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.",
     },
     {
       icon: <Presentation />,
-      title: 'Pitch Deck Design',
+      title: "Pitch Deck Design",
       description:
-        'I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.',
+        "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
     },
     // {
     //   icon: <Monitor />,
@@ -65,9 +74,7 @@ const Services = () => {
     //   title: 'Social Media Design',
     //   description:
     //     'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
-    // }, 
-
-    
+    // },
   ];
 
   return (
@@ -93,13 +100,15 @@ const Services = () => {
             className="relative"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
-              Services &{' '}
+              Services &{" "}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Expertise
               </span>
             </h2>
             <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
-             Crafting beautiful, functional designs that bridge creativity and technology. Each service tailored to bring your vision to life with precision.
+              Crafting beautiful, functional designs that bridge creativity and
+              technology. Each service tailored to bring your vision to life
+              with precision.
             </p>
           </motion.div>
         </motion.section>
@@ -131,7 +140,7 @@ const Services = () => {
                 <img
                   src={image1}
                   alt="Website Design"
-                  className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto shadow-lg"
+                  className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto"
                 />
               </div>
             </motion.div>
@@ -222,6 +231,30 @@ const Services = () => {
                       src={image9}
                       className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
+                    <img
+                      src={image10}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image11}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image12}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image13}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image14}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
+                    <img
+                      src={image15}
+                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                    />,
                   ]}
                 </Marquee>
               </div>
@@ -306,14 +339,14 @@ const Services = () => {
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee>
             {[
-              { name: 'Brand Identity Design', icon: Fingerprint },
-              { name: 'UI/UX Design', icon: LayoutDashboard },
-              { name: 'Website Design', icon: Monitor },
-              { name: 'Social Media Design', icon: Share2 },
-              { name: 'Marketing & Campaign Design', icon: Megaphone },
-              { name: 'Presentation & Pitch Decks', icon: Presentation },
-              { name: 'Logo Design', icon: PenTool },
-              { name: 'Posters & Flyers', icon: FileText },
+              { name: "Brand Identity Design", icon: Fingerprint },
+              { name: "UI/UX Design", icon: LayoutDashboard },
+              { name: "Website Design", icon: Monitor },
+              { name: "Social Media Design", icon: Share2 },
+              { name: "Marketing & Campaign Design", icon: Megaphone },
+              { name: "Presentation & Pitch Decks", icon: Presentation },
+              { name: "Logo Design", icon: PenTool },
+              { name: "Posters & Flyers", icon: FileText },
             ].map((item, index) => (
               <div
                 key={index}
@@ -332,16 +365,16 @@ const Services = () => {
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee direction="right">
             {[
-              { name: 'Website Design', icon: Layout },
-              { name: 'Graphic Design', icon: Palette },
-              { name: 'Framer Design', icon: Framer },
-              { name: 'Fignma Design', icon: Figma },
-              { name: 'Landing Page', icon: Layout },
-              { name: 'Logo Design', icon: DraftingCompass },
-              { name: 'Campaign', icon: SplinePointer },
-              { name: 'Braning', icon: Zap },
-              { name: 'Posters', icon: FileText },
-              { name: 'Flyer', icon: Lightbulb },
+              { name: "Website Design", icon: Layout },
+              { name: "Graphic Design", icon: Palette },
+              { name: "Framer Design", icon: Framer },
+              { name: "Fignma Design", icon: Figma },
+              { name: "Landing Page", icon: Layout },
+              { name: "Logo Design", icon: DraftingCompass },
+              { name: "Campaign", icon: SplinePointer },
+              { name: "Braning", icon: Zap },
+              { name: "Posters", icon: FileText },
+              { name: "Flyer", icon: Lightbulb },
             ].map((item, index) => (
               <div
                 key={index}
