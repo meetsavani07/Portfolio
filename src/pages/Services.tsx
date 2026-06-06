@@ -54,18 +54,18 @@ const Services = () => {
       description:
         'I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.',
     },
-    {
-      icon: <Monitor />,
-      title: 'Website Design',
-      description:
-        'I design modern, responsive websites that balance aesthetics and performance, creating visually compelling layouts that clearly communicate your message and provide smooth, engaging experiences on all devices.',
-    },
-    {
-      icon: <Share2 />,
-      title: 'Social Media Design',
-      description:
-        'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
-    }, 
+    // {
+    //   icon: <Monitor />,
+    //   title: 'Website Design',
+    //   description:
+    //     'I design modern, responsive websites that balance aesthetics and performance, creating visually compelling layouts that clearly communicate your message and provide smooth, engaging experiences on all devices.',
+    // },
+    // {
+    //   icon: <Share2 />,
+    //   title: 'Social Media Design',
+    //   description:
+    //     'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
+    // }, 
 
     
   ];
@@ -252,7 +252,7 @@ const Services = () => {
             </motion.div>
 
             {/* Service 5 */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
@@ -273,10 +273,10 @@ const Services = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </motion.div> */}
 
             {/* Service 6 */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
@@ -297,7 +297,7 @@ const Services = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </motion.div> */}
           </div>
         </div>
         {/* ================= MARQUEE ================= */}
