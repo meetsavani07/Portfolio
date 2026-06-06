@@ -15,7 +15,7 @@ const Portfolio = () => {
     "all",
     "Branding",
     "UI/UX Design",
-    "Social Media Design",
+    // "Social Media Design",
     "Promotional Design",
     "Pitch Deck Design",
     "Concept Work",

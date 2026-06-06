@@ -49,6 +49,12 @@ const Services = () => {
         'I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.',
     },
     {
+      icon: <Presentation />,
+      title: 'Pitch Deck Design',
+      description:
+        'I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.',
+    },
+    {
       icon: <Monitor />,
       title: 'Website Design',
       description:
@@ -59,14 +65,9 @@ const Services = () => {
       title: 'Social Media Design',
       description:
         'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
-    },
+    }, 
 
-    {
-      icon: <Presentation />,
-      title: 'Pitch Deck Design',
-      description:
-        'I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.',
-    },
+    
   ];
 
   return (
