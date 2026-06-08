@@ -1,7 +1,7 @@
 import type React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import avatar from "../assets/avatar/Photo.png";
+import avatar from "../assets/avatar/main.png";
 import { skills, tools } from "../constants/about";
 import { Mail, MessageSquareText, Linkedin } from "lucide-react";
 

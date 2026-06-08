@@ -265,7 +265,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: -2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.7 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20 flex flex-col items-center justify-center"
+                className="shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-2xl p-4 flex flex-col items-center justify-center"
               >
                 <div className="text-xl mb-2">📍</div>
                 <div className="text-xs text-gray-400 mb-1">Based in</div>
@@ -280,7 +280,7 @@ const Home: React.FC = () => {
                 animate={{ rotate: 2, opacity: 1 }}
                 whileHover={{ rotate: 0, scale: 1.05 }}
                 transition={{ delay: 0.8 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 shadow-inner shadow-white/20 flex flex-col items-center justify-center"
+                className="shadow-inner shadow-white/20 bg-[#0f0f0f] rounded-2xl p-4 flex flex-col items-center justify-center"
               >
                 <div className="flex items-center gap-2 mb-2">
                   <motion.div
