@@ -66,14 +66,6 @@ export const clients: ClientReview[] = [
   },
   {
     id: "client-7",
-    name: "Gleamy - Creative Agency Web Sections",
-    company: "Gleamy - Creative Agency Web Sections",
-    review:
-      "Meet Savani designed a sleek, modern website that perfectly captured our agency’s creative vision. The layout, user experience, and visual aesthetics were exceptional.",
-    rating: 5,
-  },
-  {
-    id: "client-8",
     name: 'Street Feast food truck',
     company: 'Street Feast food truck',
     review:

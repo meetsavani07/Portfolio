@@ -8,10 +8,71 @@ import {
   Phone,
   ArrowRight,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+
+// Geometric logo mark — diamond outline with M letterform
+const LogoMark = ({ size = 28 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 28 28"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    {/* Outer diamond */}
+    <path
+      d="M14 2L26 14L14 26L2 14L14 2Z"
+      stroke="url(#lr)"
+      strokeWidth="1.2"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* M letterform — higher contrast, thicker stroke */}
+    <path
+      d="M8.5 18.5V10L14 16.5L19.5 10V18.5"
+      stroke="url(#lm)"
+      strokeWidth="2"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Corner accent dots */}
+    <circle cx="14" cy="2" r="1.2" fill="#ffffff" opacity="0.7" />
+    <circle cx="26" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
+    <circle cx="14" cy="26" r="0.9" fill="#ffffff" opacity="0.35" />
+    <circle cx="2" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
+    <defs>
+      <linearGradient
+        id="lr"
+        x1="2"
+        y1="2"
+        x2="26"
+        y2="26"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#E1E1E1" stopOpacity="0.9" />
+        <stop offset="1" stopColor="#484848" stopOpacity="0.5" />
+      </linearGradient>
+      <linearGradient
+        id="lm"
+        x1="8.5"
+        y1="10"
+        x2="19.5"
+        y2="18.5"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stopColor="#ffffff" stopOpacity="1" />
+        <stop offset="1" stopColor="#aaaaaa" stopOpacity="0.9" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
 
 const Navbar = () => {
   const location = useLocation();
+  const { scrollY } = useScroll();
+  const bgOpacity = useTransform(scrollY, [0, 80], [0.4, 0.78]);
 
   const links = [
     { path: "/", label: "Home", icon: Home },
@@ -21,121 +82,239 @@ const Navbar = () => {
     { path: "/reviews", label: "Reviews", icon: MessageSquare },
     { path: "/contact", label: "Contact", icon: Phone },
   ];
-
   return (
     <>
-      {/* Desktop Navbar */}
-      <nav className="hidden md:block fixed w-full z-50 top-0 bg-black/10 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      {/* ── Desktop Navbar ── */}
+      <nav className="hidden md:flex fixed w-full z-50 top-0 items-center justify-center pt-5 pointer-events-none">
+        <motion.div
+          initial={{ opacity: 0, y: -24, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-auto relative flex items-center rounded-full px-2 py-2"
+          style={{
+            background: `rgba(12,12,12,${bgOpacity.get()})`,
+            backdropFilter: "blur(24px) saturate(180%)",
+            WebkitBackdropFilter: "blur(24px) saturate(180%)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            boxShadow:
+              "0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
+          }}
+        >
+          {/* Top highlight */}
+          <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full" />
+
+          {/* Logo */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-xl sm:text-2xl font-black font-irish bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent sm:tracking-wider select-none"
+            initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none"
           >
-            MEET SAVANI
+            <motion.div
+              transition={{ type: "spring", stiffness: 300, damping: 15 }}
+            >
+              <LogoMark size={28} />
+            </motion.div>
           </motion.div>
 
-          <div className="flex items-center gap-8">
+          {/* Nav links */}
+          <div className="flex items-center gap-0.5 px-1.5">
             {links.map((link, i) => {
               const active = location.pathname === link.path;
-
               return (
                 <motion.div
                   key={link.path}
-                  initial={{ opacity: 0, y: -6 }}
+                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="relative group"
+                  transition={{
+                    delay: 0.15 + i * 0.05,
+                    duration: 0.5,
+                    ease: "easeOut",
+                  }}
+                  className="relative"
                 >
                   <Link
                     to={link.path}
-                    className={`text-sm font-merriweather transition-all duration-300 ${
+                    className={`relative flex items-center px-4 py-2 rounded-full text-xs font-inter tracking-wide transition-colors duration-200 ${
                       active
-                        ? "text-white"
-                        : "text-gray-400 group-hover:text-gray-200"
+                        ? "text-[#0c0c0c]"
+                        : "text-gray-400 hover:text-[#E1E1E1]"
                     }`}
                   >
-                    {link.label}
+                    {active && (
+                      <motion.span
+                        layoutId="activePill"
+                        className="absolute inset-0 rounded-full"
+                        style={{
+                          background:
+                            "linear-gradient(135deg, #f0f0f0 0%, #c8c8c8 100%)",
+                          boxShadow:
+                            "0 2px 8px rgba(255,255,255,0.15), inset 0 1px 0 rgba(255,255,255,0.8)",
+                        }}
+                        transition={{
+                          type: "spring",
+                          duration: 0.45,
+                          bounce: 0.12,
+                        }}
+                      />
+                    )}
+                    {!active && (
+                      <span className="absolute inset-0 rounded-full opacity-0 hover:opacity-100 bg-white/5 transition-opacity duration-200" />
+                    )}
+                    <span className="relative z-10 font-medium">
+                      {link.label}
+                    </span>
                   </Link>
-
-                  {active && (
-                    <motion.span
-                      layoutId="activeUnderline"
-                      className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#d4d4d4] to-[#505050] rounded-full"
-                      transition={{
-                        type: "spring",
-                        duration: 0.5,
-                        bounce: 0.2,
-                      }}
-                    />
-                  )}
-
-                  {!active && (
-                    <span className="absolute left-0 right-0 -bottom-1 h-0.5 bg-linear-to-r from-[#545353] to-[#c2c0c0] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rounded-full" />
-                  )}
                 </motion.div>
               );
             })}
           </div>
-        </div>
-      </nav>
 
-      {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 w-full z-40 bg-black/10 backdrop-blur-md border-b border-white/10">
-        <div className="px-6 h-14 flex items-center justify-start">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="text-xl sm:text-2xl font-black font-irish uppercase bg-linear-to-b from-[#FFFAFA] to-[#505050] bg-clip-text text-transparent tracking-wider select-none"
-          >
-            Meet Savani
-          </motion.div>
+          {/* Divider */}
+          <div className="w-px h-5 bg-white/10 mx-1" />
 
-          {/* Hire Me Button */}
+          {/* CTA */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }} 
-            className="relative group inline-block ml-auto"
+            initial={{ opacity: 0, x: 10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.55, duration: 0.5 }}
           >
             <Link
               to="/contact"
-              className="relative group h-10 px-4 py-2 shadow-inner shadow-white/40 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+              className="group relative flex items-center gap-2 px-5 py-2 rounded-full text-xs font-inter text-[#E1E1E1] tracking-wide overflow-hidden transition-all duration-300"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
+                border: "1px solid rgba(255,255,255,0.12)",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.border =
+                  "1px solid rgba(255,255,255,0.22)";
+                (e.currentTarget as HTMLElement).style.background =
+                  "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.border =
+                  "1px solid rgba(255,255,255,0.12)";
+                (e.currentTarget as HTMLElement).style.background =
+                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
+              }}
             >
               <motion.div
-                className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                animate={{ x: ["-100%", "100%"] }}
+                className="absolute inset-0 -skew-x-12 opacity-0 group-hover:opacity-100 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
+                }}
+                animate={{ x: ["-100%", "200%"] }}
                 transition={{
-                  duration: 1.5,
+                  duration: 1.8,
                   repeat: Infinity,
-                  repeatDelay: 2,
+                  repeatDelay: 1.2,
                   ease: "easeInOut",
                 }}
               />
-
-              <motion.span className="relative z-10 font-['Playfair_Display'] text-[#E1E1E1]">
-                Let's Talk
-              </motion.span>
-
+              <span className="relative z-10">Let's Talk</span>
               <motion.div
-                className="relative z-10"
                 animate={{ x: [0, 3, 0] }}
                 transition={{
                   duration: 2,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
+                className="relative z-10"
               >
-                <ArrowRight size={16} className="text-[#E1E1E1]" />
+                <ArrowRight
+                  size={11}
+                  className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors"
+                />
+              </motion.div>
+            </Link>
+          </motion.div>
+        </motion.div>
+      </nav>
+
+      {/* ── Mobile Header ── */}
+      <div
+        className="md:hidden fixed top-0 w-full z-40 overflow-hidden"
+        style={{
+          background: "rgba(8,8,8,0.72)",
+          backdropFilter: "blur(20px) saturate(160%)",
+          WebkitBackdropFilter: "blur(20px) saturate(160%)",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          boxShadow:
+            "0 1px 0 rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.5)",
+        }}
+      >
+        {/* Top highlight line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent" />
+
+        <div className="px-4 h-16 flex items-center justify-between gap-3">
+          {/* Logo + Name */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none"
+          >
+            <motion.div
+              transition={{ type: "spring", stiffness: 300, damping: 15 }}
+            >
+              <LogoMark size={28} />
+            </motion.div>
+          </motion.div>
+
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              to="/contact"
+              className="group relative h-9 px-4 rounded-full flex items-center gap-2 overflow-hidden"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)",
+                border: "1px solid rgba(255,255,255,0.13)",
+                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
+              }}
+            >
+              <motion.div
+                className="absolute inset-0 -skew-x-12 pointer-events-none"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)",
+                }}
+                animate={{ x: ["-120%", "220%"] }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  repeatDelay: 2,
+                  ease: "easeInOut",
+                }}
+              />
+              <span className="relative z-10 font-inter text-[11px] font-medium tracking-widest text-[#E1E1E1] uppercase">
+                Hire Me
+              </span>
+              <motion.div
+                animate={{ x: [0, 3, 0] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative z-10"
+              >
+                <ArrowRight size={12} className="text-gray-400" />
               </motion.div>
             </Link>
           </motion.div>
         </div>
       </div>
 
-      {/* Mobile Floating Dock */}
+      {/* ── Mobile Floating Dock ── */}
       <div className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
