@@ -4,11 +4,12 @@ import {
   AnimatePresence,
   type PanInfo,
   useDragControls,
-} from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
-import type { Project } from '../constants/portfolio';
-import defaultImage from '../assets/Gallery/none.png';
+} from "framer-motion";
+import { useState, useEffect } from "react";
+import { ArrowRight, X } from "lucide-react";
+import type { Project } from "../constants/portfolio";
+import defaultImage from "../assets/Gallery/none.png";
+import { Link } from "react-router-dom";
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -28,7 +29,11 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const dragControls = useDragControls();
 
-  const galleryImages = project?.gallery || (Array.isArray(project?.image) ? project.image : [project?.image || defaultImage]);
+  const galleryImages =
+    project?.gallery ||
+    (Array.isArray(project?.image)
+      ? project.image
+      : [project?.image || defaultImage]);
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -36,22 +41,22 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     };
 
     checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+    window.addEventListener("resize", checkScreenSize);
+    document.body.style.overflow = isOpen ? "hidden" : "unset";
 
     return () => {
-      window.removeEventListener('resize', checkScreenSize);
-      document.body.style.overflow = 'unset';
+      window.removeEventListener("resize", checkScreenSize);
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isOpen) handleClose();
+      if (event.key === "Escape" && isOpen) handleClose();
     };
 
-    if (isOpen) document.addEventListener('keydown', handleEscKey);
-    return () => document.removeEventListener('keydown', handleEscKey);
+    if (isOpen) document.addEventListener("keydown", handleEscKey);
+    return () => document.removeEventListener("keydown", handleEscKey);
   }, [isOpen]);
 
   const handleClose = () => {
@@ -64,7 +69,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDrag = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
+    info: PanInfo,
   ) => {
     setIsDragging(true);
     setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.1);
@@ -72,7 +77,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDragEnd = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
+    info: PanInfo,
   ) => {
     setIsDragging(false);
 
@@ -103,21 +108,21 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           {/* Container */}
           <div className="fixed inset-0 z-50 flex items-end px-4 sm:px-8">
             <motion.div
-              drag={isDesktop ? false : 'y'}
+              drag={isDesktop ? false : "y"}
               dragControls={dragControls}
               dragListener={false}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: isDesktop ? 0 : '100%', opacity: 0 }}
+              initial={{ y: isDesktop ? 0 : "100%", opacity: 0 }}
               animate={{
-                y: isClosing ? '100%' : isDragging ? Math.max(0, dragY) : 0,
+                y: isClosing ? "100%" : isDragging ? Math.max(0, dragY) : 0,
                 opacity: 1,
                 scale: isClosing ? 0.96 : 1,
               }}
-              exit={{ y: '100%', opacity: 0, scale: 0.96 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+              exit={{ y: "100%", opacity: 0, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 200, damping: 25 }}
               className={`w-full ${
-                isDesktop ? 'max-w-300 max-h-[85vh] mx-auto' : 'max-h-[90vh]'
+                isDesktop ? "max-w-300 max-h-[85vh] mx-auto" : "max-h-[90vh]"
               } bg-[#0A0A0A] rounded-t-3xl shadow-inner shadow-white/20 overflow-hidden`}
             >
               {/* Drag Handle + Close */}
@@ -139,7 +144,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
               {/* Scroll Content */}
               <div
                 className={`overflow-y-auto ${
-                  isDesktop ? 'max-h-[85vh]' : 'max-h-[calc(90vh-60px)]'
+                  isDesktop ? "max-h-[85vh]" : "max-h-[calc(90vh-60px)]"
                 }`}
               >
                 {/* Header Section */}
@@ -173,7 +178,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           Tools
                         </span>
                         <p className="text-gray-300">
-                          {project.technologies.slice(0, 2).join(', ')}
+                          {project.technologies.slice(0, 2).join(", ")}
                         </p>
                       </div>
                       <div>
@@ -192,11 +197,46 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex gap-3 flex-wrap">
-                    <button className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden">
-                      Contact Me
-                    </button>
-                  </div>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative group inline-block"
+                  >
+                    <Link
+                      to="/contact"
+                      className="relative group h-10 sm:h-12 px-5 sm:px-7 py-2 sm:py-3 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-2 sm:gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                    >
+                      <motion.div
+                        className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                        animate={{ x: ["-100%", "100%"] }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          repeatDelay: 0.5,
+                          ease: "easeInOut",
+                        }}
+                      />
+
+                      <motion.span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                        Let's Talk
+                      </motion.span>
+
+                      <motion.div
+                        className="relative z-10"
+                        animate={{ x: [0, 3, 0] }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                      >
+                        <ArrowRight
+                          size={14}
+                          className="text-[#E1E1E1] sm:w-4 sm:h-4"
+                        />
+                      </motion.div>
+                    </Link>
+                  </motion.div>
                 </motion.div>
 
                 {/* Content Sections - Alternating Layout */}
