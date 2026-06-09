@@ -11,10 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+googleb.html
 info
 info1
-googleb.html
-
+code
+code1
+code2
 
 # Editor directories and files
 .vscode/*

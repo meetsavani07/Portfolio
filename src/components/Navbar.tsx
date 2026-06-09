@@ -11,63 +11,72 @@ import {
 import { motion, useScroll, useTransform } from "framer-motion";
 
 // Geometric logo mark — diamond outline with M letterform
-const LogoMark = ({ size = 28 }: { size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 28 28"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    {/* Outer diamond */}
-    <path
-      d="M14 2L26 14L14 26L2 14L14 2Z"
-      stroke="url(#lr)"
-      strokeWidth="1.2"
+const LogoMark = ({
+  size = 28,
+  variant = "desktop",
+}: {
+  size?: number;
+  variant?: "desktop" | "mobile";
+}) => {
+  const uid = variant; // unique ID suffix to avoid duplicate gradient IDs
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
       fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* M letterform — higher contrast, thicker stroke */}
-    <path
-      d="M8.5 18.5V10L14 16.5L19.5 10V18.5"
-      stroke="url(#lm)"
-      strokeWidth="2"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    {/* Corner accent dots */}
-    <circle cx="14" cy="2" r="1.2" fill="#ffffff" opacity="0.7" />
-    <circle cx="26" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
-    <circle cx="14" cy="26" r="0.9" fill="#ffffff" opacity="0.35" />
-    <circle cx="2" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
-    <defs>
-      <linearGradient
-        id="lr"
-        x1="2"
-        y1="2"
-        x2="26"
-        y2="26"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#E1E1E1" stopOpacity="0.9" />
-        <stop offset="1" stopColor="#484848" stopOpacity="0.5" />
-      </linearGradient>
-      <linearGradient
-        id="lm"
-        x1="8.5"
-        y1="10"
-        x2="19.5"
-        y2="18.5"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#ffffff" stopOpacity="1" />
-        <stop offset="1" stopColor="#aaaaaa" stopOpacity="0.9" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Outer diamond */}
+      <path
+        d="M14 2L26 14L14 26L2 14L14 2Z"
+        stroke={`url(#lr-${uid})`}
+        strokeWidth="1.2"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* M letterform — higher contrast, thicker stroke */}
+      <path
+        d="M8.5 18.5V10L14 16.5L19.5 10V18.5"
+        stroke={`url(#lm-${uid})`}
+        strokeWidth="2.5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Corner accent dots */}
+      <circle cx="14" cy="2" r="1.2" fill="#ffffff" opacity="0.7" />
+      <circle cx="26" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
+      <circle cx="14" cy="26" r="0.9" fill="#ffffff" opacity="0.35" />
+      <circle cx="2" cy="14" r="0.9" fill="#ffffff" opacity="0.35" />
+      <defs>
+        <linearGradient
+          id={`lr-${uid}`}
+          x1="2"
+          y1="2"
+          x2="26"
+          y2="26"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#E1E1E1" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#484848" stopOpacity="0.5" />
+        </linearGradient>
+        <linearGradient
+          id={`lm-${uid}`}
+          x1="8.5"
+          y1="10"
+          x2="19.5"
+          y2="18.5"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="1" stopColor="#cccccc" stopOpacity="1" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+};
 
 const Navbar = () => {
   const location = useLocation();
@@ -113,7 +122,7 @@ const Navbar = () => {
             <motion.div
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
             >
-              <LogoMark size={28} />
+              <LogoMark size={28} variant="desktop" />
             </motion.div>
           </motion.div>
 
@@ -255,15 +264,14 @@ const Navbar = () => {
             initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none"
+            className="flex items-center gap-2.5 pl-2 pr-4 select-none"
           >
             <motion.div
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
             >
-              <LogoMark size={28} />
+              <LogoMark size={30} variant="mobile" />
             </motion.div>
           </motion.div>
-
 
           {/* CTA */}
           <motion.div
