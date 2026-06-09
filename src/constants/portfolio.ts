@@ -19,7 +19,8 @@ import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech P
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
 import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
 // import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
-import none from "../assets/Gallery/none.png";
+import UpdateSoon from "../assets/Gallery/Concept Work/Update Soon.png";
+// import none from "../assets/Gallery/none.png";
 
 export interface Project {
   id: string;
@@ -223,7 +224,7 @@ export const projects: Project[] = [
     client: "Update Soon",
     service: "Update Soon",
     datetime: "Update Soon",
-    image: none,
+    image: UpdateSoon,
     gallery: [],
     technologies: ["Update Soon"],
     description: "Update Soon",
