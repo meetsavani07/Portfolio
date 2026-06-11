@@ -31,12 +31,6 @@ import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
 
-// Concept Works
-import image12 from "../assets/Gallery/Concept Work/Medicare.png";
-import image13 from "../assets/Gallery/Concept Work/Drapora.jpg";
-import image14 from "../assets/Gallery/Concept Work/Beauty-Makeup.jpg"
-import image15 from "../assets/Gallery/Concept Work/Deliciously Simple.png";
-
 const Services = () => {
   const services = [
     {
@@ -237,22 +231,6 @@ const Services = () => {
                     />,
                     <img
                       src={image11}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image12}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image13}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image14}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
-                    />,
-                    <img
-                      src={image15}
                       className="h-50 mx-2 sm:mx-4 rounded-lg"
                     />,
                   ]}
