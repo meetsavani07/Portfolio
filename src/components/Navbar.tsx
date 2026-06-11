@@ -264,7 +264,7 @@ const Navbar = () => {
             initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2.5 pl-2 pr-4 select-none"
+            className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none"
           >
             <motion.div
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
@@ -328,8 +328,19 @@ const Navbar = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex gap-3 px-4 py-3 rounded-full shadow-inner shadow-white/20 bg-[#0A0A0A]"
+          className="relative flex gap-3 px-4 py-3 rounded-full"
+          style={{
+            background: "rgba(10,10,10,0.9)",
+            backdropFilter: "blur(20px) saturate(180%)",
+            WebkitBackdropFilter: "blur(20px) saturate(180%)",
+            border: "1px solid rgba(255,255,255,0.1)",
+            boxShadow:
+              "0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
+          }}
         >
+          {/* Top light line */}
+          <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full pointer-events-none" />
+
           {links.map((link) => {
             const active = location.pathname === link.path;
             const Icon = link.icon;
@@ -339,17 +350,64 @@ const Navbar = () => {
                 key={link.path}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
+                className="relative"
               >
                 <Link
                   to={link.path}
-                  className={`flex items-center justify-center w-10 h-10 rounded-full transition-all duration-300 ${
-                    active
-                      ? "text-[#ffffff] bg-white/10 shadow-inner shadow-white/30 opacity-80"
-                      : "text-gray-400 hover:text-white hover:bg-white/10 opacity-60"
-                  }`}
+                  className="relative flex items-center justify-center w-10 h-10 rounded-full"
                   title={link.label}
                 >
-                  <Icon size={20} />
+                  {/* Active background pill with spring animation */}
+                  {active && (
+                    <motion.span
+                      layoutId="activeDockPill"
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 100%)",
+                        boxShadow:
+                          "inset 0 2px 4px rgba(255,255,255,0.15), 0 0 12px rgba(255,255,255,0.08)",
+                      }}
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 20,
+                        mass: 0.8,
+                      }}
+                    />
+                  )}
+
+                  {/* Icon with color transition */}
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      scale: active ? [1, 1.15, 1] : 1,
+                    }}
+                    transition={{
+                      duration: 0.3,
+                      ease: "easeOut",
+                    }}
+                  >
+                    <Icon
+                      size={20}
+                      className={`transition-colors duration-200 ${
+                        active ? "text-white" : "text-gray-500"
+                      }`}
+                    />
+                  </motion.div>
+
+                  {/* Subtle glow ring when active */}
+                  {active && (
+                    <motion.span
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.1, duration: 0.3 }}
+                      className="absolute inset-0 rounded-full border border-white/20"
+                    />
+                  )}
                 </Link>
               </motion.div>
             );
