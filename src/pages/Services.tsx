@@ -195,43 +195,43 @@ const Services = () => {
                   {[
                     <img
                       src={image2}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image3}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image4}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image5}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image6}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image7}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image8}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image9}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image10}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                     <img
                       src={image11}
-                      className="h-50 mx-2 sm:mx-4 rounded-lg"
+                      className="h-50 mx-1.5 sm:mx-4 rounded-lg"
                     />,
                   ]}
                 </Marquee>
