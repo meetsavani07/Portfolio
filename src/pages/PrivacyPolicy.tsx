@@ -380,7 +380,7 @@ const PrivacyPolicy = () => {
                           <p className="text-xs text-gray-500 uppercase tracking-wider">
                             Phone
                           </p>
-                          <p className="text-sm text-white">+91 9824357565</p>
+                          <p className="text-sm text-white">+91 0000000000</p>
                         </div>
                       </a>
                     </div>

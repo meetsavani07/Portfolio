@@ -23,6 +23,11 @@ const TermsOfService = () => {
       icon: CheckCircle2,
     },
     { id: "liability", label: "Liability", icon: AlertCircle },
+    {
+      id: "projectabandonment",
+      label: "Project Abandonment",
+      icon: AlertCircle,
+    },
     { id: "termination", label: "Termination", icon: AlertCircle },
     { id: "contact", label: "Contact", icon: Mail },
   ];
@@ -54,14 +59,7 @@ const TermsOfService = () => {
           </p>
 
           <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
-            Last updated:{" "}
-            <span className="text-gray-300 font-semibold">
-              {new Date().toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
+            Last updated: 17-10-2025
           </p>
 
           {/* Connect Button */}
@@ -184,6 +182,19 @@ const TermsOfService = () => {
                       </p>
                     </div>
 
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <CheckCircle2 size={20} className="text-gray-400" />
+                        Client Responsibilities
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-8">
+                        Clients are responsible for providing all required
+                        content, assets, feedback, and approvals in a timely
+                        manner. Delays in communication or missing materials may
+                        impact project timelines and delivery dates.
+                      </p>
+                    </div>
+
                     <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300">
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <DollarSign size={20} className="text-gray-400" />
@@ -195,8 +206,7 @@ const TermsOfService = () => {
                             •
                           </span>
                           <span>
-                            20% - 30% advance payment is required before project
-                            commencement
+                            50% advance payment is required before work begins.
                           </span>
                         </li>
                         <li className="flex gap-2">
@@ -204,7 +214,9 @@ const TermsOfService = () => {
                             •
                           </span>
                           <span>
-                            The remaining balance is due before final delivery
+                            The remaining balance must be paid before final
+                            source files, design assets, or project ownership
+                            are transferred.{" "}
                           </span>
                         </li>
                         <li className="flex gap-2">
@@ -212,8 +224,8 @@ const TermsOfService = () => {
                             •
                           </span>
                           <span>
-                            Invoices are payable within 15 days from the invoice
-                            date
+                            Final payment is required before delivery of source
+                            files and project handoff.
                           </span>
                         </li>
                         <li className="flex gap-2">
@@ -226,6 +238,18 @@ const TermsOfService = () => {
                           </span>
                         </li>
                       </ul>
+                    </div>
+
+                    <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
+                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
+                        <CheckCircle2 size={20} className="text-gray-400" />
+                        Refund Policy
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-8">
+                        Payments made are non-refundable once work has
+                        commenced. If a project is cancelled by the client,
+                        payment for all completed work remains due.
+                      </p>
                     </div>
 
                     <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 hover:border-white/20 transition-colors duration-300">
@@ -294,9 +318,11 @@ const TermsOfService = () => {
                         <span className="text-gray-500 shrink-0 indent-2">
                           ✓
                         </span>
-                        <span>
-                          Showcase completed work in portfolios and promotional
-                          materials unless otherwise agreed
+                        <span>    
+                          Meet Savani retains the right to display completed
+                          work in portfolios, case studies, social media, and
+                          promotional materials unless otherwise agreed in
+                          writing.
                         </span>
                       </li>
                       <li className="flex gap-2">
@@ -330,6 +356,28 @@ const TermsOfService = () => {
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                       All services are provided "as is" without guarantees
                       beyond the agreed project scope.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Project Abandonment */}
+            <section id="projectabandonment" className="scroll-mt-32">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="flex-1">
+                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
+                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
+                      <AlertCircle size={24} className="text-gray-300" />
+                    </div>
+                    Project Abandonment
+                  </h2>
+                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify">
+                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed indent-8">
+                      If the client becomes unresponsive for 30 consecutive
+                      days, the project may be considered abandoned. Any
+                      completed work up to that point remains billable and
+                      project files may be archived.
                     </p>
                   </div>
                 </div>
@@ -407,8 +455,8 @@ const TermsOfService = () => {
                     </div>
                     <p className="text-xs sm:text-sm text-gray-400 mt-3">
                       We reserve the right to update these Terms of Service at
-                      any time. Clients will be notified of any significant
-                      changes via email.
+                      any time. Changes will be posted on this page with an
+                      updated revision date.
                     </p>
                   </div>
                 </div>
