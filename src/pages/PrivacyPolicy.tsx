@@ -213,14 +213,13 @@ const PrivacyPolicy = () => {
                     >
                       <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
                         <span className="text-gray-400">•</span>
-                        Automatically Collected Information
+                        Technical Information
                       </h3>
                       <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-4">
-                        When you visit our website, limited technical
-                        information may be collected automatically, including IP
-                        address, browser type, device information, pages
-                        visited, and general usage data. This information is
-                        used solely for performance and security purposes.
+                        Basic technical information such as browser type, device
+                        type, and website usage data may be collected
+                        automatically through hosting and analytics providers to
+                        improve website performance and security.
                       </p>
                     </motion.div>
                   </div>
@@ -246,23 +245,31 @@ const PrivacyPolicy = () => {
                     </h3>
                     <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
+                        </span>
                         <span>Deliver and manage freelance services</span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
+                        </span>
                         <span>
                           Communicate regarding inquiries, projects, and support
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
+                        </span>
                         <span>
                           Improve website performance and user experience
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
+                        </span>
                         <span>
                           Comply with legal obligations and protect our rights
                         </span>
@@ -285,28 +292,24 @@ const PrivacyPolicy = () => {
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify">
                     <h3 className="flex items-center text-lg text-white gap-2 leading-relaxed mb-4">
-                      
                       • We do not sell or rent your personal information.
                       Information may be shared only in the following cases:
                     </h3>
                     <ul className="space-y-2 text-sm sm:text-base text-gray-400">
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
+                        </span>
                         <span>
                           With trusted service providers (such as hosting or
                           payment platforms) strictly for service delivery
                         </span>
                       </li>
                       <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
-                        <span>When required by law or legal process</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">•</span>
-                        <span>
-                          In the event of a business transition, with prior
-                          notice
+                        <span className="text-gray-500 shrink-0 indent-4">
+                          •
                         </span>
+                        <span>When required by law or legal process</span>
                       </li>
                     </ul>
                   </div>
@@ -326,15 +329,10 @@ const PrivacyPolicy = () => {
                   </h2>
                   <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify indent-8">
                     <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                      Reasonable technical and organizational safeguards are
-                      used to protect your information, including secure
-                      hosting, encryption where applicable, and limited access
-                      to data.
-                    </p>
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                      While we take security seriously, no online system can be
-                      guaranteed to be completely secure. Use of our services is
-                      at your own risk.
+                      Reasonable measures are taken to protect personal
+                      information submitted through this website. However, no
+                      method of online transmission or storage is completely
+                      secure, and absolute security cannot be guaranteed.
                     </p>
                   </div>
                 </div>
@@ -386,8 +384,7 @@ const PrivacyPolicy = () => {
                     </div>
                     <p className="text-xs sm:text-sm text-gray-400 mt-6">
                       We may update this Privacy Policy periodically. We will
-                      notify you of any material changes by posting the new
-                      policy on this page and updating the "Last updated" date.
+                      notify you of any material changes...
                     </p>
                   </div>
                 </div>
