@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Shield,
@@ -6,12 +7,44 @@ import {
   Lock,
   Mail,
   Phone,
-  AlertCircle,
+  CircleAlert as AlertCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import JumpToTop from "../components/JumpToTop";
 
 const PrivacyPolicy = () => {
+  const [activeSection, setActiveSection] = useState("introduction");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = [
+        "introduction",
+        "information-collect",
+        "how-use",
+        "information-sharing",
+        "data-security",
+        "contact",
+      ];
+      const scrollPos = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavClick = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const tableOfContents = [
     { id: "introduction", label: "Introduction", icon: Shield },
     {
@@ -106,18 +139,23 @@ const PrivacyPolicy = () => {
               </h3>
               {tableOfContents.map((item, idx) => {
                 const Icon = item.icon;
+                const isActive = activeSection === item.id;
                 return (
-                  <motion.a
+                  <motion.button
                     key={item.id}
-                    href={`#${item.id}`}
+                    onClick={() => handleNavClick(item.id)}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + idx * 0.05 }}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-300"
+                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "text-white bg-white/15 shadow-inner shadow-white/10"
+                        : "text-gray-400 hover:text-white hover:bg-white/10"
+                    }`}
                   >
                     <Icon size={16} className="shrink-0" />
                     <span>{item.label}</span>
-                  </motion.a>
+                  </motion.button>
                 );
               })}
             </div>

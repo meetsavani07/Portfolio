@@ -1,19 +1,43 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import {
-  FileText,
-  Shield,
-  AlertCircle,
-  Mail,
-  Phone,
-  CheckCircle2,
-  Clock,
-  DollarSign,
-  RefreshCw,
-} from "lucide-react";
+import { FileText, Shield, CircleAlert as AlertCircle, Mail, Phone, CircleCheck as CheckCircle2, Clock, DollarSign, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import JumpToTop from "../components/JumpToTop";
 
 const TermsOfService = () => {
+  const [activeSection, setActiveSection] = useState("introduction");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = [
+        "introduction",
+        "project-terms",
+        "intellectual-property",
+        "liability",
+        "projectabandonment",
+        "termination",
+        "contact",
+      ];
+      const scrollPos = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavClick = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const tableOfContents = [
     { id: "introduction", label: "Introduction", icon: FileText },
     { id: "project-terms", label: "Project Terms", icon: Shield },
@@ -96,26 +120,31 @@ const TermsOfService = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="block"
+            className="hidden lg:block lg:self-start"
           >
-            <div className="sticky top-32 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
+            <div className="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
               <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
                 Table of Contents
               </h3>
               {tableOfContents.map((item, idx) => {
                 const Icon = item.icon;
+                const isActive = activeSection === item.id;
                 return (
-                  <motion.a
+                  <motion.button
                     key={item.id}
-                    href={`#${item.id}`}
+                    onClick={() => handleNavClick(item.id)}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + idx * 0.05 }}
-                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-300"
+                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "text-white bg-white/15 shadow-inner shadow-white/10"
+                        : "text-gray-400 hover:text-white hover:bg-white/10"
+                    }`}
                   >
                     <Icon size={16} className="shrink-0" />
                     <span>{item.label}</span>
-                  </motion.a>
+                  </motion.button>
                 );
               })}
             </div>
