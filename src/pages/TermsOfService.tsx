@@ -1,6 +1,16 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FileText, Shield, CircleAlert as AlertCircle, Mail, Phone, CircleCheck as CheckCircle2, Clock, DollarSign, RefreshCw } from "lucide-react";
+import {
+  FileText,
+  Shield,
+  CircleAlert as AlertCircle,
+  Mail,
+  Phone,
+  CircleCheck as CheckCircle2,
+  Clock,
+  DollarSign,
+  RefreshCw,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import JumpToTop from "../components/JumpToTop";
 
@@ -120,9 +130,9 @@ const TermsOfService = () => {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="hidden lg:block lg:self-start"
+            className="hidden lg:block lg:self-start lg:sticky lg:top-32"
           >
-            <div className="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
+            <div className="max-h-[calc(100vh-10rem)] overflow-y-auto shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
               <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
                 Table of Contents
               </h3>
@@ -347,7 +357,7 @@ const TermsOfService = () => {
                         <span className="text-gray-500 shrink-0 indent-2">
                           ✓
                         </span>
-                        <span>    
+                        <span>
                           Meet Savani retains the right to display completed
                           work in portfolios, case studies, social media, and
                           promotional materials unless otherwise agreed in
@@ -478,7 +488,7 @@ const TermsOfService = () => {
                           <p className="text-xs text-gray-500 uppercase tracking-wider">
                             Phone
                           </p>
-                          <p className="text-sm text-white">+91 9824357565</p>
+                          <p className="text-sm text-white">+91 0000000000</p>
                         </div>
                       </a>
                     </div>
