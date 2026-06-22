@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-transcity: 'Transcity', sans-serif; /* Brand / Logo */
+  --font-tinos: 'Tinos', serif;
+  --font-irish: 'Irish Grover', cursive; /* Fun / Playful */
+  --font-playfair: 'Playfair Display', serif; /* Headings */
+  --font-trade: "Trade Winds", system-ui; /* Headlines / Captions */
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; /* Body & UI */
+  --font-merriweather: 'Merriweather', serif; /* Subtext / Descriptions */
+  --font-pacifico: 'Pacifico', cursive; /* Decorative (Use Sparingly) */
+}
+
+
+body {
+  @apply bg-black;
+  overflow-x: hidden; 
+}
