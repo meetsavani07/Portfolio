@@ -18,6 +18,7 @@ code
 code1
 code2
 
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
