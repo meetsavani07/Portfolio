@@ -8,28 +8,487 @@ import {
   Mail,
   Phone,
   CircleAlert as AlertCircle,
+  type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import JumpToTop from "../components/JumpToTop";
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                 */
+/* ------------------------------------------------------------------ */
+
+const tableOfContents = [
+  { id: "introduction", label: "Introduction", icon: Shield, art: "01" },
+  {
+    id: "information-collect",
+    label: "Information Collected",
+    icon: Database,
+    art: "02",
+  },
+  { id: "how-use", label: "How We Use Information", icon: Eye, art: "03" },
+  {
+    id: "information-sharing",
+    label: "Information Sharing",
+    icon: AlertCircle,
+    art: "04",
+  },
+  { id: "data-security", label: "Data Security", icon: Lock, art: "05" },
+  { id: "contact", label: "Contact", icon: Mail, art: "06" },
+];
+
+/* ------------------------------------------------------------------ */
+/* Header                                                               */
+/* ------------------------------------------------------------------ */
+
+const PolicyHeader = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.1, duration: 0.6 }}
+    className="mb-20 sm:mb-24"
+  >
+    <div className="flex flex-col items-center sm:items-start border-b border-dashed border-white/15 pb-10">
+      <div className="text-center sm:text-left max-w-2xl">
+        <p className="text-xs font-mono uppercase tracking-[0.3em] text-white mb-4">
+          Privacy agreement
+        </p>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
+          Privacy <span className="text-gray-400">Policy</span>
+        </h1>
+        <p className="text-sm sm:text-base text-gray-400 font-merriweather mb-2">
+          Please read our Privacy Policy carefully to understand how we handle
+          your personal data and protect your privacy.
+        </p>
+        <p className="text-xs sm:text-sm text-gray-500 font-mono">
+          Effective 17 — 10 — 2025
+        </p>
+      </div>
+    </div>
+
+    <motion.div
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="flex justify-center sm:justify-start w-52 mt-10 mx-auto sm:mx-0"
+    >
+      <Link
+        to="/contact"
+        className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+      >
+        <motion.div
+          className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+          initial={{ x: "-100%" }}
+          whileHover={{ x: "100%" }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
+        />
+        <motion.span className="relative z-10 font-merriweather text-gray-300">
+          Back to contact
+        </motion.span>
+      </Link>
+    </motion.div>
+  </motion.div>
+);
+
+/* ------------------------------------------------------------------ */
+/* Sidebar                                                              */
+/* ------------------------------------------------------------------ */
+
+interface PolicySidebarProps {
+  activeSection: string;
+  onNavClick: (id: string) => void;
+}
+
+const PolicySidebar = ({ activeSection, onNavClick }: PolicySidebarProps) => {
+  const activeIndex = tableOfContents.findIndex((i) => i.id === activeSection);
+  const ROW_HEIGHT = 52;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.2, duration: 0.6 }}
+      className="hidden lg:block lg:self-stretch"
+    >
+      <div className="lg:sticky lg:top-32">
+        <p className="text-xs font-mono uppercase tracking-[0.3em] text-gray-500 mb-4 pl-1">
+          Articles
+        </p>
+
+        <div className="relative">
+          <div className="absolute left-3.75 top-0 bottom-0 w-px bg-white/10" />
+          <div
+            className="absolute left-2.5 w-2.75 h-2.75 rounded-full bg-white transition-all duration-500 ease-out"
+            style={{ top: `${activeIndex * ROW_HEIGHT + 6}px` }}
+          />
+
+          {tableOfContents.map((item, idx) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <motion.button
+                key={item.id}
+                onClick={() => onNavClick(item.id)}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + idx * 0.05 }}
+                style={{ height: ROW_HEIGHT }}
+                className="w-full flex items-center gap-3 pl-8 text-sm transition-colors duration-300 cursor-pointer text-left"
+              >
+                <span
+                  className={`font-mono text-xs w-6 shrink-0 transition-colors duration-300 ${
+                    isActive ? "text-white" : "text-gray-600"
+                  }`}
+                >
+                  {item.art}
+                </span>
+                <Icon
+                  size={14}
+                  className={`shrink-0 transition-colors duration-300 ${
+                    isActive ? "text-white" : "text-gray-600"
+                  }`}
+                />
+                <span
+                  className={`transition-colors duration-300 ${
+                    isActive ? "text-white" : "text-gray-500"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* InfoBlock — bordered sub-block used inside sections                 */
+/* ------------------------------------------------------------------ */
+
+interface InfoBlockProps {
+  icon?: LucideIcon;
+  title?: string;
+  children: React.ReactNode;
+}
+
+const InfoBlock = ({ icon: Icon, title, children }: InfoBlockProps) => (
+  <div className="border-l-2 border-white/10 pl-5 py-1">
+    {title && (
+      <h3 className="flex items-center gap-2 text-base font-semibold text-white mb-2">
+        {Icon && <Icon size={16} className="text-gray-500" />}
+        {title}
+      </h3>
+    )}
+    <div className="text-sm sm:text-[15px] text-gray-400 leading-relaxed">
+      {children}
+    </div>
+  </div>
+);
+
+/* ------------------------------------------------------------------ */
+/* Main content                                                         */
+/* ------------------------------------------------------------------ */
+
+interface PolicyMainContentProps {
+  activeSection: string;
+  onNavClick: (id: string) => void;
+}
+
+const PolicyMainContent = ({
+  activeSection,
+  onNavClick,
+}: PolicyMainContentProps) => (
+  <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
+    <PolicySidebar activeSection={activeSection} onNavClick={onNavClick} />
+
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.3, duration: 0.6 }}
+      className="lg:col-span-3 space-y-8"
+    >
+      <section
+        id="introduction"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              01
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <Shield size={20} className="text-gray-300" />
+              </div>
+              Introduction
+            </h2>
+            <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
+              Meet Savani ("we", "us", or "our") respects your privacy and is
+              committed to protecting the personal information you share with
+              us. This Privacy Policy explains how we collect, use, and
+              safeguard information when you visit our website or engage our
+              freelance services.
+            </p>
+            <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+              By using our website or services, you agree to the practices
+              described in this policy. If you do not agree, please discontinue
+              use of our services.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="information-collect"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              02
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <Database size={20} className="text-gray-300" />
+              </div>
+              Information We Collect
+            </h2>
+            <div className="space-y-6">
+              <InfoBlock icon={Database} title="Personal Information">
+                <p className="mb-3">
+                  We collect only the information you voluntarily provide, such
+                  as:
+                </p>
+                <ul className="space-y-2">
+                  <li className="flex gap-2">
+                    <span className="text-white shrink-0">•</span>
+                    <span>Name, email address, and phone number</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-white shrink-0">•</span>
+                    <span>Business or company details (if applicable)</span>
+                  </li>
+                  <li className="flex gap-2">
+                    <span className="text-white shrink-0">•</span>
+                    <span>Project requirements and related communication</span>
+                  </li>
+                </ul>
+              </InfoBlock>
+
+              <InfoBlock icon={Eye} title="Technical Information">
+                Basic technical information such as browser type, device type,
+                and website usage data may be collected automatically through
+                hosting and analytics providers to improve website performance
+                and security.
+              </InfoBlock>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="how-use"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              03
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <Eye size={20} className="text-gray-300" />
+              </div>
+              How We Use Your Information
+            </h2>
+            <InfoBlock title="We use collected information to:">
+              <ul className="space-y-2 mt-2">
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>Deliver and manage freelance services</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>
+                    Communicate regarding inquiries, projects, and support
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>Improve website performance and user experience</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>
+                    Comply with legal obligations and protect our rights
+                  </span>
+                </li>
+              </ul>
+            </InfoBlock>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="information-sharing"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              04
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <AlertCircle size={20} className="text-gray-300" />
+              </div>
+              Information Sharing & Disclosure
+            </h2>
+            <InfoBlock title="We do not sell or rent your personal information. Information may be shared only in the following cases:">
+              <ul className="space-y-2 mt-2">
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>
+                    With trusted service providers (such as hosting or payment
+                    platforms) strictly for service delivery
+                  </span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-white shrink-0">•</span>
+                  <span>When required by law or legal process</span>
+                </li>
+              </ul>
+            </InfoBlock>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="data-security"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              05
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <Lock size={20} className="text-gray-300" />
+              </div>
+              Data Security
+            </h2>
+            <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
+              Reasonable measures are taken to protect personal information
+              submitted through this website. However, no method of online
+              transmission or storage is completely secure, and absolute
+              security cannot be guaranteed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        className="scroll-mt-32 relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6"
+      >
+        <div className="flex items-start gap-5">
+          <div className="hidden sm:flex flex-col items-center shrink-0 w-12">
+            <span className="font-mono text-[11px] text-white tracking-widest">
+              ART.
+            </span>
+            <span className="font-playfair font-black text-3xl text-white/10 leading-none">
+              06
+            </span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
+              <div className="shrink-0 w-11 h-11 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
+                <Mail size={20} className="text-gray-300" />
+              </div>
+              Contact Information
+            </h2>
+            <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
+              If you have questions about this Privacy Policy or want to
+              exercise your privacy rights, contact us:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
+              <a
+                href="mailto:savanimeet11@gmail.com"
+                className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300 hover:shadow-white/20"
+              >
+                <Mail size={20} className="text-gray-400 shrink-0" />
+                <div>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider">
+                    Email
+                  </p>
+                  <p className="text-sm text-white">savanimeet11@gmail.com</p>
+                </div>
+              </a>
+              <a
+                href="tel:+919824357565"
+                className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300 hover:shadow-white/20"
+              >
+                <Phone size={20} className="text-gray-400 shrink-0" />
+                <div>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider">
+                    Phone
+                  </p>
+                  <p className="text-sm text-white">+91 98243 57565</p>
+                </div>
+              </a>
+            </div>
+            <p className="text-xs sm:text-sm text-gray-500">
+              We may update this Privacy Policy periodically. Changes will be
+              posted on this page with an updated revision date.
+            </p>
+          </div>
+        </div>
+      </section>
+    </motion.div>
+  </div>
+);
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                 */
+/* ------------------------------------------------------------------ */
 
 const PrivacyPolicy = () => {
   const [activeSection, setActiveSection] = useState("introduction");
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = [
-        "introduction",
-        "information-collect",
-        "how-use",
-        "information-sharing",
-        "data-security",
-        "contact",
-      ];
       const scrollPos = window.scrollY + 200;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
+      for (let i = tableOfContents.length - 1; i >= 0; i--) {
+        const el = document.getElementById(tableOfContents[i].id);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
+          setActiveSection(tableOfContents[i].id);
           break;
         }
       }
@@ -40,27 +499,8 @@ const PrivacyPolicy = () => {
 
   const handleNavClick = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-
-  const tableOfContents = [
-    { id: "introduction", label: "Introduction", icon: Shield },
-    {
-      id: "information-collect",
-      label: "Information Collected",
-      icon: Database,
-    },
-    { id: "how-use", label: "How We Use Information", icon: Eye },
-    {
-      id: "information-sharing",
-      label: "Information Sharing",
-      icon: AlertCircle,
-    },
-    { id: "data-security", label: "Data Security", icon: Lock },
-    { id: "contact", label: "Contact", icon: Mail },
-  ];
 
   return (
     <motion.section
@@ -68,368 +508,14 @@ const PrivacyPolicy = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-20 relative overflow-hidden"
+      className="pt-20 relative"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.6 }}
-          className="text-center mb-16 sm:mb-20"
-        >
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-black mb-4 leading-tight">
-            Privacy <span className="text-gray-400">Policy</span>
-          </h1>
-          <p className="text-sm sm:text-base text-gray-400 font-merriweather mb-8 max-w-2xl mx-auto">
-            Please read our Privacy Policy carefully to understand how we handle
-            your personal data and protect your privacy.
-          </p>
-
-          <p className="text-xs sm:text-sm text-gray-500 font-mono mb-8">
-            Last updated:{" "}
-            <span className="text-gray-300 font-semibold">
-              {new Date().toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
-          </p>
-
-          {/* Connect Button */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex justify-center w-52 mx-auto"
-          >
-            <Link
-              to="/contact"
-              className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
-            >
-              <motion.div
-                className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                initial={{ x: "-100%" }}
-                whileHover={{ x: "100%" }}
-                transition={{
-                  duration: 1.5,
-                  ease: "easeInOut",
-                }}
-              />
-
-              <motion.span className="relative z-10 font-merriweather text-gray-300">
-                Back To Contact
-              </motion.span>
-            </Link>
-          </motion.div>
-        </motion.div>
-
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
-          {/* Sidebar - Table of Contents (Desktop) */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="block"
-          >
-            <div className="sticky top-32 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 space-y-3">
-              <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 mb-4">
-                Table of Contents
-              </h3>
-              {tableOfContents.map((item, idx) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                return (
-                  <motion.button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + idx * 0.05 }}
-                    className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "text-white bg-white/15 shadow-inner shadow-white/10"
-                        : "text-gray-400 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    <Icon size={16} className="shrink-0" />
-                    <span>{item.label}</span>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* Main Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="lg:col-span-3 space-y-10 sm:space-y-12"
-          >
-            {/* Introduction */}
-            <section id="introduction" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-3">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
-                      <Shield size={24} className="text-gray-300" />
-                    </div>
-                    Introduction
-                  </h2>
-
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify indent-8">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-4">
-                      Meet Savani ("we", "us", or "our") respects your privacy
-                      and is committed to protecting the personal information
-                      you share with us. This Privacy Policy explains how we
-                      collect, use, and safeguard information when you visit our
-                      website or engage our freelance services.
-                    </p>
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                      By using our website or services, you agree to the
-                      practices described in this policy. If you do not agree,
-                      please discontinue use of our services.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Information We Collect */}
-            <section id="information-collect" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-6">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
-                      <Database size={24} className="text-gray-300" />
-                    </div>
-                    Information We Collect
-                  </h2>
-
-                  <div className="space-y-6">
-                    <motion.div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
-                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
-                        <span className="text-gray-400">•</span>
-                        Personal Information
-                      </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-3 indent-4">
-                        We collect only the information you voluntarily provide,
-                        such as:
-                      </p>
-                      <ul className="space-y-2 text-sm sm:text-base text-gray-400">
-                        <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0 indent-4">
-                            •
-                          </span>
-                          <span>Name, email address, and phone number</span>
-                        </li>
-                        <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0 indent-4">
-                            •
-                          </span>
-                          <span>
-                            Business or company details (if applicable)
-                          </span>
-                        </li>
-                        <li className="flex gap-2">
-                          <span className="text-gray-500 shrink-0 indent-4">
-                            •
-                          </span>
-                          <span>
-                            Project requirements and related communication
-                          </span>
-                        </li>
-                      </ul>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300"
-                    >
-                      <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-3">
-                        <span className="text-gray-400">•</span>
-                        Technical Information
-                      </h3>
-                      <p className="text-sm sm:text-base text-gray-400 leading-relaxed text-justify indent-4">
-                        Basic technical information such as browser type, device
-                        type, and website usage data may be collected
-                        automatically through hosting and analytics providers to
-                        improve website performance and security.
-                      </p>
-                    </motion.div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* How We Use Information */}
-            <section id="how-use" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
-                      <Eye size={24} className="text-gray-300" />
-                    </div>
-                    <span>How We Use Your Information</span>
-                  </h2>
-
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
-                    <h3 className="flex items-center text-lg text-white gap-2 leading-relaxed mb-4">
-                      <span className="text-gray-500 shrink-0">•</span>
-                      We use collected information to:
-                    </h3>
-                    <ul className="space-y-2 text-sm sm:text-base text-gray-400">
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>Deliver and manage freelance services</span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>
-                          Communicate regarding inquiries, projects, and support
-                        </span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>
-                          Improve website performance and user experience
-                        </span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>
-                          Comply with legal obligations and protect our rights
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Information Sharing */}
-            <section id="information-sharing" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                      <AlertCircle size={24} className="text-gray-300" />
-                    </div>
-                    Information Sharing & Disclosure
-                  </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300 text-justify">
-                    <h3 className="flex items-center text-lg text-white gap-2 leading-relaxed mb-4">
-                      • We do not sell or rent your personal information.
-                      Information may be shared only in the following cases:
-                    </h3>
-                    <ul className="space-y-2 text-sm sm:text-base text-gray-400">
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>
-                          With trusted service providers (such as hosting or
-                          payment platforms) strictly for service delivery
-                        </span>
-                      </li>
-                      <li className="flex gap-2">
-                        <span className="text-gray-500 shrink-0 indent-4">
-                          •
-                        </span>
-                        <span>When required by law or legal process</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Data Security */}
-            <section id="data-security" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                      <Lock size={24} className="text-gray-300" />
-                    </div>
-                    Data Security
-                  </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 space-y-4 text-justify indent-8">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                      Reasonable measures are taken to protect personal
-                      information submitted through this website. However, no
-                      method of online transmission or storage is completely
-                      secure, and absolute security cannot be guaranteed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Contact Information */}
-            <section id="contact" className="scroll-mt-32">
-              <div className="flex items-start gap-4 mb-24 sm:mb-6">
-                <div className="flex-1">
-                  <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-playfair font-black mb-4">
-                    <div className="shrink-0 w-12 h-12 sm:w-14 sm:h-14 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl flex items-center justify-center mt-1">
-                      <Mail size={24} className="text-gray-300" />
-                    </div>
-                    Contact Information
-                  </h2>
-                  <div className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 transition-colors duration-300">
-                    <p className="text-sm sm:text-base text-gray-400 leading-relaxed mb-6">
-                      If you have questions about this Privacy Policy or want to
-                      exercise your privacy rights, contact us:
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                      <a
-                        href="mailto:savanimeet11@gmail.com"
-                        className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300"
-                      >
-                        <Mail size={20} className="text-gray-400 shrink-0" />
-                        <div>
-                          <p className="text-xs text-gray-500 uppercase tracking-wider">
-                            Email
-                          </p>
-                          <p className="text-sm text-white">
-                            savanimeet11@gmail.com
-                          </p>
-                        </div>
-                      </a>
-                      <a
-                        href="tel:+919824357565"
-                        className="flex items-center gap-3 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300"
-                      >
-                        <Phone size={20} className="text-gray-400 shrink-0" />
-                        <div>
-                          <p className="text-xs text-gray-500 uppercase tracking-wider">
-                            Phone
-                          </p>
-                          <p className="text-sm text-white">+91 0000000000</p>
-                        </div>
-                      </a>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-400 mt-6">
-                      We may update this Privacy Policy periodically. We will
-                      notify you of any material changes...
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </motion.div>
-        </div>
+        <PolicyHeader />
+        <PolicyMainContent
+          activeSection={activeSection}
+          onNavClick={handleNavClick}
+        />
       </div>
       <JumpToTop />
     </motion.section>
