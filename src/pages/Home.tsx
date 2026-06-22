@@ -18,8 +18,6 @@ const Home: React.FC = () => {
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        // 'fixed' breaks on iOS Safari — use 'scroll' universally,
-        // it's imperceptible behind the blur overlay
         backgroundAttachment: "scroll",
       }}
       className="min-h-screen flex items-center relative overflow-hidden"
@@ -304,7 +302,7 @@ const Home: React.FC = () => {
                   />
                   <span className="text-xl sm:text-2xl">💼</span>
                 </div>
-                <div className="text-[10px] sm:text-xs text-gray-400 mb-0.5">
+                <div className="text-[10px] sm:text-xs text-gray-400">
                   Status
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-white">
