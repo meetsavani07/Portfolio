@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { clients, getClientStats } from '../constants/clients';
-import { Star, Quote, Users, Calendar } from 'lucide-react';
+import { Star, Quote, Users, Calendar, ArrowRight } from 'lucide-react';
 import { projects } from '../constants/portfolio';
 import defaultAvatar from '../assets/Gallery/none.png';
+import { Link } from 'react-router-dom';
 
 const ClientReviews: React.FC = () => {
   const clientStats = getClientStats();
@@ -119,10 +120,11 @@ const ClientReviews: React.FC = () => {
                   </div>
 
                   {/* Rating Stars */}
-                  <div className="flex gap-1 mb-4 sm:mb-5">
+                  <div className="flex gap-1 mb-4 sm:mb-5" aria-label={`Rated ${client.rating} out of 5 stars`}>
                     {Array.from({ length: client.rating }).map((_, i) => (
                       <motion.div
                         key={i}
+                        aria-hidden="true"
                         initial={{ scale: 0, rotate: -10 }}
                         animate={{ scale: 1, rotate: 0 }}
                         transition={{
@@ -178,6 +180,47 @@ const ClientReviews: React.FC = () => {
               </motion.div>
             );
           })}
+        </motion.div>
+
+        {/* CTA Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className="mt-20 text-center"
+        >
+          <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-10 sm:p-14 max-w-2xl mx-auto">
+            <p className="text-gray-500 text-xs font-mono tracking-widest uppercase mb-3">
+              Ready to work together?
+            </p>
+            <h3 className="text-2xl sm:text-3xl font-playfair font-black text-[#E1E1E1] mb-4 leading-tight">
+              Let's build something{" "}
+              <span className="text-gray-400 italic font-tinos">great</span>
+            </h3>
+            <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
+              Join 10+ happy clients who've trusted me to craft designs that communicate clearly and convert.
+            </p>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
+              <Link
+                to="/contact"
+                className="relative group inline-flex items-center gap-3 h-12 px-8 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-semibold overflow-hidden transition-all duration-300"
+              >
+                <motion.div
+                  className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                  animate={{ x: ["-100%", "100%"] }}
+                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }}
+                />
+                <span className="relative z-10 font-merriweather text-gray-300">Start a Project</span>
+                <motion.div
+                  className="relative z-10"
+                  animate={{ x: [0, 3, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <ArrowRight size={15} className="text-gray-300" />
+                </motion.div>
+              </Link>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </motion.section>

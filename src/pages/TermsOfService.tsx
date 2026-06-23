@@ -118,9 +118,9 @@ const TermsSidebar = ({ activeSection, onNavClick }: TermsSidebarProps) => {
         </p>
 
         <div className="relative">
-          <div className="absolute left-[15px] top-0 bottom-0 w-px bg-white/10" />
+          <div className="absolute left-3.75 top-0 bottom-0 w-px bg-white/10" />
           <div
-            className="absolute left-[10px] w-[11px] h-[11px] rounded-full bg-white transition-all duration-500 ease-out"
+            className="absolute left-2.5 w-2.75 h-2.75 rounded-full bg-white transition-all duration-500 ease-out"
             style={{ top: `${activeIndex * ROW_HEIGHT + 6}px` }}
           />
 

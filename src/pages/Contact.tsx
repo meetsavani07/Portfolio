@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 
 const Contact = () => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     if (!agreedToTerms) {
@@ -21,6 +22,8 @@ const Contact = () => {
       );
       return;
     }
+    e.preventDefault();
+    setSubmitted(true);
   };
 
   const handlePhoneClick = () => {
@@ -103,8 +106,26 @@ const Contact = () => {
             <p className="text-gray-400 text-xs sm:text-sm font-merriweather mt-2">
               Or fill out the form for detailed project requirements and quotes
             </p>
+            <p className="text-gray-500 text-xs font-mono mt-3 flex items-center justify-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-green-500 rounded-full inline-block" />
+              Usually replies within 24 hours
+            </p>
           </div>
         </motion.div>
+
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-10 p-6 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl text-center max-w-xl mx-auto"
+          >
+            <p className="text-2xl mb-2">🎉</p>
+            <h4 className="text-lg font-playfair font-black text-[#E1E1E1] mb-1">Message sent!</h4>
+            <p className="text-gray-400 text-sm font-merriweather">
+              Thanks for reaching out. I'll get back to you within 24 hours.
+            </p>
+          </motion.div>
+        )}
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Methods */}

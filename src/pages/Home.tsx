@@ -54,6 +54,9 @@ const Home: React.FC = () => {
                   Results
                 </span>
               </h1>
+              <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
+                Graphic & UI/UX Designer · Surat, India
+              </p>
             </motion.div>
 
             {/* Description */}
@@ -66,7 +69,7 @@ const Home: React.FC = () => {
                 text-[clamp(0.9rem,2vw,1.15rem)]
               "
             >
-              We merge bold strategy, compelling storytelling, and timeless
+              I merge bold strategy, compelling storytelling, and timeless
               design to craft unforgettable brand experiences that truly
               resonate.
             </motion.p>
