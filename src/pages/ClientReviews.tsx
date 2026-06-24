@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { clients, getClientStats } from '../constants/clients';
+import { clients, getClientStats } from '../constants/clientsreviews';
 import { Star, Quote, Users, Calendar, ArrowRight } from 'lucide-react';
 import { projects } from '../constants/portfolio';
 import defaultAvatar from '../assets/Gallery/none.png';
