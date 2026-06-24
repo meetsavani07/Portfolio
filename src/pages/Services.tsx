@@ -17,6 +17,8 @@ import {
   Palette,
   SplinePointer,
   Zap,
+  Search,
+  TrendingUp,
 } from "lucide-react";
 import image1 from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import image2 from "../assets/Gallery/Client/Street Feast food truck.png";
@@ -56,6 +58,18 @@ const Services = () => {
       title: "Pitch Deck Design",
       description:
         "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
+    },
+    {
+      icon: <Search />,
+      title: "Design Review",
+      description:
+        "I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product.",
+    },
+    {
+      icon: <TrendingUp />,
+      title: "UI/UX Improvement",
+      description:
+        "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
     },
     // {
     //   icon: <Monitor />,
@@ -109,7 +123,7 @@ const Services = () => {
 
         {/* ================= SERVICES GRID ================= */}
         <div className="relative mb-16">
-          <div className="grid sm:grid-cols-6 sm:grid-rows-3 gap-4 lg:gap-6 min-h-150">
+          <div className="grid sm:grid-cols-6 sm:grid-rows-4 gap-4 lg:gap-6 min-h-200">
             {/* Service 1 */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -127,7 +141,7 @@ const Services = () => {
                       {services[0].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs font-bold sm:text-sm leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs font-bold sm:text-sm leading-relaxed text-left">
                     {services[0].description}
                   </p>
                 </div>
@@ -156,7 +170,7 @@ const Services = () => {
                       {services[1].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-left">
                     {services[1].description}
                   </p>
                 </div>
@@ -180,7 +194,7 @@ const Services = () => {
                       {services[2].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-left">
                     {services[2].description}
                   </p>
                 </div>
@@ -255,15 +269,15 @@ const Services = () => {
                       {services[3].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-left">
                     {services[3].description}
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Service 5 */}
-            {/* <motion.div
+            {/* Service 5 — Design Review */}
+            <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
@@ -279,15 +293,15 @@ const Services = () => {
                       {services[4].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-left">
                     {services[4].description}
                   </p>
                 </div>
               </div>
-            </motion.div> */}
+            </motion.div>
 
-            {/* Service 6 */}
-            {/* <motion.div
+            {/* Service 6 — UI/UX Improvement */}
+            <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
@@ -303,12 +317,12 @@ const Services = () => {
                       {services[5].title}
                     </h3>
                   </div>
-                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-justify">
+                  <p className="text-gray-400 text-xs sm:text-sm font-bold leading-relaxed text-left">
                     {services[5].description}
                   </p>
                 </div>
               </div>
-            </motion.div> */}
+            </motion.div>
           </div>
         </div>
         {/* ================= MARQUEE ================= */}
