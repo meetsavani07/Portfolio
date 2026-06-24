@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
 import Portfolio from './pages/Portfolio';
-import MyJourney from './pages/MyJourney';
+// import MyJourney from './pages/MyJourney';
 import Contact from './pages/Contact';
 import ClientReviews from './pages/ClientReviews';
 import TermsOfService from './pages/TermsOfService';
@@ -50,7 +50,7 @@ function App() {
                   <Route path="/about" element={<About />} />
                   <Route path="/services" element={<Services />} />
                   <Route path="/portfolio" element={<Portfolio />} />
-                  <Route path="/myjourney" element={<MyJourney />} />
+                  {/* <Route path="/myjourney" element={<MyJourney />} /> */}
                   <Route path="/reviews" element={<ClientReviews />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/terms" element={<TermsOfService />} />
