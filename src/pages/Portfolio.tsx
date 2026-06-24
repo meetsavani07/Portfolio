@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye } from "lucide-react";
+import { Eye, ArrowRight } from "lucide-react";
 import { projects } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 import BottomSheet from "../components/BottomSheet";
+import { Link } from "react-router-dom";
+
+const categories = [
+  { id: "all", label: "All Projects" },
+  { id: "Branding", label: "Branding" },
+  { id: "UI/UX Design", label: "UI/UX Design" },
+  { id: "Promotional Design", label: "Promotional" },
+  { id: "Pitch Deck Design", label: "Pitch Deck" },
+  { id: "Concept Work", label: "Concept Work" },
+];
 
 const Portfolio = () => {
   const [filter, setFilter] = useState("all");
@@ -11,20 +21,10 @@ const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState<any>(null);
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
 
-  const categories = [
-    "all",
-    "Branding",
-    "UI/UX Design",
-    // "Social Media Design",
-    "Promotional Design",
-    "Pitch Deck Design",
-    "Concept Work",
-  ];
-
   const filteredProjects =
     filter === "all"
-      ? projects.filter((project) => project.category !== "Concept Work")
-      : projects.filter((project) => project.category === filter);
+      ? projects.filter((p) => p.category !== "Concept Work")
+      : projects.filter((p) => p.category === filter);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const openProjectModal = (project: any) => {
@@ -37,6 +37,8 @@ const Portfolio = () => {
     setIsBottomSheetOpen(false);
   };
 
+  const projectCount = filteredProjects.length;
+
   return (
     <motion.section
       id="portfolio"
@@ -45,127 +47,176 @@ const Portfolio = () => {
       exit={{ opacity: 0 }}
       className="pt-10 relative overflow-hidden"
     >
-      <div className="max-w-7xl Z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+        {/* HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          {/* Header */}
-          <div className="relative inline-block">
-            <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
-              Creative <span className="text-gray-400 font-tinos">Gallery</span>
-            </h2>
-          </div>
-          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto mb-6">
-            Curated collection of design work spanning branding, UI/UX, and
-            visual storytelling. Each project crafted with precision and
-            purpose.
+          <p className="text-xs font-mono tracking-[0.3em] text-gray-500 uppercase mb-4">My Work</p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] font-playfair font-black mb-4">
+            Creative{" "}
+            <span className="text-gray-400 font-tinos italic font-normal">Gallery</span>
+          </h2>
+          <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-2xl mx-auto leading-relaxed">
+            Curated collection of design work spanning branding, UI/UX, and visual storytelling.
+            Each project crafted with precision and purpose.
           </p>
-
-          {/* Project Menu Option */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {categories.map((category) => (
-              <motion.div
-                key={category}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="relative group"
-              >
-                {filter === category && (
-                  <motion.div
-                    className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full transition-all duration-500"
-                    animate={{}}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
-                )}
-
-                <button
-                  onClick={() => setFilter(category)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold sm:font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
-                    filter === category
-                      ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
-                      : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400 "
-                  }`}
-                >
-                  {filter === category && (
-                    <motion.div
-                      className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
-                      animate={{
-                        x: ["-100%", "100%"],
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatDelay: 2,
-                        ease: "easeInOut",
-                      }}
-                    />
-                  )}
-
-                  <span className="relative z-10">
-                    {category === "all" ? "All Projects" : category}
-                  </span>
-                </button>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Project Details */}
+        {/* FILTER TABS */}
+        <div className="flex flex-wrap justify-center gap-4 mb-4">
+          {categories.map((cat) => (
+            <motion.div
+              key={cat.id}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="relative group"
+            >
+              {filter === cat.id && (
+                <motion.div
+                  className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full transition-all duration-500"
+                  animate={{}}
+                  transition={{ duration: 3, repeat: Infinity }}
+                />
+              )}
+              <button
+                onClick={() => setFilter(cat.id)}
+                className={`relative px-4 py-2 rounded-full text-xs font-semibold sm:font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
+                  filter === cat.id
+                    ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
+                    : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400"
+                }`}
+              >
+                {filter === cat.id && (
+                  <motion.div
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                    animate={{ x: ["-100%", "100%"] }}
+                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Project count */}
+        <motion.p
+          key={filter}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center text-xs text-gray-600 font-mono mb-10"
+        >
+          {projectCount} {projectCount === 1 ? "project" : "projects"} shown
+        </motion.p>
+
+        {/* GALLERY GRID */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.7 }}
-            className="columns-1 sm:columns-2 lg:columns-4 gap-8"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4 }}
+            className="columns-1 sm:columns-2 lg:columns-4 gap-5"
           >
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, i) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="mb-8 break-inside-avoid rounded-2xl overflow-hidden group"
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3, delay: i * 0.03 }}
+                className="mb-5 break-inside-avoid group rounded-2xl overflow-hidden"
               >
-                <div className="relative overflow-hidden rounded-2xl">
+                {/* Image with hover overlay */}
+                <div className="relative overflow-hidden rounded-2xl cursor-pointer" onClick={() => openProjectModal(project)}>
                   <img
                     src={project.image || defaultImage}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.category} project by Meet Savani`}
                     loading="lazy"
-                    className="w-full max-h-full object-cover object-top transition-transform duration-300 group-hover:scale-105 cursor-pointer"
-                    onClick={() => openProjectModal(project)}
+                    className="w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-
-                  <div
-                    className=" absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
-                    onClick={() => openProjectModal(project)}
-                  >
-                    <div className="text-center">
-                      <Eye className="w-8 h-8 text-white mb-2 mx-auto" />
-                      <span className="text-white font-medium">
-                        View Details
-                      </span>
-                    </div>
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                    <p className="text-white text-sm font-semibold leading-tight mb-0.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                      {project.title}
+                    </p>
+                    <p className="text-gray-400 text-xs flex items-center gap-1.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                      <Eye size={12} />
+                      {project.category}
+                    </p>
                   </div>
                 </div>
+
+
               </motion.div>
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Empty state */}
+        {filteredProjects.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-24"
+          >
+            <p className="text-gray-600 text-sm font-mono mb-2">No projects in this category yet.</p>
+            <p className="text-gray-700 text-xs">Check back soon — new work is always in progress.</p>
+          </motion.div>
+        )}
+
+        {/* BOTTOM CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          className="mt-20 text-center"
+        >
+          <div className="rounded-3xl bg-[#0A0A0A] shadow-inner shadow-white/20 border border-white/5 p-10 sm:p-14 max-w-2xl mx-auto">
+            <p className="text-gray-500 text-xs font-mono tracking-widest uppercase mb-3">
+              Like what you see?
+            </p>
+            <h3 className="text-2xl sm:text-3xl font-playfair font-black text-[#E1E1E1] mb-4 leading-tight">
+              Let's create something{" "}
+              <span className="text-gray-400 italic font-tinos">together</span>
+            </h3>
+            <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
+              Every great brand starts with a conversation. Tell me about your project and let's build something memorable.
+            </p>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} className="inline-block">
+              <Link
+                to="/contact"
+                className="relative group inline-flex items-center gap-3 h-12 px-8 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-semibold overflow-hidden transition-all duration-300"
+              >
+                <motion.div
+                  className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                  animate={{ x: ["-100%", "100%"] }}
+                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5 }}
+                />
+                <span className="relative z-10 font-merriweather text-gray-300">Start a Project</span>
+                <motion.div
+                  className="relative z-10"
+                  animate={{ x: [0, 3, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <ArrowRight size={14} className="text-gray-400" />
+                </motion.div>
+              </Link>
+            </motion.div>
+          </div>
+        </motion.div>
+
       </div>
 
-      {/* Bottom Sheet */}
       <BottomSheet
         isOpen={isBottomSheetOpen}
         onClose={closeProjectModal}

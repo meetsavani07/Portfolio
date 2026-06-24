@@ -3,9 +3,35 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import avatar from "../assets/avatar/main.png";
 import { skills, tools } from "../constants/about";
-import { Mail, MessageSquareText, Linkedin } from "lucide-react";
+import {
+  Mail,
+  MessageSquareText,
+  Linkedin,
+  ArrowRight,
+  MapPin,
+  Briefcase,
+} from "lucide-react";
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.6 } as const,
+});
 
 const About: React.FC = () => {
+  const stats = [
+    { value: "10+", label: "Projects Delivered" },
+    { value: "1+", label: "Years Experience" },
+    { value: "5.0", label: "Client Rating" },
+    { value: "100%", label: "Passion" },
+  ];
+
+  const journey = [
+    { year: "2023", event: "Started freelance design practice" },
+    { year: "2024", event: "Expanded into UI/UX & product design" },
+    { year: "2025", event: "Built 10+ client brands across industries" },
+  ];
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -15,93 +41,95 @@ const About: React.FC = () => {
       className="pt-10 relative overflow-hidden"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.6 }}
-          className="mb-16"
-        >
-          <h1 className="text-2xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] text-center font-playfair font-black mb-4">
+        {/* HEADER */}
+        <motion.div {...fadeUp(0.1)} className="mb-16 text-center">
+          <p className="text-xs font-mono tracking-[0.3em] text-gray-500 uppercase mb-4">
+            About Me
+          </p>
+          <h1 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 font-tinos">Myself</span>
+            <span className="text-gray-400 font-tinos italic">Myself</span>
           </h1>
-          <p className="text-gray-500 text-sm sm:text-lg text-center font-merriweather max-w-2xl mx-auto">
-            A passionate designer crafting meaningful digital experiences through creativity and precision.
+          <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-xl mx-auto leading-relaxed">
+            A passionate designer crafting meaningful digital experiences
+            through creativity and precision.
           </p>
         </motion.div>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left Column - Profile Card */}
+        {/* BENTO GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* LEFT: Profile card — 4 cols */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="flex justify-center"
+            {...fadeUp(0.2)}
+            className="lg:col-span-4 flex flex-col gap-5"
           >
-            {/* Combined Profile Card */}
-            <div className="w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A]">
-              {/* Profile Image Section */}
-              <div className="relative">
-                <div className="flex items-center justify-center p-4 sm:p-8">
-                  <img
-                    src={avatar}
-                    alt="Meet Savani"
-                    className="w-full h-full object-contain rounded-2xl"
-                  />
+            {/* Profile image + identity */}
+            <div className="rounded-3xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A] flex flex-col items-center pt-8 px-6 pb-6">
+              <div className="relative mb-5">
+                <img
+                  src={avatar}
+                  alt="Meet Savani — Graphic and UI/UX Designer based in Surat, India"
+                  className="w-80 h-80 object-cover object-top rounded-2xl"
+                />
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#111] border border-white/10 rounded-full px-3 py-1.5 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                  <span className="text-xs text-gray-300 font-mono">
+                    Available for work
+                  </span>
                 </div>
               </div>
 
-              {/* Profile Info Section */}
-              <div className="px-4 sm:px-6">
-                <h2 className="text-xl sm:text-2xl font-playfair font-black text-gray-300 mb-2 text-center">
-                  Hello I am Meet Savani
-                </h2>
-                <p className="text-gray-400 text-sm font-merriweather mb-6 text-center">
-                  UI/UX Interaction Designer Based in Surat, India.
-                </p>
+              <h2 className="text-xl font-playfair font-black text-gray-200 mt-6 mb-1 text-center">
+                Meet Savani
+              </h2>
+              <p className="text-gray-500 text-xs font-mono text-center mb-1">
+                Graphic & UI/UX Designer
+              </p>
+              <div className="flex items-center gap-1 text-gray-600 text-xs font-mono mb-6">
+                <MapPin size={11} />
+                Surat, India
+              </div>
 
-                {/* Social Icons */}
-                <div className="flex items-center justify-center gap-4 mb-4">
+              {/* Social links */}
+              <div className="flex items-center gap-3 mb-6">
+                {[
+                  {
+                    href: "mailto:savanimeet11@gmail.com",
+                    icon: Mail,
+                    label: "Email Meet Savani",
+                  },
+                  {
+                    href: "https://wa.me/9824357565",
+                    icon: MessageSquareText,
+                    label: "WhatsApp Meet Savani",
+                  },
+                  {
+                    href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+                    icon: Linkedin,
+                    label: "LinkedIn profile",
+                  },
+                ].map(({ href, icon: Icon, label }) => (
                   <a
-                    href="mailto:savanimeet11@gmail.com"
-                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-black/60 border border-white/10 hover:border-white/30 transition-all duration-200"
                   >
-                    <Mail
-                      size={18}
-                      className="text-gray-400 hover:text-[#E1E1E1]"
-                    />
+                    <Icon size={16} className="text-gray-400" />
                   </a>
-                  <a
-                    href="https://wa.me/9824357565"
-                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
-                  >
-                    <MessageSquareText
-                      size={18}
-                      className="text-gray-400 hover:text-[#E1E1E1]"
-                    />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/meet-savani-30088931b/"
-                    className="p-3 hover:bg-white/10 rounded-lg transition-colors duration-200"
-                  >
-                    <Linkedin
-                      size={18}
-                      className="text-gray-400 hover:text-[#E1E1E1]"
-                    />
-                  </a>
-                </div>
+                ))}
+              </div>
 
-                {/* Connect Button */}
+              {/* CTA buttons */}
+              <div className="flex flex-col sm:flex-row gap-3 w-full">
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex justify-center items-center pb-4 sm:pb-6"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="flex-1"
                 >
                   <Link
                     to="/contact"
-                    className="relative group h-12 px-7 py-3 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
+                    className="relative group w-full h-11 flex items-center justify-center gap-2 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full overflow-hidden transition-all duration-300 font-semibold"
                   >
                     <motion.div
                       className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
@@ -110,90 +138,146 @@ const About: React.FC = () => {
                         duration: 1.5,
                         repeat: Infinity,
                         repeatDelay: 0.5,
-                        ease: "easeInOut",
                       }}
                     />
-                    <motion.span className="relative z-10 font-merriweather text-gray-300">
+                    <span className="relative z-10 font-merriweather text-gray-300 text-sm">
                       Let's Talk
-                    </motion.span>
+                    </span>
+                    <ArrowRight 
+                      size={13}
+                      className="relative z-10 text-gray-400"
+                    />
                   </Link>
                 </motion.div>
               </div>
             </div>
+
+            {/* Stats mini-grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {stats.map((s, i) => (
+                <motion.div
+                  key={s.label}
+                  {...fadeUp(0.3 + i * 0.05)}
+                  className="rounded-2xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-4 flex flex-col"
+                >
+                  <span className="text-2xl font-black text-[#E1E1E1] font-playfair">
+                    {s.value}
+                  </span>
+                  <span className="text-xs text-gray-500 font-mono mt-1 leading-tight">
+                    {s.label}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Right Column - Bio & Experience */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="space-y-6 sm:space-y-8"
-          >
-            {/* Bio Section Card */}
+          {/* RIGHT: Bio + Skills + Tools + Journey — 8 cols */}
+          <div className="lg:col-span-8 flex flex-col gap-5">
+            {/* Bio card */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] justify-center"
+              {...fadeUp(0.25)}
+              className="rounded-3xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-7 sm:p-9"
             >
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed text-justify">
-                I’m Meet Savani, a graphic and digital designer who builds
+              <p className="text-xs font-mono tracking-widest uppercase text-gray-500 mb-4">
+                Who I Am
+              </p>
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                I'm Meet Savani, a graphic and digital designer who builds
                 clean, functional, conversion-focused design systems. My work is
-                rooted in problem-solving—clarifying messages, strengthening
+                rooted in problem-solving — clarifying messages, strengthening
                 brand perception, and driving users toward meaningful action.
+              </p>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                Whether it's a brand identity, a UI/UX system, or a pitch deck,
+                every project I take on is an opportunity to solve a real
+                business problem through the power of design.
               </p>
             </motion.div>
 
-            {/* Skills Section Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A]"
-            >
-              <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
-                Skills
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {skills.map((skill, index) => (
-                  <motion.span
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4 + index * 0.05 }}
-                    className="px-2 sm:px-4 py-1 sm:py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
+            {/* Skills + Tools side by side */}
+            <div className="grid sm:grid-cols-2 gap-5">
+              <motion.div
+                {...fadeUp(0.35)}
+                className="rounded-3xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-7"
+              >
+                <p className="text-xs font-mono tracking-widest uppercase text-gray-500 mb-5">
+                  Skills
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill, index) => (
+                    <motion.span
+                      key={index}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.4 + index * 0.04 }}
+                      whileHover={{ scale: 1.05 }}
+                      className="px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/30 bg-black text-[#E1E1E1] text-xs font-medium transition-all duration-200 cursor-default"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
 
-            {/* Experience Section Card */}
+              <motion.div
+                {...fadeUp(0.4)}
+                className="rounded-3xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-7"
+              >
+                <p className="text-xs font-mono tracking-widest uppercase text-gray-500 mb-5">
+                  Tools
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {tools.map((tool, index) => (
+                    <motion.span
+                      key={index}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.4 + index * 0.04 }}
+                      whileHover={{ scale: 1.05 }}
+                      className="px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/30 bg-black text-[#E1E1E1] text-xs font-medium transition-all duration-200 cursor-default"
+                    >
+                      {tool}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Journey timeline */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="p-6 sm:p-8 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A]"
+              {...fadeUp(0.45)}
+              className="rounded-3xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-7 sm:p-9"
             >
-              <h3 className="text-sm font-mono text-gray-500 tracking-widest uppercase mb-6">
-                Tools
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {tools.map((skill, index) => (
-                  <motion.span
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.4 + index * 0.05 }}
-                    className="px-2 sm:px-4 py-1 sm:py-2 rounded-lg bg-black text-[#E1E1E1] text-sm  transition-all duration-200 cursor-default"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
+              <div className="flex items-center gap-3 mb-6">
+                <Briefcase size={15} className="text-gray-500" />
+                <p className="text-xs font-mono tracking-widest uppercase text-gray-500">
+                  My Journey
+                </p>
+              </div>
+              <div className="relative pl-5">
+                <div className="absolute left-0 top-0 bottom-0 w-px bg-white/10" />
+                <div className="space-y-7">
+                  {journey.map((item, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.5 + i * 0.1 }}
+                      className="relative"
+                    >
+                      <div className="absolute -left-5.25 top-1 w-2.5 h-2.5 rounded-full bg-white/20 border border-white/30" />
+                      <p className="text-xs font-mono text-gray-500 mb-1">
+                        {item.year}
+                      </p>
+                      <p className="text-sm text-gray-300 leading-relaxed">
+                        {item.event}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </motion.section>
