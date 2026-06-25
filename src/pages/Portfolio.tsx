@@ -48,7 +48,6 @@ const Portfolio = () => {
       className="pt-10 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-
         {/* HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -56,14 +55,19 @@ const Portfolio = () => {
           transition={{ delay: 0.1, duration: 0.6 }}
           className="text-center mb-14"
         >
-          <p className="text-xs font-mono tracking-[0.3em] text-gray-500 uppercase mb-4">My Work</p>
+          <p className="text-xs font-mono tracking-[0.3em] text-gray-500 uppercase mb-4">
+            My Work
+          </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] font-playfair font-black mb-4">
             Creative{" "}
-            <span className="text-gray-400 font-tinos italic font-normal">Gallery</span>
+            <span className="text-gray-400 font-tinos italic font-normal">
+              Gallery
+            </span>
           </h2>
           <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-2xl mx-auto leading-relaxed">
-            Curated collection of design work spanning branding, UI/UX, and visual storytelling.
-            Each project crafted with precision and purpose.
+            Curated collection of design work spanning branding, UI/UX, and
+            visual storytelling. Each project crafted with precision and
+            purpose.
           </p>
         </motion.div>
 
@@ -98,7 +102,11 @@ const Portfolio = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                    }}
                   />
                 )}
                 <span className="relative z-10">{cat.label}</span>
@@ -137,7 +145,10 @@ const Portfolio = () => {
                 className="mb-5 break-inside-avoid group rounded-2xl overflow-hidden"
               >
                 {/* Image with hover overlay */}
-                <div className="relative overflow-hidden rounded-2xl cursor-pointer" onClick={() => openProjectModal(project)}>
+                <div
+                  className="relative overflow-hidden rounded-2xl cursor-pointer"
+                  onClick={() => openProjectModal(project)}
+                >
                   <img
                     src={project.image || defaultImage}
                     alt={`${project.title} — ${project.category} project by Meet Savani`}
@@ -155,8 +166,6 @@ const Portfolio = () => {
                     </p>
                   </div>
                 </div>
-
-
               </motion.div>
             ))}
           </motion.div>
@@ -169,8 +178,12 @@ const Portfolio = () => {
             animate={{ opacity: 1 }}
             className="text-center py-24"
           >
-            <p className="text-gray-600 text-sm font-mono mb-2">No projects in this category yet.</p>
-            <p className="text-gray-700 text-xs">Check back soon — new work is always in progress.</p>
+            <p className="text-gray-600 text-sm font-mono mb-2">
+              No projects in this category yet.
+            </p>
+            <p className="text-gray-700 text-xs">
+              Check back soon — new work is always in progress.
+            </p>
           </motion.div>
         )}
 
@@ -190,9 +203,14 @@ const Portfolio = () => {
               <span className="text-gray-400 italic font-tinos">together</span>
             </h3>
             <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
-              Every great brand starts with a conversation. Tell me about your project and let's build something memorable.
+              Every great brand starts with a conversation. Tell me about your
+              project and let's build something memorable.
             </p>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} className="inline-block">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-block"
+            >
               <Link
                 to="/contact"
                 className="relative group inline-flex items-center gap-3 h-12 px-8 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-semibold overflow-hidden transition-all duration-300"
@@ -200,9 +218,15 @@ const Portfolio = () => {
                 <motion.div
                   className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                   animate={{ x: ["-100%", "100%"] }}
-                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5 }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    repeatDelay: 0.5,
+                  }}
                 />
-                <span className="relative z-10 font-merriweather text-gray-300">Start a Project</span>
+                <span className="relative z-10 font-merriweather text-gray-300">
+                  Start a Project
+                </span>
                 <motion.div
                   className="relative z-10"
                   animate={{ x: [0, 3, 0] }}
@@ -214,7 +238,6 @@ const Portfolio = () => {
             </motion.div>
           </div>
         </motion.div>
-
       </div>
 
       <BottomSheet

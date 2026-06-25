@@ -16,7 +16,6 @@ import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
 // Concept Work
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
 import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
-// import BeautyMakeup from "../assets/Gallery/Beauty-Makeup.jpg";
 import UpdateSoon from "../assets/Gallery/Update Soon.png";
 // import none from "../assets/Gallery/none.png";
 

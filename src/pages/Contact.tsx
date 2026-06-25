@@ -120,7 +120,9 @@ const Contact = () => {
             className="mb-10 p-6 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl text-center max-w-xl mx-auto"
           >
             <p className="text-2xl mb-2">🎉</p>
-            <h4 className="text-lg font-playfair font-black text-[#E1E1E1] mb-1">Message sent!</h4>
+            <h4 className="text-lg font-playfair font-black text-[#E1E1E1] mb-1">
+              Message sent!
+            </h4>
             <p className="text-gray-400 text-sm font-merriweather">
               Thanks for reaching out. I'll get back to you within 24 hours.
             </p>

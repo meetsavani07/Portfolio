@@ -143,7 +143,7 @@ const About: React.FC = () => {
                     <span className="relative z-10 font-merriweather text-gray-300 text-sm">
                       Let's Talk
                     </span>
-                    <ArrowRight 
+                    <ArrowRight
                       size={13}
                       className="relative z-10 text-gray-400"
                     />

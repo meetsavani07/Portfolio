@@ -1,10 +1,10 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { clients, getClientStats } from '../constants/clientsreviews';
-import { Star, Quote, Users, Calendar, ArrowRight } from 'lucide-react';
-import { projects } from '../constants/portfolio';
-import defaultAvatar from '../assets/Gallery/none.png';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { motion } from "framer-motion";
+import { clients, getClientStats } from "../constants/clientsreviews";
+import { Star, Quote, Users, Calendar, ArrowRight } from "lucide-react";
+import { projects } from "../constants/portfolio";
+import defaultAvatar from "../assets/Gallery/none.png";
+import { Link } from "react-router-dom";
 
 const ClientReviews: React.FC = () => {
   const clientStats = getClientStats();
@@ -25,7 +25,6 @@ const ClientReviews: React.FC = () => {
           transition={{ delay: 0.1, duration: 0.8 }}
           className="text-center mb-16 "
         >
-
           {/* Main Title */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-playfair font-black mb-4 leading-tight">
             <span className="text-[#E1E1E1]">Excellence</span>
@@ -33,7 +32,8 @@ const ClientReviews: React.FC = () => {
           </h2>
 
           <p className="text-gray-400 text-sm sm:text-base md:text-lg text-center font-merriweather max-w-2xl mx-auto leading-relaxed">
-            Building lasting partnerships through exceptional design and unwavering commitment to quality.
+            Building lasting partnerships through exceptional design and
+            unwavering commitment to quality.
           </p>
         </motion.div>
 
@@ -46,25 +46,26 @@ const ClientReviews: React.FC = () => {
         >
           {[
             {
-              label: 'Happy Clients',
-              value: projects.filter(p => p.category !== 'Concept Work').length,
-              suffix: '+',
+              label: "Happy Clients",
+              value: projects.filter((p) => p.category !== "Concept Work")
+                .length,
+              suffix: "+",
               icon: Users,
-              color: 'from-emerald-500/50 to-transparent '
+              color: "from-emerald-500/50 to-transparent ",
             },
             {
-              label: 'Satisfaction',
+              label: "Satisfaction",
               value: clientStats.averageRating,
-              suffix: '',
+              suffix: "",
               icon: Star,
-              color: 'from-yellow-500/50 to-transparent'
+              color: "from-yellow-500/50 to-transparent",
             },
             {
-              label: 'Experience',
-              value: '1+',
-              suffix: '',
+              label: "Experience",
+              value: "1+",
+              suffix: "",
               icon: Calendar,
-              color: 'from-blue-500/50 to-transparent'
+              color: "from-blue-500/50 to-transparent",
             },
           ].map((stat, index) => (
             <motion.div
@@ -78,11 +79,17 @@ const ClientReviews: React.FC = () => {
               <div className="absolute inset-0 bg-linear-to-br opacity-0 group-hover:opacity-100 transition-opacity duration-500  rounded-2xl sm:rounded-3xl"></div>
               <div className="relative p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-inner shadow-white/20 border border-white/5 bg-[#0A0A0A]/80 backdrop-blur-sm hover:border-white/10 transition-all duration-300">
                 <div className="flex items-start justify-between mb-3 sm:mb-4">
-                  <stat.icon size={20} className="text-gray-500 group-hover:text-gray-400 transition-colors" />
-                  <div className={`w-2 h-2 rounded-full bg-linear-to-r ${stat.color}`}></div>
+                  <stat.icon
+                    size={20}
+                    className="text-gray-500 group-hover:text-gray-400 transition-colors"
+                  />
+                  <div
+                    className={`w-2 h-2 rounded-full bg-linear-to-r ${stat.color}`}
+                  ></div>
                 </div>
                 <p className="text-2xl sm:text-3xl md:text-4xl font-black text-[#E1E1E1] mb-1 sm:mb-2">
-                  {stat.value}{stat.suffix}
+                  {stat.value}
+                  {stat.suffix}
                 </p>
                 <p className="text-xs sm:text-sm text-gray-500 font-inter tracking-wide">
                   {stat.label}
@@ -120,7 +127,10 @@ const ClientReviews: React.FC = () => {
                   </div>
 
                   {/* Rating Stars */}
-                  <div className="flex gap-1 mb-4 sm:mb-5" aria-label={`Rated ${client.rating} out of 5 stars`}>
+                  <div
+                    className="flex gap-1 mb-4 sm:mb-5"
+                    aria-label={`Rated ${client.rating} out of 5 stars`}
+                  >
                     {Array.from({ length: client.rating }).map((_, i) => (
                       <motion.div
                         key={i}
@@ -129,7 +139,7 @@ const ClientReviews: React.FC = () => {
                         animate={{ scale: 1, rotate: 0 }}
                         transition={{
                           delay: 0.9 + index * 0.1 + i * 0.05,
-                          type: 'spring',
+                          type: "spring",
                           stiffness: 300,
                         }}
                       >
@@ -198,9 +208,14 @@ const ClientReviews: React.FC = () => {
               <span className="text-gray-400 italic font-tinos">great</span>
             </h3>
             <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
-              Join 10+ happy clients who've trusted me to craft designs that communicate clearly and convert.
+              Join 10+ happy clients who've trusted me to craft designs that
+              communicate clearly and convert.
             </p>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-block"
+            >
               <Link
                 to="/contact"
                 className="relative group inline-flex items-center gap-3 h-12 px-8 shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-full font-semibold overflow-hidden transition-all duration-300"
@@ -208,13 +223,24 @@ const ClientReviews: React.FC = () => {
                 <motion.div
                   className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                   animate={{ x: ["-100%", "100%"] }}
-                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    repeatDelay: 0.5,
+                    ease: "easeInOut",
+                  }}
                 />
-                <span className="relative z-10 font-merriweather text-gray-300">Start a Project</span>
+                <span className="relative z-10 font-merriweather text-gray-300">
+                  Start a Project
+                </span>
                 <motion.div
                   className="relative z-10"
                   animate={{ x: [0, 3, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 >
                   <ArrowRight size={15} className="text-gray-300" />
                 </motion.div>

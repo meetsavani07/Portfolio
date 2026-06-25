@@ -32,7 +32,6 @@ import image9 from "../assets/Gallery/Client/Flight Ticket Booking Services Inst
 import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
-
 const Services = () => {
   const services = [
     {
