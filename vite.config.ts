@@ -1,13 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-// import sharp from "vite-plugin-sharp";
+import sharp from "vite-plugin-sharp";
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    // sharp(), // ✅ Safe image optimization
+    sharp(), // ✅ Safe image optimization
   ],
 });
