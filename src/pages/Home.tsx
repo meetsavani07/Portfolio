@@ -55,10 +55,10 @@ const Home: React.FC = () => {
                 </span>
               </h1>
               <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
-                Graphic & UI/UX Designer · Surat, India
+                Portfolio Showcase · Graphic & UI/UX Designer  
               </p>
             </motion.div>
-
+            
             {/* Description */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
