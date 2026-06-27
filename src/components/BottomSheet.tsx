@@ -77,7 +77,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     };
     if (isOpen) document.addEventListener("keydown", onEsc);
     return () => document.removeEventListener("keydown", onEsc);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   useEffect(() => {
@@ -396,22 +396,6 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         {activeImage + 1} / {galleryImages.length}
                       </span>
                     </div>
-
-                    <div className="rounded-2xl overflow-hidden border border-white/10 mb-3">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.img
-                          key={`slider-${activeImage}`}
-                          src={galleryImages[activeImage]}
-                          alt={`${project.title} — image ${activeImage + 1}`}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="w-full object-contain"
-                        />
-                      </AnimatePresence>
-                    </div>
-
                     <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
                       {galleryImages.map((img, i) => (
                         <motion.button
@@ -433,6 +417,21 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           />
                         </motion.button>
                       ))}
+                    </div>
+
+                    <div className="rounded-2xl overflow-hidden border border-white/10 mb-3">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.img
+                          key={`slider-${activeImage}`}
+                          src={galleryImages[activeImage]}
+                          alt={`${project.title} — image ${activeImage + 1}`}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="w-full object-contain"
+                        />
+                      </AnimatePresence>
                     </div>
                   </motion.div>
                 )}
