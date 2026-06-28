@@ -16,7 +16,7 @@ import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
 // Concept Work
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
 import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
-import UpdateSoon from "../assets/Gallery/Update Soon.png";
+// import UpdateSoon from "../assets/Gallery/Update Soon.png";
 // import none from "../assets/Gallery/none.png";
 
 export interface Project {
@@ -182,22 +182,21 @@ export const projects: Project[] = [
     introduction:
       "Snip Hair is a professional hair salon offering high-quality haircuts, coloring, blow-dry, and makeup extension services. The goal of this project was to design a promotional social media poster that communicates luxury and trust while highlighting a limited-time discount. Using soft neutral tones, lifestyle imagery, and structured typography, the design balances elegance with clarity, ensuring strong visual impact and clear service communication.",
   },
-
-  {
-    id: "Update Soon",
-    title: "Update Soon",
-    category: "Update Soon",
-    client: "Update Soon",
-    service: "Update Soon",
-    datetime: "Update Soon",
-    image: UpdateSoon,
-    gallery: [UpdateSoon],
-    technologies: ["Update Soon"],
-    description: "Update Soon",
-    introduction: "Update Soon",
-    problem: [],
-    solution: "Update Soon",
-  },
+  // {
+  //   id: "Update Soon",
+  //   title: "Update Soon",
+  //   category: "Update Soon",
+  //   client: "Update Soon",
+  //   service: "Update Soon",
+  //   datetime: "Update Soon",
+  //   image: UpdateSoon,
+  //   gallery: [UpdateSoon],
+  //   technologies: ["Update Soon"],
+  //   description: "Update Soon",
+  //   introduction: "Update Soon",
+  //   problem: [],
+  //   solution: "Update Soon",
+  // },
 
   // Concept Work
   {

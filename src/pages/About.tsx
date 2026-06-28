@@ -20,10 +20,10 @@ const fadeUp = (delay = 0) => ({
 
 const About: React.FC = () => {
   const stats = [
-    { value: "10+", label: "Projects Delivered" },
-    { value: "1+", label: "Years Experience" },
+    { value: "8+", label: "Industries Served" },
+    { value: "3", label: "Revision Rounds" },
+    { value: "24h", label: "Avg. Response" },
     { value: "5.0", label: "Client Rating" },
-    { value: "100%", label: "Passion" },
   ];
 
   const journey = [
@@ -48,7 +48,7 @@ const About: React.FC = () => {
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
             Let Me Introduce{" "}
-            <span className="text-gray-400 font-tinos italic">Myself</span>
+            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">Myself</span>
           </h1>
           <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-xl mx-auto leading-relaxed">
             A passionate designer crafting meaningful digital experiences
@@ -66,6 +66,7 @@ const About: React.FC = () => {
             {/* Profile image + identity */}
             <div className="rounded-3xl overflow-hidden shadow-inner shadow-white/20 bg-[#0A0A0A] flex flex-col items-center pt-8 px-6 pb-6">
               <div className="relative mb-5">
+                <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 pointer-events-none z-10" />
                 <img
                   src={avatar}
                   alt="Meet Savani — Graphic and UI/UX Designer based in Surat, India"
@@ -120,7 +121,7 @@ const About: React.FC = () => {
                 ))}
               </div>
 
-              {/* CTA buttons */}
+              {/* CTA */}
               <div className="flex flex-col sm:flex-row gap-3 w-full">
                 <motion.div
                   whileHover={{ scale: 1.04 }}
@@ -152,7 +153,6 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            {/* Stats mini-grid */}
             <div className="grid grid-cols-2 gap-3">
               {stats.map((s, i) => (
                 <motion.div

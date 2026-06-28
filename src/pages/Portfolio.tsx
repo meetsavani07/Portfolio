@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, ArrowRight } from "lucide-react";
+import { Eye, ArrowRight, BadgeCheck, Lightbulb } from "lucide-react";
 import { projects } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 import BottomSheet from "../components/BottomSheet";
@@ -15,6 +15,31 @@ const categories = [
   { id: "Concept Work", label: "Concept Work" },
 ];
 
+const ProjectBadge = ({ category }: { category: string }) => {
+  const isConcept = category === "Concept Work";
+  return (
+    <span
+      className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+        isConcept
+          ? "border-yellow-500/30 bg-yellow-500/10 text-yellow-400"
+          : "border-green-500/30 bg-green-500/10 text-green-400"
+      }`}
+    >
+      {isConcept ? (
+        <>
+          <Lightbulb size={9} />
+          Concept
+        </>
+      ) : (
+        <>
+          <BadgeCheck size={9} />
+          Client Work
+        </>
+      )}
+    </span>
+  );
+};
+
 const Portfolio = () => {
   const [filter, setFilter] = useState("all");
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,6 +50,14 @@ const Portfolio = () => {
     filter === "all"
       ? projects.filter((p) => p.category !== "Concept Work")
       : projects.filter((p) => p.category === filter);
+  const visibleProjects = filteredProjects.filter((p) => {
+    const isPlaceholder =
+      !p.image ||
+      p.image === defaultImage ||
+      p.title?.toLowerCase().includes("update soon") ||
+      p.title?.toLowerCase().includes("coming soon");
+    return !isPlaceholder;
+  });
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const openProjectModal = (project: any) => {
@@ -37,7 +70,7 @@ const Portfolio = () => {
     setIsBottomSheetOpen(false);
   };
 
-  const projectCount = filteredProjects.length;
+  const projectCount = visibleProjects.length;
 
   return (
     <motion.section
@@ -60,7 +93,7 @@ const Portfolio = () => {
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] font-playfair font-black mb-4">
             Creative{" "}
-            <span className="text-gray-400 font-tinos italic font-normal">
+            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
               Gallery
             </span>
           </h2>
@@ -84,17 +117,13 @@ const Portfolio = () => {
               className="relative group"
             >
               {filter === cat.id && (
-                <motion.div
-                  className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full transition-all duration-500"
-                  animate={{}}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
+                <motion.div className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full" />
               )}
               <button
                 onClick={() => setFilter(cat.id)}
                 className={`relative px-4 py-2 rounded-full text-xs font-semibold sm:font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
                   filter === cat.id
-                    ? "shadow-inner shadow-white/20 bg-[#0A0A0A]"
+                    ? "shadow-inner shadow-white/20 bg-[#0A0A0A] text-white"
                     : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400"
                 }`}
               >
@@ -135,7 +164,7 @@ const Portfolio = () => {
             transition={{ duration: 0.4 }}
             className="columns-1 sm:columns-2 lg:columns-4 gap-5"
           >
-            {filteredProjects.map((project, i) => (
+            {visibleProjects.map((project, i) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -144,20 +173,24 @@ const Portfolio = () => {
                 transition={{ duration: 0.3, delay: i * 0.03 }}
                 className="mb-5 break-inside-avoid group rounded-2xl overflow-hidden"
               >
-                {/* Image with hover overlay */}
                 <div
                   className="relative overflow-hidden rounded-2xl cursor-pointer"
                   onClick={() => openProjectModal(project)}
                 >
                   <img
-                    src={project.image || defaultImage}
+                    src={project.image}
                     alt={`${project.title} — ${project.category} project by Meet Savani`}
                     loading="lazy"
                     className="w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                    <p className="text-white text-sm font-semibold leading-tight mb-0.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+
+                  <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 gap-1">
+                    {/* Badge at top of overlay */}
+                    <div className="absolute top-3 left-3">
+                      <ProjectBadge category={project.category} />
+                    </div>
+
+                    <p className="text-white text-sm font-semibold leading-tight translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                       {project.title}
                     </p>
                     <p className="text-gray-400 text-xs flex items-center gap-1.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">
@@ -172,7 +205,7 @@ const Portfolio = () => {
         </AnimatePresence>
 
         {/* Empty state */}
-        {filteredProjects.length === 0 && (
+        {visibleProjects.length === 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
