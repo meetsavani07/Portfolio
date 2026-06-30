@@ -2,7 +2,7 @@ import type React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import avatar from "../assets/avatar/main.png";
-import { skills, tools } from "../constants/about";
+import { skills, tools, stats, journey } from "../constants/about";
 import {
   Mail,
   MessageSquareText,
@@ -19,19 +19,6 @@ const fadeUp = (delay = 0) => ({
 });
 
 const About: React.FC = () => {
-  const stats = [
-    { value: "8+", label: "Industries Served" },
-    { value: "3", label: "Revision Rounds" },
-    { value: "24h", label: "Avg. Response" },
-    { value: "5.0", label: "Client Rating" },
-  ];
-
-  const journey = [
-    { year: "2023", event: "Started freelance design practice" },
-    { year: "2024", event: "Expanded into UI/UX & product design" },
-    { year: "2025", event: "Built 10+ client brands across industries" },
-  ];
-
   return (
     <motion.section
       initial={{ opacity: 0 }}

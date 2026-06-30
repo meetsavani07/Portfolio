@@ -340,6 +340,13 @@ const Contact = () => {
                 )}
               </motion.div>
 
+              {/* Helper text instead of changing the button's own label */}
+              {!agreedToTerms && (
+                <p className="text-xs text-gray-500 font-mono text-center -mt-2">
+                  Please agree to the terms above to continue
+                </p>
+              )}
+
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -367,9 +374,7 @@ const Contact = () => {
                         : {}
                     }
                   >
-                    {agreedToTerms
-                      ? "Let's Start My Project"
-                      : "Please Agree to Terms"}
+                    Send Message
                   </motion.span>
 
                   {agreedToTerms && (

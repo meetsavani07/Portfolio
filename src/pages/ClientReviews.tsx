@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { clients, getClientStats } from "../constants/clientsreviews";
 import { Star, Quote, Users, Calendar, ArrowRight } from "lucide-react";
-import { projects } from "../constants/portfolio";
 import { Link } from "react-router-dom";
 
 const ClientAvatar = ({
@@ -84,8 +83,8 @@ const ClientReviews: React.FC = () => {
         >
           {[
             {
-              label: "Happy Clients",
-              value: `${projects.filter((p) => p.category !== "Concept Work").length}+`,
+              label: "Client Reviews",
+              value: `${clients.length}+`,
               icon: Users,
               color: "from-emerald-500/50 to-transparent",
             },
@@ -96,8 +95,8 @@ const ClientReviews: React.FC = () => {
               color: "from-yellow-500/50 to-transparent",
             },
             {
-              label: "Experience",
-              value: "1+",
+              label: "5-Star Reviews",
+              value: `${clients.filter((c) => c.rating === 5).length}`,
               icon: Calendar,
               color: "from-blue-500/50 to-transparent",
             },
@@ -214,7 +213,7 @@ const ClientReviews: React.FC = () => {
               <span className="text-gray-400 italic font-tinos">great</span>
             </h3>
             <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
-              Join 10+ happy clients who've trusted me to craft designs that
+              Join the growing list of clients who've trusted me to craft designs that
               communicate clearly and convert.
             </p>
             <motion.div

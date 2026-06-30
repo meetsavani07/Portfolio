@@ -38,7 +38,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "Vanshi-Infotech-Pitch-Deck",
-    title: "Vanshi Infotech",
+    title: "Vanshi Infotech — Deck Design Process",
     category: "Pitch Deck Design",
     client: "Vanshi Infotech",
     service: "Pitch Deck Design",
@@ -46,9 +46,9 @@ export const projects: Project[] = [
     image: PitchDeckDesign,
     technologies: ["Figma"],
     description:
-      "Graph Studio is a creative photographic studio focused on delivering high-quality visual storytelling. This project presents a modern and professional presentation designed to showcase the studio’s services, portfolio, and artistic expertise.",
+      "A behind-the-scenes look at the Figma workspace used to design Vanshi Infotech's pitch deck — slide layouts, typography systems, and component structure shown in progress, alongside the studio's photographic storytelling services, portfolio, and artistic expertise.",
     introduction:
-      "The presentation for Graph Studio was designed to reflect creativity, professionalism, and strong visual identity. Using a clean layout, bold typography, and high-impact imagery, the design highlights the studio’s photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility",
+      "This view captures the working canvas behind the Vanshi Infotech presentation, showing how the slide system, layout grid, and visual language were structured before final export. Using a clean layout, bold typography, and high-impact imagery, the deck itself highlights the studio's photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility.",
     problem: [],
     solution: "",
   },
