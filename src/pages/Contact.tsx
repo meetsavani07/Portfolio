@@ -157,7 +157,7 @@ const Contact = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + index * 0.1 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group flex items-center gap-4 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300 hover:border hover:border-white/10 cursor-pointer"
+                    className="group flex items-center gap-4 p-4 shadow-inner shadow-white/10 bg-[#0A0A0A] rounded-2xl transition-all duration-300 cursor-pointer"
                   >
                     <div className="w-12 h-12 rounded-2xl shadow-inner shadow-white/20 bg-[#0A0A0A] flex items-center justify-center shrink-0 text-gray-400 group-hover:text-white transition-colors duration-300">
                       {method.icon}
