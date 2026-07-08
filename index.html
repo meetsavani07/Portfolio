@@ -29,7 +29,7 @@
 
 
   <!-- Primary SEO -->
-  <title>Meet Savani | Graphic Designer</title>
+  <title>Meet Savani</title>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -84,72 +84,50 @@
   }
   </script>
 
-  <!-- Title Changer with Typewriter Reveal -->
   <script>
-    function flashTitle() {
-      var originalTitle = document.title;
-      var revealText = "Portfolio Showcase, GraphicDesigner, UI/UX Designer";
- 
-      var typeIntervalId = null;
-      var flashIntervalId = null;
- 
-      function stopAll() {
-        if (typeIntervalId) clearInterval(typeIntervalId);
-        if (flashIntervalId) clearInterval(flashIntervalId);
-        typeIntervalId = null;
-        flashIntervalId = null;
-        document.title = originalTitle;
-      }
- 
-      function startTyping() {
-        var i = 0;
+    (function () {
+      // ==========================
+      // SETTINGS
+      // ==========================
+      const titles = [
+        "Portfolio Showcase",
+        "UI/UX Designer",
+        "Brand Identity Designer",
+        "Graphic Designer"
+      ];
+
+      const typingSpeed = 100;   // ms per character
+      const holdTime = 3000;     // Stay after typing (3 seconds)
+
+      let titleIndex = 0;
+
+      function typeTitle(text, callback) {
+        let i = 0;
         document.title = "";
- 
-        typeIntervalId = setInterval(function () {
+
+        const typing = setInterval(() => {
+          document.title = text.substring(0, i + 1);
           i++;
-          document.title = revealText.substring(0, i);
- 
-          if (i >= revealText.length) {
-            clearInterval(typeIntervalId);
-            typeIntervalId = null;
-            startFlashing();
+
+          if (i >= text.length) {
+            clearInterval(typing);
+
+            setTimeout(() => {
+              callback();
+            }, holdTime);
           }
-        }, 80); // typing speed (ms per character)
+        }, typingSpeed);
       }
- 
-      function startFlashing() {
-        var isFlash = false;
- 
-        flashIntervalId = setInterval(function () {
-          isFlash = !isFlash;
-          document.title = isFlash ? revealText : originalTitle;
-        }, 100); // flash speed (ms per swap)
+
+      function startAnimation() {
+        typeTitle(titles[titleIndex], () => {
+          titleIndex = (titleIndex + 1) % titles.length;
+          startAnimation();
+        });
       }
- 
-      function handleHidden() {
-        stopAll();
-        startTyping();
-      }
- 
-      function handleVisible() {
-        stopAll();
-      }
- 
-      // visibilitychange is the reliable, modern way to detect tab switches
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          handleHidden();
-        } else {
-          handleVisible();
-        }
-      });
- 
-      // blur/focus as a fallback for older browsers / window switching
-      window.addEventListener("blur", handleHidden);
-      window.addEventListener("focus", handleVisible);
-    }
- 
-    window.addEventListener("load", flashTitle);
+
+      startAnimation();
+    })();
   </script>
 
   <!-- Google tag (gtag.js) -->
