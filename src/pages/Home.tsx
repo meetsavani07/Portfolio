@@ -34,7 +34,7 @@ const Home: React.FC = () => {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed',
+        backgroundAttachment: 'scroll',
       }}
       className="min-h-screen flex items-center relative overflow-hidden"
     >
