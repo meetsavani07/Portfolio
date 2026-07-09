@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Monitor, ArrowRight, CheckCircle2, Circle, Palette, Star, TrendingUp, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import BG from "../assets/BackGround/Home.jpeg";
 import { projects } from "../constants/portfolio";
 import { clients } from "../constants/clientsreviews";
 
@@ -36,13 +35,6 @@ const Home: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 1.2, ease: "easeInOut" }}
       id="home"
-      style={{
-        backgroundImage: `url(${BG})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "scroll",
-      }}
       className="min-h-screen flex items-center relative overflow-hidden"
     >
       {/* Overlay */}
