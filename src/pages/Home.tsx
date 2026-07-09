@@ -11,7 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-// import BG from "../assets/BackGround/Home.jpeg";
+import BG from "../assets/BackGround/Home.jpeg";
 import { projects } from "../constants/portfolio";
 import { clients } from "../constants/clientsreviews";
 
@@ -46,13 +46,15 @@ const Home: React.FC = () => {
       transition={{ duration: 1.2, ease: "easeInOut" }}
       id="home"
       style={{
-        // backgroundImage: `url(${BG})`,
+        backgroundImage: `url(${BG})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
-        backgroundAttachment: "fixed",
+        // FIX: backgroundAttachment removed from here — it caused a visible
+        // rendering-corruption glitch (torn/static band) on mobile Chrome/Android
+        // when combined with backdrop-blur-md below. Controlled via className instead.
       }}
-      className="min-h-screen flex items-center relative overflow-hidden"
+      className="min-h-screen flex items-center relative overflow-hidden bg-scroll lg:bg-fixed"
     >
       <div className="absolute inset-0 backdrop-blur-md bg-black/30" />
 
@@ -118,7 +120,7 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   />
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1] whitespace-nowrap">
                     Let's Talk
                   </motion.span>
                   <motion.div
@@ -157,7 +159,7 @@ const Home: React.FC = () => {
                       ease: "easeInOut",
                     }}
                   />
-                  <motion.span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                  <motion.span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1] whitespace-nowrap">
                     My Work
                   </motion.span>
                   <motion.div
@@ -191,38 +193,38 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="flex items-center justify-between bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3"
+              className="flex items-center justify-between flex-wrap gap-2 bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <motion.div
                   animate={{ scale: [1, 1.3, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="w-2 h-2 bg-gray-400 rounded-full"
+                  className="w-2 h-2 bg-gray-400 rounded-full shrink-0"
                 />
-                <span className="text-xs sm:text-sm font-semibold text-gray-400 font-inter">
+                <span className="text-xs sm:text-sm font-semibold text-gray-400 font-inter whitespace-nowrap">
                   Active Engagement
                 </span>
-                <span className="text-[10px] sm:text-xs text-gray-500 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] sm:text-xs text-gray-500 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full whitespace-nowrap">
                   Meet Savani
                 </span>
               </div>
-              <span className="text-[10px] sm:text-xs text-gray-400 border border-gray-400/30 bg-gray-400/10 px-2.5 py-1 rounded-full font-medium">
+              <span className="text-[10px] sm:text-xs text-gray-400 border border-gray-400/30 bg-gray-400/10 px-2.5 py-1 rounded-full font-medium shrink-0">
                 Available
               </span>
             </motion.div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 xs:grid-cols-3 gap-2 sm:gap-3">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8 + i * 0.1 }}
-                  className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl p-3 sm:p-4 flex flex-col gap-1.5"
+                  className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl p-3 sm:p-4 flex flex-col gap-1.5 min-w-0"
                 >
                   <div className="flex items-center justify-between">
-                    <stat.icon size={14} className="text-gray-600" />
+                    <stat.icon size={14} className="text-gray-600 shrink-0" />
                     <motion.div
                       animate={{ y: [0, -2, 0] }}
                       transition={{
@@ -234,7 +236,7 @@ const Home: React.FC = () => {
                       <TrendingUp size={12} className="text-gray-400" />
                     </motion.div>
                   </div>
-                  <p className="text-xl sm:text-2xl font-black text-gray-400">
+                  <p className="text-xl sm:text-2xl font-black text-gray-400 truncate">
                     {stat.value}
                   </p>
                   <p className="text-[10px] sm:text-xs text-gray-500 leading-tight">
@@ -268,9 +270,9 @@ const Home: React.FC = () => {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 1.2 + i * 0.08 }}
-                    className="flex items-center justify-between"
+                    className="flex items-center justify-between gap-2"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       {svc.done ? (
                         <CheckCircle2
                           size={15}
@@ -288,13 +290,13 @@ const Home: React.FC = () => {
                         <Circle size={15} className="text-white/20 shrink-0" />
                       )}
                       <span
-                        className={`text-xs font-inter ${svc.done ? "line-through text-gray-700" : svc.active ? "text-gray-400 font-semibold" : "text-gray-500"}`}
+                        className={`text-xs font-inter truncate ${svc.done ? "line-through text-gray-700" : svc.active ? "text-gray-400 font-semibold" : "text-gray-500"}`}
                       >
                         {svc.label}
                       </span>
                     </div>
                     {svc.active && (
-                      <span className="text-[10px] text-gray-400 border border-gray-400/20 bg-white/5 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] text-gray-400 border border-gray-400/20 bg-white/5 px-2 py-0.5 rounded-full shrink-0">
                         Active
                       </span>
                     )}
@@ -312,7 +314,7 @@ const Home: React.FC = () => {
                     className="h-full bg-white/60 rounded-full"
                   />
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-x-2">
                   <span className="text-[10px] text-gray-500">
                     62% complete
                   </span>
@@ -328,11 +330,11 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.4 }}
-              className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3 flex items-center justify-between"
+              className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3 flex items-center justify-between flex-wrap gap-2"
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
                 {/* Avatar stack */}
-                <div className="flex -space-x-2">
+                <div className="flex -space-x-2 shrink-0">
                   {clients.slice(0, 4).map((c, i) => (
                     <div
                       key={c.id}
@@ -344,6 +346,7 @@ const Home: React.FC = () => {
                           src={c.image}
                           alt={c.name}
                           className="w-full h-full object-cover"
+                          loading="lazy"
                         />
                       ) : (
                         <span className="text-[9px] font-bold text-gray-300">
@@ -354,7 +357,7 @@ const Home: React.FC = () => {
                   ))}
                 </div>
                 {/* Client rating stars */}
-                <div className="flex flex-col gap-0.5">
+                <div className="flex flex-col gap-0.5 min-w-0">
                   <div className="flex items-center gap-0.5">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <motion.div
@@ -382,7 +385,7 @@ const Home: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-gray-500 font-inter">
+              <div className="flex items-center gap-1.5 text-xs text-gray-500 font-inter shrink-0">
                 <Users size={13} className="text-gray-600" />
                 <span className="font-bold text-gray-400">9+</span> clients
                 served
