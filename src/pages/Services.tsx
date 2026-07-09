@@ -32,7 +32,6 @@ import image9 from "../assets/Gallery/Client/Flight Ticket Booking Services Inst
 import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
-
 const Services = () => {
   const services = [
     {
@@ -71,18 +70,6 @@ const Services = () => {
       description:
         "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
     },
-    // {
-    //   icon: <Monitor />,
-    //   title: 'Website Design',
-    //   description:
-    //     'I design modern, responsive websites that balance aesthetics and performance, creating visually compelling layouts that clearly communicate your message and provide smooth, engaging experiences on all devices.',
-    // },
-    // {
-    //   icon: <Share2 />,
-    //   title: 'Social Media Design',
-    //   description:
-    //     'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
-    // },
   ];
 
   return (
