@@ -9,7 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
-import logo from "../assets/avatar/Logo B.png";
+import logo from "../assets/avatar/Logo A.png";
 
 const Navbar = () => {
   const location = useLocation();

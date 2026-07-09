@@ -15,7 +15,9 @@ import BG from "../assets/BackGround/Home.jpeg";
 import { projects } from "../constants/portfolio";
 
 const Home: React.FC = () => {
-  const projectCount = projects.filter((p) => p.category !== "Concept Work").length;
+  const projectCount = projects.filter(
+    (p) => p.category !== "Concept Work",
+  ).length;
 
   // Standard freelance workflow — shown as informational steps, not tied to a live client
   const process = [
@@ -46,7 +48,6 @@ const Home: React.FC = () => {
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
-
           {/* ── LEFT CONTENT ── */}
           <motion.div
             initial={{ x: -50, opacity: 0 }}
@@ -65,7 +66,9 @@ const Home: React.FC = () => {
               >
                 <span className="text-[#E1E1E1] block">Building brands</span>
                 <span className="text-[#E1E1E1]">to drive </span>
-                <span className="text-gray-400 italic font-normal">Results</span>
+                <span className="text-gray-400 italic font-normal">
+                  Results
+                </span>
               </h1>
               <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
                 Portfolio Showcase · Graphic & UI/UX Designer
@@ -79,7 +82,8 @@ const Home: React.FC = () => {
               className="text-gray-400 font-merriweather leading-relaxed max-w-xl text-[clamp(0.9rem,2vw,1.15rem)]"
             >
               I merge bold strategy, compelling storytelling, and timeless
-              design to craft unforgettable brand experiences that truly resonate.
+              design to craft unforgettable brand experiences that truly
+              resonate.
             </motion.p>
 
             <motion.div
@@ -88,7 +92,11 @@ const Home: React.FC = () => {
               transition={{ delay: 0.8 }}
               className="flex flex-wrap gap-3 sm:gap-4 pt-2"
             >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group inline-block">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
                 <Link
                   to="/contact"
                   className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-2 sm:gap-3 transition-all duration-300 font-semibold overflow-hidden"
@@ -96,20 +104,35 @@ const Home: React.FC = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 0.5,
+                      ease: "easeInOut",
+                    }}
                   />
-                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">Let's Talk</span>
+                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                    Let's Talk
+                  </span>
                   <motion.div
                     className="relative z-10"
                     animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   >
                     <ArrowRight size={15} className="text-[#E1E1E1]" />
                   </motion.div>
                 </Link>
               </motion.div>
 
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group inline-block">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
                 <Link
                   to="/portfolio"
                   className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-2 sm:gap-3 transition-all duration-300 font-semibold overflow-hidden"
@@ -117,13 +140,24 @@ const Home: React.FC = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                      ease: "easeInOut",
+                    }}
                   />
-                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">My Work</span>
+                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                    My Work
+                  </span>
                   <motion.div
                     className="relative z-10"
                     animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   >
                     <Monitor size={15} className="text-[#E1E1E1]" />
                   </motion.div>
@@ -144,7 +178,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="bg-[#0f0f0f] border border-white/10 rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
+              className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
             >
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                 <motion.div
@@ -160,14 +194,18 @@ const Home: React.FC = () => {
                 </span>
               </div>
               <span className="px-3 py-1 bg-green-500/10 border border-green-500/30 rounded-full text-[10px] sm:text-xs text-green-400 font-medium shrink-0">
-                Available
+                Accepting New Clients
               </span>
             </motion.div>
 
             {/* Stat cards */}
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {[
-                { icon: TrendingUp, value: `${projectCount}+`, label: "Projects Shipped" },
+                {
+                  icon: TrendingUp,
+                  value: `${projectCount}+`,
+                  label: "Projects Shipped",
+                },
                 { icon: BarChart3, value: "5.0", label: "Client Rating" },
                 { icon: Target, value: "6", label: "Core Services" },
               ].map(({ icon: Icon, value, label }, i) => (
@@ -176,7 +214,7 @@ const Home: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.7 + i * 0.1 }}
-                  className="bg-[#0f0f0f] border border-white/10 rounded-2xl p-3 sm:p-4"
+                  className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl p-3 sm:p-4"
                 >
                   <Icon size={16} className="text-gray-500 mb-2" />
                   <div className="text-lg sm:text-xl font-black text-white mb-0.5">
@@ -194,7 +232,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="bg-[#0f0f0f] border border-white/10 rounded-2xl p-4 sm:p-5"
+              className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl p-4 sm:p-5"
             >
               <div className="flex items-center justify-between mb-3 sm:mb-4">
                 <h4 className="text-sm sm:text-base font-semibold text-white">
@@ -208,7 +246,10 @@ const Home: React.FC = () => {
                 {process.map((step) => (
                   <div key={step.label} className="flex items-center gap-2.5">
                     {step.done ? (
-                      <CheckCircle2 size={16} className="text-green-500 shrink-0" />
+                      <CheckCircle2
+                        size={16}
+                        className="text-green-500 shrink-0"
+                      />
                     ) : (
                       <Circle
                         size={16}
@@ -220,8 +261,8 @@ const Home: React.FC = () => {
                         step.done
                           ? "text-gray-500 line-through"
                           : step.active
-                          ? "text-white font-medium"
-                          : "text-gray-600"
+                            ? "text-white font-medium"
+                            : "text-gray-600"
                       }`}
                     >
                       {step.label}
@@ -241,7 +282,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1 }}
-              className="bg-[#0f0f0f] border border-white/10 rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
+              className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
             >
               <div className="flex items-center gap-2">
                 <Briefcase size={16} className="text-gray-500" />
@@ -254,7 +295,6 @@ const Home: React.FC = () => {
               </span>
             </motion.div>
           </motion.div>
-
         </div>
       </div>
     </motion.section>
