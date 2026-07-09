@@ -186,14 +186,17 @@ const Services = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="col-span-3 row-span-2 group"
             >
-              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full overflow-hidden">
+              {/* FIX: flex-col layout instead of absolute-positioning the marquee.
+                  Text now always reserves its own space, so the marquee can never
+                  overlap the description — it just sits below it in normal flow. */}
+              <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full overflow-hidden flex flex-col">
                 <div className="flex flex-col gap-6">
                   <ServiceHeader icon={services[2].icon} title={services[2].title} />
                   <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
                     {services[2].description}
                   </p>
                 </div>
-                <div className="absolute bottom-4 left-0 w-full">
+                <div className="mt-auto pt-6 -mx-4 sm:-mx-8 -mb-4 sm:-mb-8">
                   <Marquee
                     gradient={true}
                     gradientWidth={70}
@@ -204,7 +207,14 @@ const Services = () => {
                         key={i}
                         src={img.src}
                         alt={img.alt}
-                        className="h-50 mx-1.5 sm:mx-4 rounded-lg object-cover"
+                        width={200}
+                        height={200}
+                        loading="lazy"
+                        // FIX: explicit width alongside height so react-fast-marquee
+                        // measures the correct total width before images finish
+                        // loading — without this, the loop distance is wrong and
+                        // images jump/gap once they pop in.
+                        className="h-32 sm:h-40 md:h-50 w-32 sm:w-40 md:w-50 mx-1.5 sm:mx-4 rounded-lg object-cover shrink-0"
                       />
                     ))}
                   </Marquee>
