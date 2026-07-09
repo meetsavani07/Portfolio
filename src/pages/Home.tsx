@@ -1,12 +1,33 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Monitor, ArrowRight } from "lucide-react";
+import { Monitor, ArrowRight, CheckCircle2, Circle, Palette, Star, TrendingUp, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import BG from "../assets/BackGround/Home.jpeg";
 import { projects } from "../constants/portfolio";
+import { clients } from "../constants/clientsreviews";
 
 const Home: React.FC = () => {
-  const projectCount = projects.filter((p) => p.category !== "Concept Work").length;
+  const completedProjects = projects.filter(
+      (p) => p.category !== "Concept Work" && p.category !== "Update Soon",
+    ).length;
+
+  const services = [
+    { label: "Brand Identity Design", done: true },
+    { label: "UI/UX Design", done: true },
+    { label: "Promotional Design", active: true },
+    { label: "Pitch Deck Design", done: false },
+  ];
+
+  const stats = [
+    {
+      icon: TrendingUp,
+      value: `${completedProjects}+`,
+      label: "Projects Done",
+      sub: "+3 this quarter",
+    },
+    { icon: Palette, value: "8+", label: "Industries", sub: "Ops efficiency" },
+    { icon: Star, value: "5.0", label: "Avg. Rating", sub: "Client score" },
+  ];
 
   return (
     <motion.section
@@ -29,7 +50,6 @@ const Home: React.FC = () => {
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
-
           {/* ── LEFT CONTENT ── */}
           <motion.div
             initial={{ x: -50, opacity: 0 }}
@@ -49,7 +69,9 @@ const Home: React.FC = () => {
               >
                 <span className="text-[#E1E1E1] block">Building brands</span>
                 <span className="text-[#E1E1E1]">to drive </span>
-                <span className="text-gray-400 italic font-normal">Results</span>
+                <span className="text-gray-400 italic font-normal">
+                  Results
+                </span>
               </h1>
               {/* FIX 1: Subtitle — cleaner, more confident phrasing */}
               <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
@@ -65,7 +87,8 @@ const Home: React.FC = () => {
               className="text-gray-400 font-merriweather leading-relaxed max-w-xl text-[clamp(0.9rem,2vw,1.15rem)]"
             >
               I merge bold strategy, compelling storytelling, and timeless
-              design to craft unforgettable brand experiences that truly resonate.
+              design to craft unforgettable brand experiences that truly
+              resonate.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -76,7 +99,11 @@ const Home: React.FC = () => {
               className="flex flex-wrap gap-3 sm:gap-4 pt-2"
             >
               {/* Let's Talk */}
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group inline-block">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
                 <Link
                   to="/contact"
                   className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-2 sm:gap-3 transition-all duration-300 font-semibold overflow-hidden"
@@ -84,13 +111,24 @@ const Home: React.FC = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut" }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 0.5,
+                      ease: "easeInOut",
+                    }}
                   />
-                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">Let's Talk</span>
+                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                    Let's Talk
+                  </span>
                   <motion.div
                     className="relative z-10"
                     animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   >
                     <ArrowRight size={15} className="text-[#E1E1E1]" />
                   </motion.div>
@@ -98,7 +136,11 @@ const Home: React.FC = () => {
               </motion.div>
 
               {/* My Work */}
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="relative group inline-block">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative group inline-block"
+              >
                 <Link
                   to="/portfolio"
                   className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-2 sm:gap-3 transition-all duration-300 font-semibold overflow-hidden"
@@ -106,13 +148,24 @@ const Home: React.FC = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ["-100%", "100%"] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 2,
+                      ease: "easeInOut",
+                    }}
                   />
-                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">My Work</span>
+                  <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
+                    My Work
+                  </span>
                   <motion.div
                     className="relative z-10"
                     animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
                   >
                     <Monitor size={15} className="text-[#E1E1E1]" />
                   </motion.div>
@@ -126,130 +179,212 @@ const Home: React.FC = () => {
             initial={{ x: 50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex flex-col gap-4 sm:gap-5"
+            className="relative flex flex-col gap-3 sm:gap-4 sm:mt-10"
           >
-            {/* Main Signature Card */}
+            {/* Top bar — Active status */}
             <motion.div
-              initial={{ rotate: -2, scale: 0.95 }}
-              animate={{ rotate: 0, scale: 1 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="relative bg-[#0f0f0f] rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 border border-white/10 shadow-2xl overflow-hidden group"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 }}
+              className="flex items-center justify-between flex-wrap gap-2 bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3"
             >
-              {/* Corner accents */}
-              <div className="absolute top-0 left-0 w-16 sm:w-20 h-16 sm:h-20 border-t-2 border-l-2 border-white/20 rounded-tl-3xl" />
-              <div className="absolute bottom-0 right-0 w-16 sm:w-20 h-16 sm:h-20 border-b-2 border-r-2 border-white/20 rounded-br-3xl" />
+              <div className="flex items-center gap-2.5 min-w-0">
+                <motion.div
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-2 h-2 bg-gray-400 rounded-full shrink-0"
+                />
+                <span className="text-xs sm:text-sm font-semibold text-gray-400 font-inter whitespace-nowrap">
+                  Active Engagement
+                </span>
+                <span className="text-[10px] sm:text-xs text-gray-500 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full whitespace-nowrap">
+                  Meet Savani
+                </span>
+              </div>
+              <span className="text-[10px] sm:text-xs text-gray-400 border border-gray-400/30 bg-gray-400/10 px-2.5 py-1 rounded-full font-medium shrink-0">
+                Available
+              </span>
+            </motion.div>
 
-              {/* Name heading */}
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-                className="relative z-10 mb-4 sm:mb-6"
-              >
-                {/* FIX 2: "GRAPHIC DESIGNER" → "GRAPHIC & UI/UX DESIGNER" — matches hero subtitle for consistency */}
-                <h3 className="text-[10px] sm:text-xs font-inter tracking-[0.2em] text-gray-400 mb-1 sm:mb-2">
-                  GRAPHIC & UI/UX DESIGNER
-                </h3>
-                <div className="relative">
-                  <h2 className="text-[clamp(1.6rem,5vw,3rem)] font-irish text-[#E1E1E1] leading-tight">
-                    Meet Savani
-                  </h2>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: "100%" }}
-                    transition={{ delay: 1.2, duration: 0.8 }}
-                    className="h-px bg-linear-to-r from-white/60 via-white/20 to-transparent mt-2"
-                  />
-                </div>
-              </motion.div>
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 + i * 0.1 }}
+                  className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl p-3 sm:p-4 flex flex-col gap-1.5 min-w-0"
+                >
+                  <div className="flex items-center justify-between">
+                    <stat.icon size={14} className="text-gray-600 shrink-0" />
+                    <motion.div
+                      animate={{ y: [0, -2, 0] }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        delay: i * 0.3,
+                      }}
+                    >
+                      <TrendingUp size={12} className="text-gray-400" />
+                    </motion.div>
+                  </div>
+                  <p className="text-xl sm:text-2xl font-black text-gray-400 truncate">
+                    {stat.value}
+                  </p>
+                  <p className="text-[10px] sm:text-xs text-gray-500 leading-tight">
+                    {stat.label}
+                  </p>
+                  <p className="text-[10px] text-gray-400 font-medium">
+                    {stat.sub}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
 
-              {/* Role badges */}
-              <div className="relative z-10 flex flex-wrap gap-2 mb-4 sm:mb-6">
-                {["Designer", "Developer", "Creator"].map((role, i) => (
-                  <motion.span
-                    key={role}
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ delay: 1 + i * 0.1, type: "spring" }}
-                    className="px-3 sm:px-4 py-1.5 sm:py-2 bg-white/5 border border-white/10 rounded-full text-[10px] sm:text-xs text-gray-300 backdrop-blur-sm"
-                  >
-                    {role}
-                  </motion.span>
-                ))}
+            {/* Project progress card */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1 }}
+              className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl p-4 sm:p-5"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-sm font-bold text-gray-400">Service Focus</p>
+                <span className="text-[10px] text-gray-500 font-mono">
+                  Phase 3 of 4
+                </span>
               </div>
 
-              {/* FIX 3: Stats — replace "100% Passion" with "5.0 Rating" — measurable, credible, trust-building */}
-              <div className="relative z-10 grid grid-cols-3 gap-2 sm:gap-4">
-                {[
-                  {
-                    value: `${projectCount}+`,
-                    label: "Projects",
-                    border: false,
-                  },
-                  {
-                    value: "5.0",
-                    label: "Rating",
-                    border: true,
-                  },
-                  {
-                    value: "100%",
-                    label: "Passion",
-                    border: false,
-                  },
-                ].map(({ value, label, border }) => (
+              <div className="space-y-2.5 mb-4">
+                {services.map((svc, i) => (
                   <motion.div
-                    key={label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.3 }}
-                    className={`text-center ${border ? "border-x border-white/10 px-1" : ""}`}
+                    key={svc.label}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 1.2 + i * 0.08 }}
+                    className="flex items-center justify-between gap-2"
                   >
-                    <div className="text-xl sm:text-2xl font-black text-white mb-0.5 sm:mb-1">
-                      {value}
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {svc.done ? (
+                        <CheckCircle2
+                          size={15}
+                          className="text-white/40 shrink-0"
+                        />
+                      ) : svc.active ? (
+                        <motion.div
+                          animate={{ scale: [1, 1.15, 1] }}
+                          transition={{ duration: 1.5, repeat: Infinity }}
+                          className="w-3.5 h-3.5 rounded-full border-2 border-white/70 flex items-center justify-center shrink-0"
+                        >
+                          <div className="w-1.5 h-1.5 bg-white rounded-full" />
+                        </motion.div>
+                      ) : (
+                        <Circle size={15} className="text-white/20 shrink-0" />
+                      )}
+                      <span
+                        className={`text-xs font-inter truncate ${svc.done ? "line-through text-gray-700" : svc.active ? "text-gray-400 font-semibold" : "text-gray-500"}`}
+                      >
+                        {svc.label}
+                      </span>
                     </div>
-                    <div className="text-[10px] sm:text-xs text-gray-400">{label}</div>
+                    {svc.active && (
+                      <span className="text-[10px] text-gray-400 border border-gray-400/20 bg-white/5 px-2 py-0.5 rounded-full shrink-0">
+                        Active
+                      </span>
+                    )}
                   </motion.div>
                 ))}
               </div>
+
+              {/* Progress bar */}
+              <div className="space-y-1.5">
+                <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: "62%" }}
+                    transition={{ delay: 1.5, duration: 1.2, ease: "easeOut" }}
+                    className="h-full bg-white/60 rounded-full"
+                  />
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-2">
+                  <span className="text-[10px] text-gray-500">
+                    62% complete
+                  </span>
+                  <span className="text-[10px] text-gray-500">
+                    Est. 3 weeks remaining
+                  </span>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Secondary Cards */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {/* Location */}
-              <motion.div
-                initial={{ rotate: -3, opacity: 0 }}
-                animate={{ rotate: -2, opacity: 1 }}
-                whileHover={{ rotate: 0, scale: 1.05 }}
-                transition={{ delay: 0.7 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 sm:p-5 shadow-inner shadow-white/20 flex flex-col items-center justify-center min-h-22.5 sm:min-h-25"
-              >
-                <div className="text-xl sm:text-2xl mb-1.5">📍</div>
-                <div className="text-[10px] sm:text-xs text-gray-400 mb-0.5">Based in</div>
-                <div className="text-xs sm:text-sm font-semibold text-white">Surat, IN</div>
-              </motion.div>
-
-              {/* Status */}
-              <motion.div
-                initial={{ rotate: 3, opacity: 0 }}
-                animate={{ rotate: 2, opacity: 1 }}
-                whileHover={{ rotate: 0, scale: 1.05 }}
-                transition={{ delay: 0.8 }}
-                className="bg-[#0f0f0f] rounded-2xl p-4 sm:p-5 shadow-inner shadow-white/20 flex flex-col items-center justify-center min-h-22.5 sm:min-h-25"
-              >
-                <div className="flex items-center gap-1.5 mb-1.5">
-                  <motion.div
-                    animate={{ scale: [1, 1.3, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="w-2 h-2 bg-green-500 rounded-full"
-                  />
-                  <span className="text-xl sm:text-2xl">💼</span>
+            {/* Bottom — clients + industries */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.4 }}
+              className="bg-[#0f0f0f] shadow-inner shadow-white/10 border border-white/8 rounded-2xl px-4 py-3 flex items-center justify-between flex-wrap gap-2"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                {/* Avatar stack */}
+                <div className="flex -space-x-2 shrink-0">
+                  {clients.slice(0, 4).map((c, i) => (
+                    <div
+                      key={c.id}
+                      className="w-7 h-7 rounded-full border-2 border-[#0f0f0f] bg-white/10 flex items-center justify-center overflow-hidden shrink-0"
+                      style={{ zIndex: 4 - i }}
+                    >
+                      {c.image ? (
+                        <img
+                          src={c.image}
+                          alt={c.name}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="text-[9px] font-bold text-gray-300">
+                          {c.name.charAt(0)}
+                        </span>
+                      )}
+                    </div>
+                  ))}
                 </div>
-                <div className="text-[10px] sm:text-xs text-gray-400 mb-0.5">Status</div>
-                <div className="text-xs sm:text-sm font-semibold text-white">Available</div>
-              </motion.div>
-            </div>
+                {/* Client rating stars */}
+                <div className="flex flex-col gap-0.5 min-w-0">
+                  <div className="flex items-center gap-0.5">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <motion.div
+                        key={s}
+                        initial={{ scale: 0, rotate: -20 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{
+                          delay: 1.5 + s * 0.06,
+                          type: "spring",
+                          stiffness: 300,
+                        }}
+                      >
+                        <Star
+                          size={11}
+                          className="fill-gray-400 text-gray-400"
+                        />
+                      </motion.div>
+                    ))}
+                    <span className="ml-1 text-[11px] font-semibold text-gray-400">
+                      5.0
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-gray-600 font-inter">
+                    Client rating
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-gray-500 font-inter shrink-0">
+                <Users size={13} className="text-gray-600" />
+                <span className="font-bold text-gray-400">9+</span> clients
+                served
+              </div>
+            </motion.div>
           </motion.div>
-
         </div>
       </div>
     </motion.section>
