@@ -59,7 +59,7 @@ const Home: React.FC = () => {
       <div className="absolute inset-0 backdrop-blur-md bg-black/30" />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16 py-16 sm:py-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* LEFT CONTENT */}
           <motion.div
             initial={{ x: -50, opacity: 0 }}
@@ -214,7 +214,7 @@ const Home: React.FC = () => {
             </motion.div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-2 xs:grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
