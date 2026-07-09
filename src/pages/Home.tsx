@@ -207,7 +207,7 @@ const Home: React.FC = () => {
             </motion.div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="grid grid-cols-3 gap-3">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
