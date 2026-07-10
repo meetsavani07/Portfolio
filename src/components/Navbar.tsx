@@ -6,16 +6,17 @@ import {
   Grid3x3,
   MessageSquare,
   Phone,
-  ArrowRight,
+  MessageCircle,
+  Linkedin,
+  Mail,
 } from "lucide-react";
-import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
 import logo from "../assets/avatar/Logo A.png";
 
 const Navbar = () => {
   const location = useLocation();
   const { scrollY } = useScroll();
   const bgOpacity = useTransform(scrollY, [0, 80], [0.4, 0.78]);
-  // FIX: bind the motion value reactively instead of snapshotting it once with .get()
   const navBackground = useMotionTemplate`rgba(12,12,12,${bgOpacity})`;
 
   const links = [
@@ -27,11 +28,16 @@ const Navbar = () => {
     { path: "/contact", label: "Contact", icon: Phone },
   ];
 
+  // NOTE: swap these placeholder links for your real ones
+  const socials = [
+    { icon: MessageCircle, href: "/contact", label: "Chat", internal: true },
+    { icon: Linkedin, href: "https://linkedin.com/in/your-profile", label: "LinkedIn", internal: false },
+    { icon: Mail, href: "mailto:hello@yoursite.com", label: "Email", internal: false },
+  ];
+
   return (
     <>
       {/* ── Tablet + Desktop Navbar (md and up) ── */}
-      {/* FIX: previously this pill had no room between 768px–1024px (labels + icons + CTA
-          in one row). Now labels hide at md, and reappear at lg where there's space. */}
       <nav className="hidden md:flex fixed w-full z-50 top-0 items-center justify-center pt-5 pointer-events-none px-4">
         <motion.div
           initial={{ opacity: 0, y: -24, scale: 0.96 }}
@@ -47,22 +53,35 @@ const Navbar = () => {
               "0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
           }}
         >
-          {/* Top highlight */}
-          <div className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full" />
+          {/* CHANGE 3: Top highlight now spreads from center outward instead of
+              appearing all at once */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "center" }}
+            className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full"
+          />
 
-          {/* Logo */}
+          {/* Logo — CHANGE 1: idle float + hover/tap interaction */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none shrink-0"
           >
-            <motion.div transition={{ type: "spring", stiffness: 300, damping: 15 }}>
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              whileHover={{ scale: 1.15, rotate: 8 }}
+              whileTap={{ scale: 0.9, rotate: -8 }}
+              style={{ cursor: "pointer" }}
+            >
               <img src={logo} width={20} alt="Logo" className="shrink-0" />
             </motion.div>
           </motion.div>
 
-          {/* Nav links */}
+          {/* Nav links — CHANGE 2: upgraded active state animation */}
           <div className="flex items-center gap-0.5 px-1.5 min-w-0">
             {links.map((link, i) => {
               const active = location.pathname === link.path;
@@ -91,7 +110,7 @@ const Navbar = () => {
                     {active && (
                       <motion.span
                         layoutId="activePill"
-                        className="absolute inset-0 rounded-full"
+                        className="absolute inset-0 rounded-full overflow-hidden"
                         style={{
                           background:
                             "linear-gradient(135deg, #f0f0f0 0%, #c8c8c8 100%)",
@@ -103,16 +122,53 @@ const Navbar = () => {
                           duration: 0.45,
                           bounce: 0.12,
                         }}
-                      />
+                      >
+                        {/* subtle shimmer sweep across the active pill */}
+                        <motion.span
+                          className="absolute inset-0 -skew-x-12"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
+                          }}
+                          animate={{ x: ["-120%", "220%"] }}
+                          transition={{
+                            duration: 1.6,
+                            repeat: Infinity,
+                            repeatDelay: 1.5,
+                            ease: "easeInOut",
+                          }}
+                        />
+                      </motion.span>
                     )}
                     {!active && (
                       <span className="absolute inset-0 rounded-full opacity-0 hover:opacity-100 bg-white/5 transition-opacity duration-200" />
                     )}
-                    {/* FIX: icon-only between md–lg (tablet), icon+label at lg+ (desktop) */}
-                    <Icon size={15} className="relative z-10 lg:hidden shrink-0" />
-                    <span className="relative z-10 font-medium hidden lg:inline">
-                      {link.label}
-                    </span>
+                    <motion.span
+                      className="relative z-10 flex items-center gap-1.5"
+                      whileHover={{ y: -1 }}
+                      whileTap={{ scale: 0.9 }}
+                    >
+                      <AnimatePresence mode="wait">
+                        {active ? (
+                          <motion.span
+                            key="active-icon"
+                            initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
+                            animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                            transition={{ type: "spring", stiffness: 500, damping: 20 }}
+                            className="lg:hidden flex"
+                          >
+                            <Icon size={15} />
+                          </motion.span>
+                        ) : (
+                          <span key="idle-icon" className="lg:hidden flex">
+                            <Icon size={15} />
+                          </span>
+                        )}
+                      </AnimatePresence>
+                      <span className="font-medium hidden lg:inline">
+                        {link.label}
+                      </span>
+                    </motion.span>
                   </Link>
                 </motion.div>
               );
@@ -122,66 +178,62 @@ const Navbar = () => {
           {/* Divider */}
           <div className="w-px h-5 bg-white/10 mx-1 shrink-0" />
 
-          {/* CTA */}
+          {/* CHANGE 4: "Let's Talk" replaced with Chat / LinkedIn / Mail icon buttons */}
           <motion.div
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.55, duration: 0.5 }}
-            className="shrink-0"
+            className="flex items-center gap-1.5 shrink-0 pl-1"
           >
-            <Link
-              to="/contact"
-              className="group relative flex items-center gap-2 px-3.5 lg:px-5 py-2 rounded-full text-xs font-inter text-[#E1E1E1] tracking-wide overflow-hidden transition-all duration-300"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
-                border: "1px solid rgba(255,255,255,0.12)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.border =
-                  "1px solid rgba(255,255,255,0.22)";
-                (e.currentTarget as HTMLElement).style.background =
-                  "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.border =
-                  "1px solid rgba(255,255,255,0.12)";
-                (e.currentTarget as HTMLElement).style.background =
-                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
-              }}
-            >
-              <motion.div
-                className="absolute inset-0 -skew-x-12 opacity-0 group-hover:opacity-100 pointer-events-none"
-                style={{
+            {socials.map((social) => {
+              const Icon = social.icon;
+              const commonProps = {
+                title: social.label,
+                "aria-label": social.label,
+                className:
+                  "group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
+                style: {
                   background:
-                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
-                }}
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{
-                  duration: 1.8,
-                  repeat: Infinity,
-                  repeatDelay: 1.2,
-                  ease: "easeInOut",
-                }}
-              />
-              {/* FIX: shorter label on tablet so the CTA doesn't force overflow, full label at lg+ */}
-              <span className="relative z-10 hidden lg:inline">Let's Talk</span>
-              <span className="relative z-10 lg:hidden">Talk</span>
-              <motion.div
-                animate={{ x: [0, 3, 0] }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative z-10"
-              >
-                <ArrowRight
-                  size={11}
-                  className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors"
-                />
-              </motion.div>
-            </Link>
+                    "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                },
+              };
+              const content = (
+                <motion.div
+                  whileHover={{ scale: 1.12 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  {...commonProps}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.25)";
+                    e.currentTarget.style.background =
+                      "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.12)";
+                    e.currentTarget.style.background =
+                      "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
+                  }}
+                >
+                  <Icon size={14} className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10" />
+                </motion.div>
+              );
+
+              return social.internal ? (
+                <Link key={social.label} to={social.href}>
+                  {content}
+                </Link>
+              ) : (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                >
+                  {content}
+                </a>
+              );
+            })}
           </motion.div>
         </motion.div>
       </nav>
@@ -198,8 +250,14 @@ const Navbar = () => {
             "0 1px 0 rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.5)",
         }}
       >
-        {/* Top highlight line */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent" />
+        {/* Top highlight — same spread-from-center treatment */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "center" }}
+          className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent"
+        />
 
         <div className="px-4 h-16 flex items-center justify-between gap-3">
           {/* Logo */}
@@ -209,7 +267,11 @@ const Navbar = () => {
             transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none shrink-0"
           >
-            <motion.div transition={{ type: "spring", stiffness: 300, damping: 15 }}>
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              whileTap={{ scale: 0.9, rotate: -8 }}
+            >
               <img src={logo} width={20} alt="Logo" />
             </motion.div>
           </motion.div>
@@ -257,7 +319,7 @@ const Navbar = () => {
                 }}
                 className="relative z-10"
               >
-                <ArrowRight size={12} className="text-gray-400" />
+                <Phone size={12} className="text-gray-400" />
               </motion.div>
             </Link>
           </motion.div>
@@ -265,8 +327,6 @@ const Navbar = () => {
       </div>
 
       {/* ── Mobile Floating Dock ── */}
-      {/* FIX: added max-w + overflow-x-auto + smaller gap/padding on very narrow phones (<360px)
-          so 6 icons never force the dock past the screen edge. Scrollbar hidden via inline style. */}
       <div className="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[94vw]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -283,8 +343,13 @@ const Navbar = () => {
             scrollbarWidth: "none",
           }}
         >
-          {/* Top light line */}
-          <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full pointer-events-none" />
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "center" }}
+            className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full pointer-events-none"
+          />
 
           {links.map((link) => {
             const active = location.pathname === link.path;
