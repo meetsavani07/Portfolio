@@ -30,7 +30,7 @@ const Navbar = () => {
 
   // NOTE: swap these placeholder links for your real ones
   const socials = [
-    { icon: MessageCircle, href: "https://wa.me/9824357565", label: "Chat", internal: true },
+    { icon: MessageCircle, href: "https://wa.me/9824357565", label: "Chat", internal: false },
     { icon: Linkedin, href: "https://www.linkedin.com/in/meet-savani-30088931b/", label: "LinkedIn", internal: false },
     { icon: Mail, href: "mailto:savanimeet11@gmail.com", label: "Email", internal: false },
   ];
