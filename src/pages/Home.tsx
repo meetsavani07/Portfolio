@@ -44,7 +44,7 @@ const Home: React.FC = () => {
       className="min-h-screen flex items-center relative overflow-hidden"
     >
       {/* Overlay */}
-      <div className="absolute inset-0 backdrop-blur-md bg-black/30" />
+      <div className="  inset-0 backdrop-blur-md bg-black/30" />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
