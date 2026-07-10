@@ -11,15 +11,14 @@ import {
   Briefcase,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import BG from "../assets/BackGround/Home.jpeg";
+import BG from "../assets/BackGround/Home2.png";
 import { projects } from "../constants/portfolio";
 
 const Home: React.FC = () => {
   const projectCount = projects.filter(
     (p) => p.category !== "Concept Work",
   ).length;
-
-  // Standard freelance workflow — shown as informational steps, not tied to a live client
+  
   const process = [
     { label: "Discovery & Brief", done: true },
     { label: "Concept & Direction", done: true },
@@ -43,9 +42,6 @@ const Home: React.FC = () => {
       }}
       className="min-h-screen flex items-center relative overflow-hidden"
     >
-      {/* Overlay */}
-      <div className="  inset-0 backdrop-blur-md bg-black/30" />
-
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
           {/* ── LEFT CONTENT ── */}

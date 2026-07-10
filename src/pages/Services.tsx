@@ -32,7 +32,6 @@ import image9 from "../assets/Gallery/Client/Flight Ticket Booking Services Inst
 import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
-
 const Services = () => {
   const services = [
     {
@@ -71,18 +70,6 @@ const Services = () => {
       description:
         "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
     },
-    // {
-    //   icon: <Monitor />,
-    //   title: 'Website Design',
-    //   description:
-    //     'I design modern, responsive websites that balance aesthetics and performance, creating visually compelling layouts that clearly communicate your message and provide smooth, engaging experiences on all devices.',
-    // },
-    // {
-    //   icon: <Share2 />,
-    //   title: 'Social Media Design',
-    //   description:
-    //     'I create eye-catching social media creatives and visual systems that strengthen brand presence, maintain consistency, and increase engagement across platforms while aligning with your marketing goals.',
-    // },
   ];
 
   return (
@@ -107,6 +94,9 @@ const Services = () => {
             transition={{ delay: 0.1, duration: 0.6 }}
             className="relative"
           >
+            <p className="text-xs font-mono tracking-[0.3em] text-center text-gray-500 uppercase mb-4">
+              Services
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
               Services &{" "}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
