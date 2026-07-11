@@ -46,8 +46,10 @@ export const projects: Project[] = [
     datetime: "15-05-2026",
     image: MahadevsawmillA,
     technologies: ["ChatGPT"],
-    description: "A premium social media promotional design created for Mahadev Saw Mill to showcase its handcrafted wooden chair collection with elegant visuals that reflect quality, durability, and timeless craftsmanship.",
-    introduction: "This promotional campaign was designed to present Mahadev Saw Mill's premium wooden chair collection in a refined and luxurious way. The design combines a warm interior setting, sophisticated typography, and a clean visual hierarchy to emphasize the beauty of solid wood craftsmanship. It strengthens the brand's premium identity while creating an engaging social media post that attracts potential customers and builds trust.",
+    description:
+      "A premium social media promotional design created for Mahadev Saw Mill to showcase its handcrafted wooden chair collection with elegant visuals that reflect quality, durability, and timeless craftsmanship.",
+    introduction:
+      "This promotional campaign was designed to present Mahadev Saw Mill's premium wooden chair collection in a refined and luxurious way. The design combines a warm interior setting, sophisticated typography, and a clean visual hierarchy to emphasize the beauty of solid wood craftsmanship. It strengthens the brand's premium identity while creating an engaging social media post that attracts potential customers and builds trust.",
   },
   {
     id: "Vanshi-Infotech-Pitch-Deck",
