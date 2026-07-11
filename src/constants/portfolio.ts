@@ -1,17 +1,18 @@
-import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
-import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
-import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
-import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
-import TableLight from "../assets/Gallery/TableLight/Table Light.png";
-import ApplisSandaliz from "../assets/Gallery/Client/Applis Sandaliz.png";
+import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
+import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
+import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
+import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
 import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
 import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
 import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
-import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
-import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
-import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
-import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
+import ApplisSandaliz from "../assets/Gallery/Client/Applis Sandaliz.png";
+import TableLight from "../assets/Gallery/TableLight/Table Light.png";
+import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
+import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
+import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
+import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
+import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 
 // Concept Work
 import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
@@ -37,6 +38,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "Mahadev Saw Mill",
+    title: "Mahadev Saw Mill",
+    category: "Promotional Design",
+    client: "Mahadev Saw Mill",
+    service: "Promotional Design",
+    datetime: "15-05-2026",
+    image: MahadevsawmillA,
+    technologies: ["ChatGPT"],
+    description: "A premium social media promotional design created for Mahadev Saw Mill to showcase its handcrafted wooden chair collection with elegant visuals that reflect quality, durability, and timeless craftsmanship.",
+    introduction: "This promotional campaign was designed to present Mahadev Saw Mill's premium wooden chair collection in a refined and luxurious way. The design combines a warm interior setting, sophisticated typography, and a clean visual hierarchy to emphasize the beauty of solid wood craftsmanship. It strengthens the brand's premium identity while creating an engaging social media post that attracts potential customers and builds trust.",
+  },
+  {
     id: "Vanshi-Infotech-Pitch-Deck",
     title: "Vanshi Infotech — Deck Design Process",
     category: "Pitch Deck Design",
@@ -49,8 +62,6 @@ export const projects: Project[] = [
       "A behind-the-scenes look at the Figma workspace used to design Vanshi Infotech's pitch deck — slide layouts, typography systems, and component structure shown in progress, alongside the studio's photographic storytelling services, portfolio, and artistic expertise.",
     introduction:
       "This view captures the working canvas behind the Vanshi Infotech presentation, showing how the slide system, layout grid, and visual language were structured before final export. Using a clean layout, bold typography, and high-impact imagery, the deck itself highlights the studio's photography services, portfolio projects, and brand values. The dark, minimal aesthetic enhances the visual focus on photography while maintaining a premium feel. The final result is a structured and engaging studio presentation that communicates artistic vision and professional credibility.",
-    problem: [],
-    solution: "",
   },
   {
     id: "Ace Automation",
@@ -101,8 +112,6 @@ export const projects: Project[] = [
       "Applis Sandaliz is a sustainable skincare brand committed to pure, plant-based formulations. This project presents a premium promotional design that emphasizes natural ingredients and eco-conscious beauty through warm tones and organic visual elements.",
     introduction:
       "Applis Sandaliz is a natural skincare product crafted with plant-based ingredients including Aloe Vera, Chamomile, and Jojoba. The objective of this project was to create a visually refined promotional design that communicates purity, sustainability, and luxury. Using earthy tones, botanical imagery, and a minimal composition, the design highlights the brand’s commitment to nourishing skin while respecting the planet, creating a calm and trustworthy aesthetic.",
-    problem: [],
-    solution: "",
   },
   {
     id: "CoffeA-Branding",
