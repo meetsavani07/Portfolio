@@ -43,7 +43,7 @@ export const projects: Project[] = [
     category: "Promotional Design",
     client: "Mahadev Saw Mill",
     service: "Promotional Design",
-    datetime: "15-05-2026",
+    datetime: "09-07-2026",
     image: MahadevsawmillA,
     technologies: ["ChatGPT"],
     description:
