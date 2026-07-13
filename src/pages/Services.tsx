@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import Marquee from "react-fast-marquee";
 import {
   FileText,
@@ -12,7 +13,7 @@ import {
   DraftingCompass,
   Figma,
   Framer,
-  Layout,
+  LayoutGrid as Layout,
   Lightbulb,
   Palette,
   SplinePointer,
@@ -33,44 +34,55 @@ import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
 const Services = () => {
+  const navigate = useNavigate();
+
   const services = [
     {
       icon: <Fingerprint />,
       title: "Brand Identity Design",
       description:
         "I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.",
+      category: "Branding",
     },
     {
       icon: <LayoutDashboard />,
       title: "UI/UX Design",
       description:
         "I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.",
+      category: "UI/UX Design",
     },
     {
       icon: <Megaphone />,
       title: "Promotional Design",
       description:
         "I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.",
+      category: "Promotional Design",
     },
     {
       icon: <Presentation />,
       title: "Pitch Deck Design",
       description:
         "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
+      category: "Pitch Deck Design",
     },
     {
       icon: <Search />,
       title: "Design Review",
       description:
         "I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product.",
+      category: "all",
     },
     {
       icon: <TrendingUp />,
       title: "UI/UX Improvement",
       description:
         "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
+      category: "UI/UX Design",
     },
   ];
+
+  const goToPortfolio = (category: string) =>
+    navigate("/portfolio", { state: { category } });
 
   return (
     <motion.section
@@ -119,7 +131,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-3 row-span-2 group"
+              onClick={() => goToPortfolio(services[0].category)}
+              className="col-span-3 row-span-2 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -148,7 +161,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-0 group"
+              onClick={() => goToPortfolio(services[1].category)}
+              className="col-span-3 row-span-0 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -172,7 +186,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="col-span-3 row-span-2 group"
+              onClick={() => goToPortfolio(services[2].category)}
+              className="col-span-3 row-span-2 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -247,7 +262,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-1 group"
+              onClick={() => goToPortfolio(services[3].category)}
+              className="col-span-3 row-span-1 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -271,7 +287,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-1 group"
+              onClick={() => goToPortfolio(services[4].category)}
+              className="col-span-3 row-span-1 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -295,7 +312,8 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              className="col-span-3 row-span-1 group"
+              onClick={() => goToPortfolio(services[5].category)}
+              className="col-span-3 row-span-1 group cursor-pointer"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">

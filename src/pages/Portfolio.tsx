@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, ArrowRight, BadgeCheck, Lightbulb } from "lucide-react";
 import { projects } from "../constants/portfolio";
 import defaultImage from "../assets/Gallery/none.png";
 import BottomSheet from "../components/BottomSheet";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const categories = [
   { id: "all", label: "All Projects" },
@@ -41,10 +41,18 @@ const ProjectBadge = ({ category }: { category: string }) => {
 };
 
 const Portfolio = () => {
-  const [filter, setFilter] = useState("all");
+  const location = useLocation();
+  const initialFilter =
+    (location.state as { category?: string } | null)?.category ?? "all";
+  const [filter, setFilter] = useState(initialFilter);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [selectedProject, setSelectedProject] = useState<any>(null);
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
+
+  useEffect(() => {
+    const cat = (location.state as { category?: string } | null)?.category;
+    if (cat) setFilter(cat);
+  }, [location.state]);
 
   const filteredProjects =
     filter === "all"
