@@ -11,7 +11,6 @@ import {
   Briefcase,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import BG from "../assets/BackGround/Home2.png";
 import { projects } from "../constants/portfolio";
 
 const Home: React.FC = () => {
@@ -33,13 +32,6 @@ const Home: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 1.2, ease: "easeInOut" }}
       id="home"
-      style={{
-        backgroundImage: `url(${BG})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        backgroundAttachment: "scroll",
-      }}
       className="min-h-screen flex items-center relative overflow-hidden"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">

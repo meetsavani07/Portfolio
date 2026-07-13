@@ -10,7 +10,13 @@ import {
   Linkedin,
   Mail,
 } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useMotionTemplate,
+} from "framer-motion";
 import logo from "../assets/avatar/Logo A.png";
 
 const Navbar = () => {
@@ -30,9 +36,24 @@ const Navbar = () => {
 
   // NOTE: swap these placeholder links for your real ones
   const socials = [
-    { icon: MessageCircle, href: "https://wa.me/9824357565", label: "Chat", internal: false },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/meet-savani-30088931b/", label: "LinkedIn", internal: false },
-    { icon: Mail, href: "mailto:savanimeet11@gmail.com", label: "Email", internal: false },
+    {
+      icon: MessageCircle,
+      href: "https://wa.me/9824357565",
+      label: "Chat",
+      internal: false,
+    },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+      label: "LinkedIn",
+      internal: false,
+    },
+    {
+      icon: Mail,
+      href: "mailto:savanimeet11@gmail.com",
+      label: "Email",
+      internal: false,
+    },
   ];
 
   return (
@@ -58,28 +79,21 @@ const Navbar = () => {
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              delay: 0.35,
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             style={{ transformOrigin: "center" }}
             className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full"
           />
 
           {/* Logo — CHANGE 1: idle float + hover/tap interaction */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none shrink-0"
-          >
-            <motion.div
-              animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              whileHover={{ scale: 1.15, rotate: 8 }}
-              whileTap={{ scale: 0.9, rotate: -8 }}
-              style={{ cursor: "pointer" }}
-            >
+          <div className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none shrink-0">
+            <div style={{ cursor: "pointer" }}>
               <img src={logo} width={20} alt="Logo" className="shrink-0" />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Nav links — CHANGE 2: upgraded active state animation */}
           <div className="flex items-center gap-0.5 px-1.5 min-w-0">
@@ -154,7 +168,11 @@ const Navbar = () => {
                             key="active-icon"
                             initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
                             animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                            transition={{ type: "spring", stiffness: 500, damping: 20 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 500,
+                              damping: 20,
+                            }}
                             className="lg:hidden flex"
                           >
                             <Icon size={15} />
@@ -205,17 +223,22 @@ const Navbar = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                   {...commonProps}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.25)";
+                    e.currentTarget.style.border =
+                      "1px solid rgba(255,255,255,0.25)";
                     e.currentTarget.style.background =
                       "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.border = "1px solid rgba(255,255,255,0.12)";
+                    e.currentTarget.style.border =
+                      "1px solid rgba(255,255,255,0.12)";
                     e.currentTarget.style.background =
                       "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
                   }}
                 >
-                  <Icon size={14} className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10" />
+                  <Icon
+                    size={14}
+                    className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10"
+                  />
                 </motion.div>
               );
 
@@ -228,7 +251,11 @@ const Navbar = () => {
                   key={social.label}
                   href={social.href}
                   target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  rel={
+                    social.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                 >
                   {content}
                 </a>
@@ -346,7 +373,11 @@ const Navbar = () => {
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              delay: 0.35,
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             style={{ transformOrigin: "center" }}
             className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full pointer-events-none"
           />
