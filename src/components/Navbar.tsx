@@ -85,7 +85,7 @@ const Navbar = () => {
               ease: [0.22, 1, 0.36, 1],
             }}
             style={{ transformOrigin: "center" }}
-            className="absolute top-0 left-8 right-8 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full"
+            className="absolute top-0 left-2 right-2 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full"
           />
 
           {/* Logo — CHANGE 1: idle float + hover/tap interaction */}
