@@ -129,7 +129,7 @@ const Portfolio = () => {
               )}
               <button
                 onClick={() => setFilter(cat.id)}
-                className={`relative px-4 py-2 rounded-full text-xs font-semibold sm:font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
+                className={`relative px-4 py-2 rounded-full text-xs font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
                   filter === cat.id
                     ? "shadow-inner shadow-white/20 bg-[#0A0A0A] text-white"
                     : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400"
