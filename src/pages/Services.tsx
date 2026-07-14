@@ -67,14 +67,14 @@ const Services = () => {
     },
     {
       icon: <Search />,
-      title: "Design Review",
+      title: "Design Audit & Review",
       description:
         "I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product.",
       category: "all",
     },
     {
       icon: <TrendingUp />,
-      title: "UI/UX Improvement",
+      title: "Design Optimization",
       description:
         "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
       category: "UI/UX Design",
