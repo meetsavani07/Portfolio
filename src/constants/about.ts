@@ -26,7 +26,7 @@ export const stats = [
 ];
 
 export const journey = [
-  { year: "2023", event: "Started freelance design practice" },
-  { year: "2024", event: "Expanded into UI/UX & product design" },
-  { year: "2025", event: "Built 10+ client brands across industries" },
+  { year: "2024", event: "Started freelance design practice" },
+  { year: "2025", event: "Expanded into UI/UX & product design" },
+  { year: "2026", event: "Built 10+ client brands across industries" },
 ];
