@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from 'react-router-dom';
 import {
   Home,
   Info,
@@ -9,15 +9,15 @@ import {
   MessageCircle,
   Linkedin,
   Mail,
-} from "lucide-react";
+} from 'lucide-react';
 import {
   motion,
   AnimatePresence,
   useScroll,
   useTransform,
   useMotionTemplate,
-} from "framer-motion";
-import logo from "../assets/avatar/Logo A.png";
+} from 'framer-motion';
+import logo from '../assets/avatar/Logo B.png';
 
 const Navbar = () => {
   const location = useLocation();
@@ -26,32 +26,32 @@ const Navbar = () => {
   const navBackground = useMotionTemplate`rgba(12,12,12,${bgOpacity})`;
 
   const links = [
-    { path: "/", label: "Home", icon: Home },
-    { path: "/about", label: "About", icon: Info },
-    { path: "/services", label: "Services", icon: Briefcase },
-    { path: "/portfolio", label: "Portfolio", icon: Grid3x3 },
-    { path: "/reviews", label: "Reviews", icon: MessageSquare },
-    { path: "/contact", label: "Contact", icon: Phone },
+    { path: '/', label: 'Home', icon: Home },
+    { path: '/about', label: 'About', icon: Info },
+    { path: '/services', label: 'Services', icon: Briefcase },
+    { path: '/portfolio', label: 'Portfolio', icon: Grid3x3 },
+    { path: '/reviews', label: 'Reviews', icon: MessageSquare },
+    { path: '/contact', label: 'Contact', icon: Phone },
   ];
 
   // NOTE: swap these placeholder links for your real ones
   const socials = [
     {
       icon: MessageCircle,
-      href: "https://wa.me/9824357565",
-      label: "Chat",
+      href: 'https://wa.me/9824357565',
+      label: 'Chat',
       internal: false,
     },
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
-      label: "LinkedIn",
+      href: 'https://www.linkedin.com/in/meet-savani-30088931b/',
+      label: 'LinkedIn',
       internal: false,
     },
     {
       icon: Mail,
-      href: "mailto:savanimeet11@gmail.com",
-      label: "Email",
+      href: 'mailto:savanimeet11@gmail.com',
+      label: 'Email',
       internal: false,
     },
   ];
@@ -67,11 +67,11 @@ const Navbar = () => {
           className="pointer-events-auto relative flex items-center rounded-full px-2 py-2 max-w-full"
           style={{
             background: navBackground,
-            backdropFilter: "blur(24px) saturate(180%)",
-            WebkitBackdropFilter: "blur(24px) saturate(180%)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            backdropFilter: 'blur(24px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(24px) saturate(180%)',
+            border: '1px solid rgba(255,255,255,0.1)',
             boxShadow:
-              "0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
+              '0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)',
           }}
         >
           {/* CHANGE 3: Top highlight now spreads from center outward instead of
@@ -84,13 +84,13 @@ const Navbar = () => {
               duration: 0.9,
               ease: [0.22, 1, 0.36, 1],
             }}
-            style={{ transformOrigin: "center" }}
+            style={{ transformOrigin: 'center' }}
             className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full"
           />
 
           {/* Logo — CHANGE 1: idle float + hover/tap interaction */}
           <div className="flex items-center gap-2.5 pl-2 pr-4 border-r border-white/10 mr-1 select-none shrink-0">
-            <div style={{ cursor: "pointer" }}>
+            <div style={{ cursor: 'pointer' }}>
               <img src={logo} width={20} alt="Logo" className="shrink-0" />
             </div>
           </div>
@@ -108,7 +108,7 @@ const Navbar = () => {
                   transition={{
                     delay: 0.15 + i * 0.05,
                     duration: 0.5,
-                    ease: "easeOut",
+                    ease: 'easeOut',
                   }}
                   className="relative"
                 >
@@ -117,8 +117,8 @@ const Navbar = () => {
                     title={link.label}
                     className={`relative flex items-center justify-center lg:justify-start gap-1.5 px-3 lg:px-4 py-2 rounded-full text-xs font-inter tracking-wide transition-colors duration-200 ${
                       active
-                        ? "text-[#0c0c0c]"
-                        : "text-gray-400 hover:text-[#E1E1E1]"
+                        ? 'text-[#0c0c0c]'
+                        : 'text-gray-400 hover:text-[#E1E1E1]'
                     }`}
                   >
                     {active && (
@@ -127,12 +127,12 @@ const Navbar = () => {
                         className="absolute inset-0 rounded-full overflow-hidden"
                         style={{
                           background:
-                            "linear-gradient(135deg, #f0f0f0 0%, #c8c8c8 100%)",
+                            'linear-gradient(135deg, #f0f0f0 0%, #c8c8c8 100%)',
                           boxShadow:
-                            "0 2px 8px rgba(255,255,255,0.15), inset 0 1px 0 rgba(255,255,255,0.8)",
+                            '0 2px 8px rgba(255,255,255,0.15), inset 0 1px 0 rgba(255,255,255,0.8)',
                         }}
                         transition={{
-                          type: "spring",
+                          type: 'spring',
                           duration: 0.45,
                           bounce: 0.12,
                         }}
@@ -142,14 +142,14 @@ const Navbar = () => {
                           className="absolute inset-0 -skew-x-12"
                           style={{
                             background:
-                              "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
+                              'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
                           }}
-                          animate={{ x: ["-120%", "220%"] }}
+                          animate={{ x: ['-120%', '220%'] }}
                           transition={{
                             duration: 1.6,
                             repeat: Infinity,
                             repeatDelay: 1.5,
-                            ease: "easeInOut",
+                            ease: 'easeInOut',
                           }}
                         />
                       </motion.span>
@@ -169,7 +169,7 @@ const Navbar = () => {
                             initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
                             animate={{ scale: 1, rotate: 0, opacity: 1 }}
                             transition={{
-                              type: "spring",
+                              type: 'spring',
                               stiffness: 500,
                               damping: 20,
                             }}
@@ -207,32 +207,32 @@ const Navbar = () => {
               const Icon = social.icon;
               const commonProps = {
                 title: social.label,
-                "aria-label": social.label,
+                'aria-label': social.label,
                 className:
-                  "group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
+                  'group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300',
                 style: {
                   background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                    'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)',
+                  border: '1px solid rgba(255,255,255,0.12)',
                 },
               };
               const content = (
                 <motion.div
                   whileHover={{ scale: 1.12 }}
                   whileTap={{ scale: 0.9 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
                   {...commonProps}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.25)";
+                      '1px solid rgba(255,255,255,0.25)';
                     e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)";
+                      'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.12)";
+                      '1px solid rgba(255,255,255,0.12)';
                     e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
+                      'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)';
                   }}
                 >
                   <Icon
@@ -250,10 +250,10 @@ const Navbar = () => {
                 <a
                   key={social.label}
                   href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel={
-                    social.href.startsWith("http")
-                      ? "noopener noreferrer"
+                    social.href.startsWith('http')
+                      ? 'noopener noreferrer'
                       : undefined
                   }
                 >
@@ -269,12 +269,12 @@ const Navbar = () => {
       <div
         className="md:hidden fixed top-0 w-full z-40 overflow-hidden"
         style={{
-          background: "rgba(8,8,8,0.72)",
-          backdropFilter: "blur(20px) saturate(160%)",
-          WebkitBackdropFilter: "blur(20px) saturate(160%)",
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          background: 'rgba(8,8,8,0.72)',
+          backdropFilter: 'blur(20px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(160%)',
+          borderBottom: '1px solid rgba(255,255,255,0.07)',
           boxShadow:
-            "0 1px 0 rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.5)",
+            '0 1px 0 rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.5)',
         }}
       >
         {/* Top highlight — same spread-from-center treatment */}
@@ -282,7 +282,7 @@ const Navbar = () => {
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ delay: 0.35, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: "center" }}
+          style={{ transformOrigin: 'center' }}
           className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/15 to-transparent"
         />
 
@@ -296,7 +296,7 @@ const Navbar = () => {
           >
             <motion.div
               animate={{ y: [0, -3, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               whileTap={{ scale: 0.9, rotate: -8 }}
             >
               <img src={logo} width={20} alt="Logo" />
@@ -315,23 +315,23 @@ const Navbar = () => {
               className="group relative h-9 px-4 rounded-full flex items-center gap-2 overflow-hidden"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)",
-                border: "1px solid rgba(255,255,255,0.13)",
-                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
+                  'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)',
+                border: '1px solid rgba(255,255,255,0.13)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
               }}
             >
               <motion.div
                 className="absolute inset-0 -skew-x-12 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)",
+                    'linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)',
                 }}
-                animate={{ x: ["-120%", "220%"] }}
+                animate={{ x: ['-120%', '220%'] }}
                 transition={{
                   duration: 2.5,
                   repeat: Infinity,
                   repeatDelay: 2,
-                  ease: "easeInOut",
+                  ease: 'easeInOut',
                 }}
               />
               <span className="relative z-10 font-inter text-[11px] font-medium tracking-widest text-[#E1E1E1] uppercase">
@@ -342,7 +342,7 @@ const Navbar = () => {
                 transition={{
                   duration: 2,
                   repeat: Infinity,
-                  ease: "easeInOut",
+                  ease: 'easeInOut',
                 }}
                 className="relative z-10"
               >
@@ -361,13 +361,13 @@ const Navbar = () => {
           transition={{ duration: 0.4 }}
           className="relative flex gap-2 xs:gap-3 px-3 xs:px-4 py-3 rounded-full overflow-x-auto"
           style={{
-            background: "rgba(10,10,10,0.9)",
-            backdropFilter: "blur(20px) saturate(180%)",
-            WebkitBackdropFilter: "blur(20px) saturate(180%)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: 'rgba(10,10,10,0.9)',
+            backdropFilter: 'blur(20px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+            border: '1px solid rgba(255,255,255,0.1)',
             boxShadow:
-              "0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)",
-            scrollbarWidth: "none",
+              '0 0 0 1px rgba(255,255,255,0.04), 0 4px 6px -1px rgba(0,0,0,0.4), 0 20px 60px -10px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06)',
+            scrollbarWidth: 'none',
           }}
         >
           <motion.div
@@ -378,7 +378,7 @@ const Navbar = () => {
               duration: 0.9,
               ease: [0.22, 1, 0.36, 1],
             }}
-            style={{ transformOrigin: "center" }}
+            style={{ transformOrigin: 'center' }}
             className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-white to-transparent rounded-full pointer-events-none"
           />
 
@@ -405,15 +405,15 @@ const Navbar = () => {
                       className="absolute inset-0 rounded-full"
                       style={{
                         background:
-                          "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 100%)",
+                          'linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 100%)',
                         boxShadow:
-                          "inset 0 2px 4px rgba(255,255,255,0.15), 0 0 12px rgba(255,255,255,0.08)",
+                          'inset 0 2px 4px rgba(255,255,255,0.15), 0 0 12px rgba(255,255,255,0.08)',
                       }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0, opacity: 0 }}
                       transition={{
-                        type: "spring",
+                        type: 'spring',
                         stiffness: 400,
                         damping: 20,
                         mass: 0.8,
@@ -428,13 +428,13 @@ const Navbar = () => {
                     }}
                     transition={{
                       duration: 0.3,
-                      ease: "easeOut",
+                      ease: 'easeOut',
                     }}
                   >
                     <Icon
                       size={20}
                       className={`transition-colors duration-200 ${
-                        active ? "text-white" : "text-gray-500"
+                        active ? 'text-white' : 'text-gray-500'
                       }`}
                     />
                   </motion.div>
