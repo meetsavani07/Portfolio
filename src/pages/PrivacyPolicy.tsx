@@ -11,7 +11,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import JumpToTop from "../components/JumpToTop";
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                 */
@@ -517,7 +516,6 @@ const PrivacyPolicy = () => {
           onNavClick={handleNavClick}
         />
       </div>
-      <JumpToTop />
     </motion.section>
   );
 };
