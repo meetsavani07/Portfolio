@@ -1,8 +1,8 @@
-import type React from "react";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import avatar from "../assets/avatar/main.png";
-import { skills, tools, stats, journey } from "../constants/about";
+import type React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import avatar from '../assets/avatar/main.png';
+import { skills, tools, stats, journey } from '../constants/about';
 import {
   Mail,
   MessageSquareText,
@@ -10,7 +10,10 @@ import {
   ArrowRight,
   MapPin,
   Briefcase,
-} from "lucide-react";
+} from 'lucide-react';
+import { SEOHead } from '../components/SEOHead';
+import { SEOContent } from '../components/SEOContent';
+import { buildAboutSchema, buildBreadcrumbSchema } from '../utils/schema';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -20,6 +23,31 @@ const fadeUp = (delay = 0) => ({
 
 const About: React.FC = () => {
   return (
+    <>
+    <SEOHead
+      title="About Meet Savani — Graphic Designer in Surat, Gujarat, India"
+      description="Meet Savani is a freelance graphic designer, brand identity designer, and UI/UX designer based in Surat, Gujarat, India. Learn about his design journey, skills, tools, and experience working with startups, SaaS companies, and brands across India."
+      keywords={['about meet savani', 'graphic designer surat', 'brand identity designer surat', 'ui ux designer surat', 'freelance designer india', 'designer portfolio surat gujarat']}
+      canonicalPath="/about"
+      ogType="profile"
+      jsonLd={[
+        buildAboutSchema(),
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]),
+      ]}
+    />
+    <SEOContent as="section">
+      <h1>About Meet Savani — Graphic Designer in Surat, Gujarat, India</h1>
+      <p>
+        Meet Savani is a freelance graphic designer, brand identity designer, and UI/UX designer
+        based in Surat, Gujarat, India. He specializes in creating cohesive brand identities,
+        intuitive user interfaces, persuasive pitch decks, and high-impact promotional designs.
+        His design skills include {skills.join(', ')}, and he works with tools including {tools.join(', ')}.
+        He serves clients in Surat, across India, and internationally.
+      </p>
+    </SEOContent>
     <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -34,8 +62,10 @@ const About: React.FC = () => {
             About Me
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
-            Let Me Introduce{" "}
-            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">Myself</span>
+            Let Me Introduce{' '}
+            <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
+              Myself
+            </span>
           </h1>
           <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-xl mx-auto leading-relaxed">
             A passionate designer crafting meaningful digital experiences
@@ -82,19 +112,19 @@ const About: React.FC = () => {
               <div className="flex items-center gap-3 mb-6">
                 {[
                   {
-                    href: "mailto:savanimeet11@gmail.com",
+                    href: 'mailto:savanimeet11@gmail.com',
                     icon: Mail,
-                    label: "Email Meet Savani",
+                    label: 'Email Meet Savani',
                   },
                   {
-                    href: "https://wa.me/9824357565",
+                    href: 'https://wa.me/9824357565',
                     icon: MessageSquareText,
-                    label: "WhatsApp Meet Savani",
+                    label: 'WhatsApp Meet Savani',
                   },
                   {
-                    href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+                    href: 'https://www.linkedin.com/in/meet-savani-30088931b/',
                     icon: Linkedin,
-                    label: "LinkedIn profile",
+                    label: 'LinkedIn profile',
                   },
                 ].map(({ href, icon: Icon, label }) => (
                   <a
@@ -121,7 +151,7 @@ const About: React.FC = () => {
                   >
                     <motion.div
                       className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                      animate={{ x: ["-100%", "100%"] }}
+                      animate={{ x: ['-100%', '100%'] }}
                       transition={{
                         duration: 1.5,
                         repeat: Infinity,
@@ -268,6 +298,7 @@ const About: React.FC = () => {
         </div>
       </div>
     </motion.section>
+    </>
   );
 };
 

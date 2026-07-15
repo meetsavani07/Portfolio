@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import Marquee from "react-fast-marquee";
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import Marquee from 'react-fast-marquee';
 import {
   FileText,
   Fingerprint,
@@ -20,7 +20,8 @@ import {
   Zap,
   Search,
   TrendingUp,
-} from "lucide-react";
+  ArrowRight,
+} from 'lucide-react';
 import image1 from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import image2 from "../assets/Gallery/Client/Street Feast food truck.png";
 import image3 from "../assets/Gallery/TableLight/Table Light.png";
@@ -33,58 +34,106 @@ import image9 from "../assets/Gallery/Client/Flight Ticket Booking Services Inst
 import image10 from "../assets/Gallery/Client/Mobile House.png";
 import image11 from "../assets/Gallery/Ace Automation/Ace Automation.png";
 
+import { SEOHead } from '../components/SEOHead';
+import { SEOContent } from '../components/SEOContent';
+import { SERVICES_SEO, SERVICE_FAQS } from '../constants/seo';
+import {
+  buildBreadcrumbSchema,
+  buildAllServicesSchema,
+  buildFAQSchema,
+} from '../utils/schema';
+
 const Services = () => {
   const navigate = useNavigate();
 
   const services = [
     {
       icon: <Fingerprint />,
-      title: "Brand Identity Design",
+      title: 'Brand Identity Design',
       description:
-        "I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.",
-      category: "Branding",
+        'I design cohesive brand identities including logos, typography, and color systems that communicate your brand’s personality clearly and build long-term recognition and trust across all platforms.',
+      category: 'Branding',
     },
     {
       icon: <LayoutDashboard />,
-      title: "UI/UX Design",
+      title: 'UI/UX Design',
       description:
-        "I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.",
-      category: "UI/UX Design",
+        'I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products.',
+      category: 'UI/UX Design',
     },
     {
       icon: <Megaphone />,
-      title: "Promotional Design",
+      title: 'Promotional Design',
       description:
-        "I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.",
-      category: "Promotional Design",
+        'I design high-impact marketing materials including banners, ads, and promotional graphics that capture attention, communicate value quickly, and support campaigns focused on growth, visibility, and conversions.',
+      category: 'Promotional Design',
     },
     {
       icon: <Presentation />,
-      title: "Pitch Deck Design",
+      title: 'Pitch Deck Design',
       description:
-        "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
-      category: "Pitch Deck Design",
+        'I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.',
+      category: 'Pitch Deck Design',
     },
     {
       icon: <Search />,
-      title: "Design Audit & Review",
+      title: 'Design Audit & Review',
       description:
-        "I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product.",
-      category: "all",
+        'I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product.',
+      category: 'all',
     },
     {
       icon: <TrendingUp />,
-      title: "Design Optimization",
+      title: 'Design Optimization',
       description:
-        "I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.",
-      category: "UI/UX Design",
+        'I identify friction points in your existing UI/UX and redesign them for better clarity, flow, and conversion — turning confusing experiences into intuitive, user-friendly interfaces.',
+      category: 'UI/UX Design',
     },
   ];
 
   const goToPortfolio = (category: string) =>
-    navigate("/portfolio", { state: { category } });
+    navigate('/portfolio', { state: { category } });
 
   return (
+    <>
+    <SEOHead
+      title="Design Services in Surat, India | Brand Identity, UI/UX, Pitch Deck & Promotional Design"
+      description="Professional design services by Meet Savani in Surat, India. Brand identity design, UI/UX design, pitch deck design, promotional design, design review, and design improvement for startups, SaaS, agencies, and businesses."
+      keywords={['design services surat', 'brand identity design', 'ui ux design', 'pitch deck design india', 'promotional design india', 'design review', 'design improvement', 'graphic designer surat']}
+      canonicalPath="/services"
+      jsonLd={[
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]),
+        ...buildAllServicesSchema(),
+        buildFAQSchema(Object.values(SERVICE_FAQS).flat()),
+      ]}
+    />
+    <SEOContent as="section">
+      <h1>Design Services by Meet Savani in Surat, India</h1>
+      <p>
+        Meet Savani offers six professional design services: Brand Identity Design, UI/UX Design,
+        Pitch Deck Design, Promotional Design, Design Audit & Review, and Design Optimization.
+        Each service is tailored for startups, SaaS companies, agencies, restaurants, furniture brands,
+        manufacturing companies, and e-commerce brands in Surat, Gujarat, India and internationally.
+      </p>
+      {SERVICES_SEO.map((s) => (
+        <div key={s.slug}>
+          <h2>{s.h1}</h2>
+          <p>{s.metaDescription}</p>
+          <h3>Frequently Asked Questions — {s.title}</h3>
+          <dl>
+            {(SERVICE_FAQS[s.slug] || []).map((faq, i) => (
+              <div key={i}>
+                <dt>{faq.question}</dt>
+                <dd>{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </SEOContent>
     <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -110,7 +159,7 @@ const Services = () => {
               Services
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] text-center font-playfair font-black mb-4">
-              Services &{" "}
+              Services &{' '}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Expertise
               </span>
@@ -131,8 +180,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[0].category)}
-              className="col-span-3 row-span-2 group cursor-pointer"
+              className="col-span-3 row-span-2 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -153,6 +201,16 @@ const Services = () => {
                   alt="Website Design"
                   className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto"
                 />
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[0].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
               </div>
             </motion.div>
 
@@ -161,8 +219,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[1].category)}
-              className="col-span-3 row-span-0 group cursor-pointer"
+              className="col-span-3 row-span-0 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 h-full">
                 <div className="flex flex-col gap-6">
@@ -178,6 +235,16 @@ const Services = () => {
                     {services[1].description}
                   </p>
                 </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[1].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
               </div>
             </motion.div>
 
@@ -186,8 +253,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[2].category)}
-              className="col-span-3 row-span-2 group cursor-pointer"
+              className="col-span-3 row-span-2 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -203,6 +269,16 @@ const Services = () => {
                     {services[2].description}
                   </p>
                 </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[2].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3 z-20 relative"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
 
                 <Marquee
                   className="absolute bottom-4 left-0 w-full mt-10 "
@@ -262,8 +338,7 @@ const Services = () => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[3].category)}
-              className="col-span-3 row-span-1 group cursor-pointer"
+              className="col-span-3 row-span-1 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -279,16 +354,25 @@ const Services = () => {
                     {services[3].description}
                   </p>
                 </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[3].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
               </div>
             </motion.div>
 
-            {/* Service 5 — Design Review */}
+            {/* Service 5 — Design Audit & Review */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[4].category)}
-              className="col-span-3 row-span-1 group cursor-pointer"
+              className="col-span-3 row-span-1 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -304,16 +388,25 @@ const Services = () => {
                     {services[4].description}
                   </p>
                 </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[4].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
               </div>
             </motion.div>
 
-            {/* Service 6 — UI/UX Improvement */}
+            {/* Service 6 — Design Optimization */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
-              onClick={() => goToPortfolio(services[5].category)}
-              className="col-span-3 row-span-1 group cursor-pointer"
+              className="col-span-3 row-span-1 group"
             >
               <div className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-4 sm:p-8 border border-white/10 h-full">
                 <div className="flex flex-col gap-6">
@@ -329,6 +422,16 @@ const Services = () => {
                     {services[5].description}
                   </p>
                 </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goToPortfolio(services[5].category);
+                  }}
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-gray-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group-hover:gap-3"
+                >
+                  View Projects
+                  <ArrowRight size={12} className="text-gray-400" />
+                </button>
               </div>
             </motion.div>
           </div>
@@ -339,14 +442,14 @@ const Services = () => {
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-48 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee>
             {[
-              { name: "Brand Identity Design", icon: Fingerprint },
-              { name: "UI/UX Design", icon: LayoutDashboard },
-              { name: "Website Design", icon: Monitor },
-              { name: "Social Media Design", icon: Share2 },
-              { name: "Marketing & Campaign Design", icon: Megaphone },
-              { name: "Presentation & Pitch Decks", icon: Presentation },
-              { name: "Logo Design", icon: PenTool },
-              { name: "Posters & Flyers", icon: FileText },
+              { name: 'Brand Identity Design', icon: Fingerprint },
+              { name: 'UI/UX Design', icon: LayoutDashboard },
+              { name: 'Website Design', icon: Monitor },
+              { name: 'Social Media Design', icon: Share2 },
+              { name: 'Marketing & Campaign Design', icon: Megaphone },
+              { name: 'Presentation & Pitch Decks', icon: Presentation },
+              { name: 'Logo Design', icon: PenTool },
+              { name: 'Posters & Flyers', icon: FileText },
             ].map((item, index) => (
               <div
                 key={index}
@@ -365,16 +468,16 @@ const Services = () => {
           <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-25 bg-linear-to-l from-black via-black to-transparent z-10 pointer-events-none" />
           <Marquee direction="right">
             {[
-              { name: "Website Design", icon: Layout },
-              { name: "Graphic Design", icon: Palette },
-              { name: "Framer Design", icon: Framer },
-              { name: "Fignma Design", icon: Figma },
-              { name: "Landing Page", icon: Layout },
-              { name: "Logo Design", icon: DraftingCompass },
-              { name: "Campaign", icon: SplinePointer },
-              { name: "Braning", icon: Zap },
-              { name: "Posters", icon: FileText },
-              { name: "Flyer", icon: Lightbulb },
+              { name: 'Website Design', icon: Layout },
+              { name: 'Graphic Design', icon: Palette },
+              { name: 'Framer Design', icon: Framer },
+              { name: 'Fignma Design', icon: Figma },
+              { name: 'Landing Page', icon: Layout },
+              { name: 'Logo Design', icon: DraftingCompass },
+              { name: 'Campaign', icon: SplinePointer },
+              { name: 'Braning', icon: Zap },
+              { name: 'Posters', icon: FileText },
+              { name: 'Flyer', icon: Lightbulb },
             ].map((item, index) => (
               <div
                 key={index}
@@ -390,6 +493,7 @@ const Services = () => {
         </div>
       </div>
     </motion.section>
+    </>
   );
 };
 

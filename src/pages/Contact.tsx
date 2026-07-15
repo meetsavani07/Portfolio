@@ -9,6 +9,10 @@ import {
   User,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SEOHead } from "../components/SEOHead";
+import { SEOContent } from "../components/SEOContent";
+import { SITE_CONFIG } from "../constants/seo";
+import { buildContactSchema, buildBreadcrumbSchema } from "../utils/schema";
 
 const Contact = () => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -62,6 +66,29 @@ const Contact = () => {
     "input text-sm sm:text-base w-full px-4 py-3 rounded-2xl text-white bg-[#0A0A0A] shadow-[inset_1px_1px_5px_rgb(53,51,51)] focus:outline-hidden focus:shadow-[2px_2px_5px_black,inset_2px_2px_5px_black,-1px_-1px_5px_rgba(68,67,67,0.781),inset_-1px_-1px_5px_rgba(66,65,65,0.822)] placeholder:text-gray-600 transition-shadow duration-200";
 
   return (
+    <>
+    <SEOHead
+      title="Contact Meet Savani — Graphic Designer in Surat, India"
+      description="Contact Meet Savani for graphic design, brand identity design, UI/UX design, pitch deck design, and promotional design projects. Based in Surat, Gujarat, India. Available for freelance work locally and internationally."
+      keywords={['contact graphic designer surat', 'hire graphic designer india', 'freelance designer surat', 'brand identity designer contact', 'ui ux designer contact india']}
+      canonicalPath="/contact"
+      jsonLd={[
+        buildContactSchema(),
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]),
+      ]}
+    />
+    <SEOContent as="section">
+      <h1>Contact Meet Savani — Graphic Designer in Surat, India</h1>
+      <p>
+        Get in touch with Meet Savani for graphic design, brand identity design, UI/UX design,
+        pitch deck design, and promotional design projects. Based in Surat, Gujarat, India.
+        Email: {SITE_CONFIG.email}. Phone: {SITE_CONFIG.phone}. Available for freelance
+        design work locally in Surat and remotely across India and internationally.
+      </p>
+    </SEOContent>
     <motion.section
       id="contact"
       initial={{ opacity: 0 }}
@@ -410,6 +437,7 @@ const Contact = () => {
         </div>
       </div>
     </motion.section>
+    </>
   );
 };
 

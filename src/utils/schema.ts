@@ -1,0 +1,229 @@
+import { SITE_CONFIG, SERVICES_SEO, SERVICE_FAQS, SITE_FAQS } from '../constants/seo';
+import { projects } from '../constants/portfolio';
+import { getClientStats } from '../constants/clientsreviews';
+import type { FAQItem } from '../constants/seo';
+
+const BASE_URL = SITE_CONFIG.url;
+
+export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${BASE_URL}${item.path}`,
+    })),
+  };
+}
+
+export function buildServiceSchema(serviceSlug: string) {
+  const service = SERVICES_SEO.find((s) => s.slug === serviceSlug);
+  if (!service) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.metaDescription,
+    provider: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
+    url: `${BASE_URL}/services`,
+    serviceType: service.title,
+    keywords: service.keywords.join(', '),
+  };
+}
+
+export function buildAllServicesSchema() {
+  return SERVICES_SEO.map((service) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.metaDescription,
+    provider: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    areaServed: { '@type': 'Country', name: 'India' },
+    url: `${BASE_URL}/services`,
+    serviceType: service.title,
+  }));
+}
+
+export function buildFAQSchema(faqs: FAQItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function buildSiteFAQSchema() {
+  return buildFAQSchema(SITE_FAQS);
+}
+
+export function buildServiceFAQSchema(serviceSlug: string) {
+  const faqs = SERVICE_FAQS[serviceSlug];
+  if (!faqs) return null;
+  return buildFAQSchema(faqs);
+}
+
+export function buildAllServiceFAQsSchema() {
+  const allFaqs: FAQItem[] = [];
+  Object.values(SERVICE_FAQS).forEach((faqs) => {
+    allFaqs.push(...faqs);
+  });
+  return buildFAQSchema(allFaqs);
+}
+
+export function buildProjectSchema(projectId: string) {
+  const project = projects.find((p) => p.id === projectId);
+  if (!project) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.description,
+    creator: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    dateCreated: project.datetime,
+    about: project.category,
+    keywords: project.technologies.join(', '),
+    url: `${BASE_URL}/portfolio`,
+  };
+}
+
+export function buildAllProjectsSchema() {
+  const validProjects = projects.filter(
+    (p) => p.category !== 'Concept Work' && p.category !== 'Update Soon',
+  );
+
+  return validProjects.map((project) => ({
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.description,
+    creator: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    dateCreated: project.datetime,
+    about: project.category,
+    url: `${BASE_URL}/portfolio`,
+  }));
+}
+
+export function buildReviewSchema() {
+  const stats = getClientStats();
+  const validClients = stats.allClients.filter((c) => c.rating > 0);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE_CONFIG.name,
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: stats.averageRating,
+      reviewCount: stats.totalClients,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: validClients.map((client) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: client.name },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: client.rating,
+        bestRating: 5,
+      },
+      reviewBody: client.review,
+      name: client.company,
+    })),
+  };
+}
+
+export function buildContactSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Meet Savani',
+    description: 'Contact Meet Savani for graphic design, brand identity design, UI/UX design, pitch deck design, and promotional design services.',
+    url: `${BASE_URL}/contact`,
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      email: SITE_CONFIG.email,
+      telephone: SITE_CONFIG.phone,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CONFIG.location.city,
+        addressRegion: SITE_CONFIG.location.state,
+        addressCountry: 'IN',
+      },
+    },
+  };
+}
+
+export function buildAboutSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Meet Savani',
+    description: 'Meet Savani is a freelance graphic designer, brand identity designer, and UI/UX designer based in Surat, Gujarat, India, specializing in brand identity, UI/UX, pitch decks, and promotional design.',
+    url: `${BASE_URL}/about`,
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      jobTitle: SITE_CONFIG.profession,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CONFIG.location.city,
+        addressRegion: SITE_CONFIG.location.state,
+        addressCountry: 'IN',
+      },
+    },
+  };
+}
+
+export function buildProfileSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: `${SITE_CONFIG.name} — Designer Portfolio`,
+    url: BASE_URL,
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      jobTitle: SITE_CONFIG.profession,
+      description: SITE_CONFIG.description,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CONFIG.location.city,
+        addressRegion: SITE_CONFIG.location.state,
+        addressCountry: 'IN',
+      },
+      sameAs: [SITE_CONFIG.linkedin],
+    },
+  };
+}
