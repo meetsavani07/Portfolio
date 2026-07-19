@@ -204,7 +204,7 @@ const Services = () => {
                       </h3>
 
                     <div className="">
-                    </div>
+                      </div>
                     </div>
                     <p className="text-gray-400 text-xs font-bold sm:text-sm leading-relaxed text-left">
                       {services[0].description}
