@@ -203,8 +203,7 @@ const Services = () => {
                         {services[0].title}
                       </h3>
 
-                    <div className="">
-                      </div>
+                      <div className=""></div>
                     </div>
                     <p className="text-gray-400 text-xs font-bold sm:text-sm leading-relaxed text-left">
                       {services[0].description}
