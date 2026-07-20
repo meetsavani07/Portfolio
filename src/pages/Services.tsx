@@ -70,10 +70,10 @@ const Services = () => {
     },
     {
       icon: <Presentation />,
-      title: "Pitch Deck Design",
+      title: "Startup Deck Design",
       description:
         "I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders.",
-      category: "Pitch Deck Design",
+      category: "Startup Deck Design  ",
     },
     {
       icon: <Search />,

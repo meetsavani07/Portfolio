@@ -15,10 +15,10 @@ import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech P
 import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 
 // Concept Work
-import Drapora from "../assets/Gallery/Concept Work/Drapora.jpg";
-import MEDICARE from "../assets/Gallery/Concept Work/Medicare.png";
-import UpdateSoon from "../assets/Gallery/Update Soon.png";
+import work1 from "../assets/Gallery/Concept Work/Concept Work 1.jpg"
+import work2 from "../assets/Gallery/Concept Work/Concept Work 2.png"
 
+import UpdateSoon from "../assets/Gallery/Update Soon.png"
 
 export interface Project {
   id: string;
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     title: 'Vanshi Infotech — Deck Design Process',
     category: 'Pitch Deck Design',
     client: 'Vanshi Infotech',
-    service: 'Pitch Deck Design',
+    service: 'Startup Deck Design',
     datetime: '10-03-2026',
     image: PitchDeckDesign,
     technologies: ['Figma'],
@@ -193,15 +193,16 @@ export const projects: Project[] = [
     introduction:
       'Snip Hair is a professional hair salon offering high-quality haircuts, coloring, blow-dry, and makeup extension services. The goal of this project was to design a promotional social media poster that communicates luxury and trust while highlighting a limited-time discount. Using soft neutral tones, lifestyle imagery, and structured typography, the design balances elegance with clarity, ensuring strong visual impact and clear service communication.',
   },
+  
   // Concept Work
   {
     id: 'Drapora',
-    title: 'Drapora',
+    title: 'Concept Project',
     category: 'Concept Work',
     client: 'Concept Project',
     service: 'UI/UX Design',
     datetime: '',
-    image: Drapora,
+    image: work1,
     technologies: ['Figma'],
     description: '',
     introduction: '',
@@ -210,12 +211,12 @@ export const projects: Project[] = [
   },
   {
     id: 'MEDICARE',
-    title: 'MEDICARE',
+    title: 'Concept Project',
     category: 'Concept Work',
     client: 'Concept Project',
     service: '',
     datetime: '',
-    image: MEDICARE,
+    image: work2,
     gallery: [],
     technologies: [''],
     description: '',
@@ -224,19 +225,34 @@ export const projects: Project[] = [
     solution: '',
   },
   {
-    id: 'Update Soon',
-    title: 'Update Soon',
-    category: 'Update Soon',
-    client: 'Update Soon',
+    id: '',
+    title: '',
+    category: '',
+    client: '',
     service: 'Update Soon',
-    datetime: 'Update Soon',
+    datetime: '',
     image: UpdateSoon,
     gallery: [UpdateSoon],
-    technologies: ['Update Soon'],
-    description: 'Update Soon',
-    introduction: 'Update Soon',
+    technologies: [''],
+    description: '',
+    introduction: '',
     problem: [],
-    solution: 'Update Soon',
+    solution: '',
+  },
+  {
+    id: '',
+    title: '',
+    category: '',
+    client: '',
+    service: '',
+    datetime: '',
+    image: UpdateSoon,
+    gallery: [UpdateSoon],
+    technologies: [''],
+    description: '',
+    introduction: '',
+    problem: [],
+    solution: '',
   },
 ];
 
