@@ -18,6 +18,7 @@ import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 import work1 from "../assets/Gallery/Concept Work/Concept Work 1.jpg"
 import work2 from "../assets/Gallery/Concept Work/Concept Work 2.png"
 
+// Update Soon 
 import UpdateSoon from "../assets/Gallery/Update Soon.png"
 
 export interface Project {

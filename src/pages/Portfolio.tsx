@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Eye, ArrowRight, BadgeCheck, Lightbulb } from 'lucide-react';
 import { projects } from '../constants/portfolio';
-import defaultImage from '../assets/Gallery/none.png';
 import BottomSheet from '../components/BottomSheet';
 import { Link, useLocation } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
@@ -65,14 +64,6 @@ const Portfolio = () => {
     filter === 'all'
       ? projects.filter((p) => p.category !== 'Concept Work')
       : projects.filter((p) => p.category === filter);
-  const visibleProjects = filteredProjects.filter((p) => {
-    const isPlaceholder =
-      !p.image ||
-      p.image === defaultImage ||
-      p.title?.toLowerCase().includes('update soon') ||
-      p.title?.toLowerCase().includes('coming soon');
-    return !isPlaceholder;
-  });
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const openProjectModal = (project: any) => {
@@ -85,7 +76,7 @@ const Portfolio = () => {
     setIsBottomSheetOpen(false);
   };
 
-  const projectCount = visibleProjects.length;
+  const projectCount = filteredProjects.length;
 
   return (
     <>
@@ -203,7 +194,7 @@ const Portfolio = () => {
             transition={{ duration: 0.4 }}
             className="columns-1 sm:columns-2 lg:columns-4 gap-5"
           >
-            {visibleProjects.map((project, i) => (
+            {filteredProjects.map((project, i) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -244,7 +235,7 @@ const Portfolio = () => {
         </AnimatePresence>
 
         {/* Empty state */}
-        {visibleProjects.length === 0 && (
+        {filteredProjects.length === 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
