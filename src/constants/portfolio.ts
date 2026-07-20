@@ -15,11 +15,15 @@ import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech P
 import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 
 // Concept Work
-import work1 from "../assets/Gallery/Concept Work/Concept Work 1.jpg"
-import work2 from "../assets/Gallery/Concept Work/Concept Work 2.png"
+import work1 from "../assets/Gallery/Concept Work/Concept Work 1.jpg";
+import work2 from "../assets/Gallery/Concept Work/Concept Work 2.png";
+import work3 from "../assets/Gallery/Concept Work/Concept Work 3.png";
+import work4 from "../assets/Gallery/Concept Work/Concept Work 4.png";
+import work5 from "../assets/Gallery/Concept Work/Concept Work 5.jpg";
+import work6 from "../assets/Gallery/Concept Work/Concept Work 6.png";
 
 // Update Soon 
-import UpdateSoon from "../assets/Gallery/Update Soon.png"
+// import UpdateSoon from "../assets/Gallery/Update Soon.png"
 
 export interface Project {
   id: string;
@@ -197,12 +201,12 @@ export const projects: Project[] = [
   
   // Concept Work
   {
-    id: 'Drapora',
+    id: 'Concept Project',
     title: 'Concept Project',
     category: 'Concept Work',
-    client: 'Concept Project',
+    client: 'Meet Savani',
     service: 'UI/UX Design',
-    datetime: '',
+    datetime: '00-00-0000',
     image: work1,
     technologies: ['Figma'],
     description: '',
@@ -211,50 +215,75 @@ export const projects: Project[] = [
     solution: '',
   },
   {
-    id: 'MEDICARE',
-    title: 'Concept Project',
+    id: 'Concept Work',
+    title: 'Concept Work',
     category: 'Concept Work',
-    client: 'Concept Project',
-    service: '',
-    datetime: '',
+    client: 'Meet Savani',
+    service: 'UI/UX Design',
+    datetime: '00-00-0000',
     image: work2,
-    gallery: [],
-    technologies: [''],
+    technologies: ['Figma'],
     description: '',
     introduction: '',
     problem: [],
     solution: '',
   },
   {
-    id: '',
-    title: '',
-    category: '',
-    client: '',
-    service: 'Update Soon',
-    datetime: '',
-    image: UpdateSoon,
-    gallery: [UpdateSoon],
-    technologies: [''],
+    id: 'Concept Work',
+    title: 'Concept Work',
+    category: 'Concept Work',
+    client: 'Meet Savani',
+    service: 'Concept Work',
+    datetime: '00-00-0000',
+    image: work3,
+    technologies: ['Canva'],
     description: '',
     introduction: '',
     problem: [],
     solution: '',
   },
   {
-    id: '',
-    title: '',
-    category: '',
-    client: '',
-    service: '',
-    datetime: '',
-    image: UpdateSoon,
-    gallery: [UpdateSoon],
-    technologies: [''],
+    id: 'Concept Work',
+    title: 'Concept Work',
+    category: 'Concept Work',
+    client: 'Meet Savani',
+    service: 'Concept Work',
+    datetime: '00-00-0000',
+    image: work4,
+    technologies: ['canva','ChatGPT'],
     description: '',
     introduction: '',
     problem: [],
     solution: '',
   },
+  {
+    id: 'concept-work',
+    title: 'Concept Work',
+    category: 'Concept Work',
+    client: 'Meet Savani',
+    service: 'Concept Work',
+    datetime: '00-00-0000',
+    image: work5,
+    technologies: ['canva','ChatGPT'],
+    description: '',
+    introduction: '',
+    problem: [],
+    solution: '',
+  },
+  {
+    id: 'concept-work',
+    title: 'Concept Work',
+    category: 'Concept Work',
+    client: 'Meet Savani',
+    service: 'concept work',
+    datetime: '00-00-0000',
+    image: work6,
+    technologies: ['canva','ChatGPT'],
+    description: '',
+    introduction: '',
+    problem: [],
+    solution: '',
+  }
 ];
 
 // Helper functions to get project statistics
