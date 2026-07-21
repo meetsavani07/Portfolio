@@ -15,12 +15,13 @@ import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech P
 import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 
 // Concept Work
-import work1 from "../assets/Gallery/Concept Work/Concept Work 1.jpg";
-import work2 from "../assets/Gallery/Concept Work/Concept Work 2.png";
-import work3 from "../assets/Gallery/Concept Work/Concept Work 3.png";
-import work4 from "../assets/Gallery/Concept Work/Concept Work 4.png";
-import work5 from "../assets/Gallery/Concept Work/Concept Work 5.jpg";
-import work6 from "../assets/Gallery/Concept Work/Concept Work 6.png";
+import work1 from "../assets/Gallery/Concept Work/UIUX/Clothcart.jpg";
+import work2 from "../assets/Gallery/Concept Work/Promotional/Brand.png";
+import work3 from "../assets/Gallery/Concept Work/Promotional/Liceria&co.png";
+import work4 from "../assets/Gallery/Concept Work/Branding/FJALL.png";
+import work5 from "../assets/Gallery/Concept Work/Promotional/Glow.jpg";
+import work6 from "../assets/Gallery/Concept Work/Promotional/Puruty.png";
+import work7 from "../assets/Gallery/Concept Work/UIUX/Medicare.png";
 
 // Update Soon 
 // import UpdateSoon from "../assets/Gallery/Update Soon.png"
@@ -278,6 +279,20 @@ export const projects: Project[] = [
     service: 'concept work',
     datetime: '00-00-0000',
     image: work6,
+    technologies: ['canva','ChatGPT'],
+    description: '',
+    introduction: '',
+    problem: [],
+    solution: '',
+  },
+  {
+    id: 'concept-work',
+    title: 'Concept Work',
+    category: 'Concept Work',
+    client: 'Meet Savani',
+    service: 'concept work',
+    datetime: '00-00-0000',
+    image: work7,
     technologies: ['canva','ChatGPT'],
     description: '',
     introduction: '',
