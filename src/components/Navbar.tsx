@@ -196,7 +196,7 @@ const Navbar = () => {
           {/* Divider */}
           <div className="w-px h-5 bg-white/10 mx-1 shrink-0" />
 
-          {/* CHANGE 4: "Let's Talk" replaced with Chat / LinkedIn / Mail icon buttons */}
+          {/* CHANGE 4: Chat / LinkedIn / Mail icon buttons */}
           <motion.div
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -303,52 +303,70 @@ const Navbar = () => {
             </motion.div>
           </motion.div>
 
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, x: 12 }}
+         <motion.div
+            initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="shrink-0"
+            transition={{ delay: 0.55, duration: 0.5 }}
+            className="flex items-center gap-1.5 shrink-0 pl-1"
           >
-            <Link
-              to="/contact"
-              className="group relative h-9 px-4 rounded-full flex items-center gap-2 overflow-hidden"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%)',
-                border: '1px solid rgba(255,255,255,0.13)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
-              }}
-            >
-              <motion.div
-                className="absolute inset-0 -skew-x-12 pointer-events-none"
-                style={{
+            {socials.map((social) => {
+              const Icon = social.icon;
+              const commonProps = {
+                title: social.label,
+                'aria-label': social.label,
+                className:
+                  'group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300',
+                style: {
                   background:
-                    'linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent)',
-                }}
-                animate={{ x: ['-120%', '220%'] }}
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  repeatDelay: 2,
-                  ease: 'easeInOut',
-                }}
-              />
-              <span className="relative z-10 font-inter text-[11px] font-medium tracking-widest text-[#E1E1E1] uppercase">
-                Hire Me
-              </span>
-              <motion.div
-                animate={{ x: [0, 3, 0] }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="relative z-10"
-              >
-                <Phone size={12} className="text-gray-400" />
-              </motion.div>
-            </Link>
+                    'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                },
+              };
+              const content = (
+                <motion.div
+                  whileHover={{ scale: 1.12 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                  {...commonProps}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.border =
+                      '1px solid rgba(255,255,255,0.25)';
+                    e.currentTarget.style.background =
+                      'linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.border =
+                      '1px solid rgba(255,255,255,0.12)';
+                    e.currentTarget.style.background =
+                      'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)';
+                  }}
+                >
+                  <Icon
+                    size={14}
+                    className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10"
+                  />
+                </motion.div>
+              );
+
+              return social.internal ? (
+                <Link key={social.label} to={social.href}>
+                  {content}
+                </Link>
+              ) : (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={
+                    social.href.startsWith('http')
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
+                >
+                  {content}
+                </a>
+              );
+            })}
           </motion.div>
         </div>
       </div>
