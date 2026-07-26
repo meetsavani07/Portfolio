@@ -2,7 +2,7 @@ import type React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import avatar from '../assets/avatar/main.png';
-import { skills, tools, stats, journey } from '../constants/about';
+import { skills, tools, journey } from '../constants/about';
 import {
   Mail,
   MessageSquareText,
@@ -170,22 +170,7 @@ const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              {stats.map((s, i) => (
-                <motion.div
-                  key={s.label}
-                  {...fadeUp(0.3 + i * 0.05)}
-                  className="rounded-2xl bg-[#0A0A0A] shadow-inner shadow-white/20 p-4 flex flex-col"
-                >
-                  <span className="text-2xl font-black text-[#E1E1E1] font-playfair">
-                    {s.value}
-                  </span>
-                  <span className="text-xs text-gray-500 font-mono mt-1 leading-tight">
-                    {s.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+            
           </motion.div>
 
           {/* RIGHT: Bio + Skills + Tools + Journey — 8 cols */}
@@ -272,7 +257,7 @@ const About: React.FC = () => {
                 </p>
               </div>
               <div className="relative pl-5">
-                <div className="absolute left-0 top-0 bottom-0 w-px bg-white/10" />
+                <div className="absolute left-1 top-0 bottom-0 w-px bg-white/10" />
                 <div className="space-y-7">
                   {journey.map((item, i) => (
                     <motion.div

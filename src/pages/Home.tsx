@@ -17,7 +17,7 @@ const Home: React.FC = () => {
   const projectCount = projects.filter(
     (p) => p.category !== "Concept Work",
   ).length;
-  
+
   const process = [
     { label: "Discovery & Brief", done: true },
     { label: "Concept & Direction", done: true },
@@ -69,9 +69,9 @@ const Home: React.FC = () => {
               transition={{ delay: 0.6 }}
               className="text-gray-400 font-merriweather leading-relaxed max-w-xl text-[clamp(0.9rem,2vw,1.15rem)]"
             >
-              I merge bold strategy, compelling storytelling, and timeless
-              design to craft unforgettable brand experiences that truly
-              resonate.
+              I help startups and businesses build memorable brands,
+              high-converting websites, and premium digital experiences through
+              strategy-driven design.
             </motion.p>
 
             <motion.div
@@ -136,7 +136,7 @@ const Home: React.FC = () => {
                     }}
                   />
                   <span className="relative z-10 font-['Playfair_Display'] text-sm sm:text-base text-[#E1E1E1]">
-                    My Work
+                    View Case Studies?
                   </span>
                   <motion.div
                     className="relative z-10"

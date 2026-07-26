@@ -17,7 +17,7 @@ import {
   useTransform,
   useMotionTemplate,
 } from "framer-motion";
-import logo from "../assets/avatar/Logo B.png";
+import logo from "../assets/avatar/Logo A.png";
 
 const Navbar = () => {
   const location = useLocation();
@@ -209,7 +209,7 @@ const Navbar = () => {
                 title: social.label,
                 "aria-label": social.label,
                 className:
-                  "group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
+                  "group relative w-8 h-8 lg:w-9 lg:h-9 shadow-inner shadow-white/30 bg-[#0A0A0A] rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
                 style: {
                   background:
                     "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",

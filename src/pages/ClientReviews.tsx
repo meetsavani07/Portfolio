@@ -174,7 +174,7 @@ const ClientReviews = () => {
               >
                 <div className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-linear-to-br from-white/8 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                <div className="relative h-full p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border shadow-inner shadow-white/20 border-white/5 bg-[#0A0A0A]/60 backdrop-blur-sm hover:border-white/10 transition-all duration-300 flex flex-col">
+                <div className="relative h-full p-5 sm:p-6 md:p-7.5 rounded-2xl sm:rounded-3xl border shadow-inner shadow-white/20 border-white/5 bg-[#0A0A0A]/60 backdrop-blur-sm hover:border-white/10 transition-all duration-300 flex flex-col">
                   {/* Quote Icon */}
                   <div className="absolute top-4 right-4 sm:top-6 sm:right-6 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
                     <Quote size={48} className="text-white" />
