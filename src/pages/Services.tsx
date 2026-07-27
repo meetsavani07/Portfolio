@@ -6,6 +6,7 @@ import {
   auditMetrics,
   beforeMetrics,
   afterMetrics,
+  // statsGrid,
   marqueeImages,
 } from "../constants/service";
 import Marquee from "react-fast-marquee";
@@ -194,13 +195,12 @@ const Services = () => {
                       title="Brand Identity Design"
                     />
                     <Desc text="I design cohesive brand identities including logos, typography, and color systems that communicate your brand's personality clearly and build long-term recognition and trust across all platforms." />
-                    <div className="mt-auto pt-6 -mx-6 sm:-mx-8 mb-0 overflow-hidden rounded-b-2xl">
+                    <div className="mt-auto pt-6 mb-0 overflow-hidden rounded-b-2xl">
                       <img
                         src={image1}
                         alt="Brand Identity Design — COFFEA branding work"
                         loading="lazy"
-                        className="mt-6 rounded-2xl sm:w-130 sm:h-55 mx-auto"
-                        style={{ maxHeight: "220px" }}
+                        className="mt-6 rounded-2xl w-100 sm:w-130 sm:h-70 mx-auto"
                       />
                     </div>
                   </div>
@@ -217,13 +217,12 @@ const Services = () => {
                       title="UI/UX Design"
                     />
                     <Desc text="I craft intuitive and user-focused interfaces through research, wireframing, and visual design, ensuring seamless user experiences that improve usability, engagement, and conversion across web and digital products." />
-                    <div className="mt-auto pt-6 -mx-6 sm:-mx-8 mb-0 overflow-hidden rounded-b-2xl">
+                    <div className="mt-auto pt-6 mb-0 overflow-hidden rounded-b-2xl">
                       <img
                         src={image2}
                         alt="UI/UX Design — Ace Automation dashboard"
                         loading="lazy"
-                        className="rounded-2xl sm:w-130 sm:h-auto mx-auto"
-                        style={{ maxHeight: "200px" }}
+                        className="rounded-2xl sm:w-125 sm:h-70 mx-auto"
                       />
                     </div>
                   </div>
@@ -266,21 +265,21 @@ const Services = () => {
               </div>
             </motion.div>
 
-            {/* Row 3: Startup Deck + Design Audit */}
+            {/* Row 3: Pitch Deck + Design Audit */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
-              {/* Startup Deck — whole card navigates to Startup Deck Design */}
+              {/* Pitch Deck — whole card navigates to Pitch Deck Design */}
               <motion.div {...fadeUp(0.35)}>
-                <Card onClick={() => goTo("Startup Deck Design")}>
+                <Card onClick={() => goTo("Pitch Deck Design")}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 h-full">
                     <div className="p-6 sm:p-8 flex flex-col">
                       <CardHeader
                         num="04"
                         icon={<Presentation size={16} />}
-                        title="Startup Deck Design"
+                        title="Pitch Deck Design"
                       />
                       <Desc text="I design structured, visually refined presentations and pitch decks that transform complex information into clear, persuasive storytelling for clients, investors, and business stakeholders." />
                     </div>
-                    <div className="hidden sm:flex items-center justify-center p-5">
+                    <div className="flex items-center justify-center p-5">
                       <div className="rounded-xl overflow-hidden border border-white/8 w-full">
                         <img
                           src={image3}
@@ -306,7 +305,7 @@ const Services = () => {
                       />
                       <Desc text="I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product." />
                     </div>
-                    <div className="hidden sm:flex items-center justify-center p-5">
+                    <div className="flex items-center justify-center p-5">
                       <div className="w-full rounded-xl border border-white/8 bg-[#080808] p-4">
                         <p className="text-[11px] font-mono text-gray-500 mb-3 tracking-wide">
                           Design Audit Report
@@ -388,7 +387,7 @@ const Services = () => {
                       </div>
 
                       {/* Right Report */}
-                      <div className="hidden sm:block">
+                      <div className="block">
                         <div className="flex items-center justify-between mb-4">
                           <span className="text-[10px] uppercase tracking-[0.25em] text-zinc-500">
                             Optimization Report
@@ -497,46 +496,39 @@ const Services = () => {
               </motion.div>
 
               {/* Quote column */}
-              <div className="flex flex-col gap-4 lg:gap-5">
-                <motion.div {...fadeUp(0.5)}>
+              <motion.div {...fadeUp(0.5)} className="h-full">
+                <div
+                  className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl relative overflow-hidden p-6 min-h-70 flex flex-col justify-between"
+                  style={{
+                    background:
+                      "linear-gradient(160deg, #0b1f0f 0%, #0A0A0A 70%)",
+                  }}
+                >
                   <div
-                    className=" shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl relative overflow-hidden p-5"
+                    className="absolute bottom-0 right-0 w-40 h-40 rounded-full pointer-events-none"
                     style={{
                       background:
-                        "linear-gradient(160deg, #0b1f0f 0%, #0A0A0A 70%)",
+                        "radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%)",
                     }}
-                  >
-                    <div
-                      className="absolute bottom-0 right-0 w-28 h-28 rounded-full pointer-events-none"
-                      style={{
-                        background:
-                          "radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%)",
-                      }}
-                      aria-hidden="true"
-                    />
-                    <Quote
-                      size={22}
-                      className="text-green-700 mb-3 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <blockquote className="relative z-10">
-                      <p className="text-[#E1E1E1] font-playfair font-semibold text-[15px] leading-normal mb-4">
-                        Great design is not just what it looks like, but how it
-                        works and performs.
-                      </p>
-                      <footer className="flex items-center gap-2">
-                        <div
-                          className="w-4 h-px bg-green-600"
-                          aria-hidden="true"
-                        />
-                        <cite className="text-green-500 text-[11px] font-mono not-italic tracking-wide">
-                          Meet Savani
-                        </cite>
-                      </footer>
-                    </blockquote>
+                  />
+
+                  <div>
+                    <Quote size={24} className="text-green-700 mb-5" />
+
+                    <p className="text-[#E1E1E1] font-playfair font-semibold text-[18px] leading-9">
+                      Great design is not just what it looks like, but how it
+                      works and performs.
+                    </p>
                   </div>
-                </motion.div>
-              </div>
+
+                  <footer className="flex items-center gap-2 mt-8">
+                    <div className="w-5 h-px bg-green-600" />
+                    <cite className="text-green-500 text-xs font-mono not-italic tracking-wide">
+                      Meet Savani
+                    </cite>
+                  </footer>
+                </div>
+              </motion.div>
             </div>
           </div>
 

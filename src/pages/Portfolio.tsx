@@ -17,7 +17,7 @@ const categories = [
   { id: "Branding", label: "Branding" },
   { id: "UI/UX Design", label: "UI/UX Design" },
   { id: "Promotional Design", label: "Promotional" },
-  { id: "Startup Deck Design", label: "Startup Deck" },
+  { id: "Pitch Deck Design", label: "Pitch Deck" },
   { id: "Concept Work", label: "Concept Work" },
 ];
 

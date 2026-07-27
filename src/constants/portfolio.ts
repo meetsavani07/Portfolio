@@ -63,7 +63,7 @@ export const projects: Project[] = [
     title: 'Vanshi Infotech — Deck Design Process',
     category: 'Pitch Deck Design',
     client: 'Vanshi Infotech',
-    service: 'Startup Deck Design',
+    service: 'Pitch Deck Design',
     datetime: '10-03-2026',
     image: PitchDeckDesign,
     technologies: ['Figma'],

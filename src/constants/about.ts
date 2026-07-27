@@ -18,13 +18,6 @@ export const tools = [
   "Leonardo AI",
 ];
 
-// export const stats = [
-//   { value: "8+", label: "Industries Served" },
-//   { value: "3", label: "Revision Rounds" },
-//   { value: "24h", label: "Avg. Response" },
-//   { value: "5.0", label: "Client Rating" },
-// ];
-
 export const journey = [
   {
     year: "2024",
