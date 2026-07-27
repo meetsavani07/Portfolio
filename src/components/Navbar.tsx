@@ -209,12 +209,7 @@ const Navbar = () => {
                 title: social.label,
                 "aria-label": social.label,
                 className:
-                  "group relative w-8 h-8 lg:w-9 lg:h-9 shadow-inner shadow-white/30 bg-[#0A0A0A] rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
-                style: {
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                },
+                  "group relative w-10 h-10 lg:w-10 lg:h-10 shadow-inner shadow-white/30 bg-[#0A0A0A] rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
               };
               const content = (
                 <motion.div
@@ -222,22 +217,10 @@ const Navbar = () => {
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                   {...commonProps}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.25)";
-                    e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.12)";
-                    e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
-                  }}
                 >
                   <Icon
                     size={14}
-                    className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10"
+                    className="text-gray-200 group-hover:text-[#E1E1E1] transition-colors relative z-10"
                   />
                 </motion.div>
               );
@@ -315,12 +298,7 @@ const Navbar = () => {
                 title: social.label,
                 "aria-label": social.label,
                 className:
-                  "group relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
-                style: {
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
-                  border: "1px solid rgba(255,255,255,0.12)",
-                },
+                  "group relative w-10 h-10 lg:w-10 lg:h-10 shadow-inner shadow-white/30 bg-[#0A0A0A] rounded-full flex items-center justify-center overflow-hidden transition-all duration-300",
               };
               const content = (
                 <motion.div
@@ -328,22 +306,10 @@ const Navbar = () => {
                   whileTap={{ scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                   {...commonProps}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.25)";
-                    e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.06) 100%)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.border =
-                      "1px solid rgba(255,255,255,0.12)";
-                    e.currentTarget.style.background =
-                      "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)";
-                  }}
                 >
                   <Icon
                     size={14}
-                    className="text-gray-400 group-hover:text-[#E1E1E1] transition-colors relative z-10"
+                    className="text-gray-200 group-hover:text-[#E1E1E1] transition-colors relative z-10"
                   />
                 </motion.div>
               );

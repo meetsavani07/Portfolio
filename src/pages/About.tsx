@@ -131,7 +131,7 @@ const About: React.FC = () => {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="w-10 h-10 flex items-center justify-center rounded-xl bg-black/60 border border-white/10 hover:border-white/30 transition-all duration-200"
+                    className="w-10 h-10 flex items-center justify-center shadow-inner shadow-white/30 bg-[#0A0A0A] rounded-xl transition-all duration-200"
                   >
                     <Icon size={16} className="text-gray-400" />
                   </a>
