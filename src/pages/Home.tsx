@@ -6,7 +6,7 @@ import {
   ArrowRight,
   TrendingUp,
   BarChart3,
-  Target, 
+  Target,
   CheckCircle2,
   Circle,
   Briefcase,
