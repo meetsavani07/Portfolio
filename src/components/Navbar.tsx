@@ -17,7 +17,7 @@ import {
   useTransform,
   useMotionTemplate,
 } from "framer-motion";
-import logo from "../assets/avatar/Logo A.png";
+import logo from "../assets//myImage/Logo A.png";
 
 const Navbar = () => {
   const location = useLocation();

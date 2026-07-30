@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   name: "Meet Savani",
-  profession: "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer",
+  profession: "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer | Promotional Designer",
   url: "https://meet-savani.netlify.app",
   tagline: "Building brands that drive impact — for founders worldwide",
   description:

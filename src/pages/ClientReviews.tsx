@@ -41,14 +41,14 @@ const ClientReviews = () => {
   return (
     <>
       <SEOHead
-        title="Client Reviews — Meet Savani Graphic Designer Testimonials"
-        description="Read client reviews and testimonials for Meet Savani, a graphic designer and brand identity designer in Surat, India. 5-star rated by startups, agencies, and businesses across India for brand identity, UI/UX, pitch deck, and promotional design work."
+        title="Meet Savani — Graphic Designer"
+        description="Read client reviews and testimonials for Meet Savani, a brand identity and UI/UX designer working with clients worldwide. 5-star rated by startups, agencies, and businesses for brand identity, UI/UX, pitch deck, and promotional design work."
         keywords={[
           "client reviews meet savani",
-          "graphic designer reviews surat",
-          "design testimonials india",
           "brand designer reviews",
+          "design testimonials",
           "ui ux designer testimonials",
+          "freelance designer reviews",
         ]}
         canonicalPath="/reviews"
         jsonLd={[
@@ -60,12 +60,12 @@ const ClientReviews = () => {
         ]}
       />
       <SEOContent as="section">
-        <h1>Client Reviews — Meet Savani, Graphic Designer in Surat, India</h1>
+        <h1>Client Reviews — Meet Savani, Brand & UI/UX Designer</h1>
         <p>
-          Meet Savani has earned a 5.0-star average rating from clients across
-          India. Read testimonials from startups, agencies, restaurants,
-          furniture brands, and e-commerce companies who have worked with Meet
-          Savani for brand identity design, UI/UX design, pitch deck design, and
+          Meet Savani has earned a 5.0-star average rating from clients
+          worldwide. Read testimonials from startups, agencies, SaaS
+          companies, and e-commerce brands who have worked with Meet Savani
+          for brand identity design, UI/UX design, pitch deck design, and
           promotional design projects.
         </p>
       </SEOContent>

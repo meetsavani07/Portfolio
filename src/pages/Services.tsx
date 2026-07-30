@@ -23,7 +23,7 @@ import {
 
 import image1 from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
 import image2 from "../assets/Gallery/Ace Automation/Ace Automation Mockup.png";
-import image3 from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
+import image3 from "../assets/myImage/Pitck Deck.png";
 
 import { SEOHead } from "../components/SEOHead";
 import { SEOContent } from "../components/SEOContent";
@@ -102,17 +102,17 @@ const Services = () => {
   return (
     <>
       <SEOHead
-        title="Design Services in Surat, India | Brand Identity, UI/UX, Pitch Deck & Promotional Design"
-        description="Professional design services by Meet Savani in Surat, India. Brand identity design, UI/UX design, pitch deck design, promotional design, design review, and design improvement for startups, SaaS, agencies, and businesses."
+        title="Meet Savani — Graphic Designer"
+        description="Professional design services by Meet Savani for startups, SaaS, agencies, and businesses worldwide. Brand identity design, UI/UX design, pitch deck design, promotional design, design review, and design optimization."
         keywords={[
-          "design services surat",
+          "design services",
           "brand identity design",
           "ui ux design",
-          "pitch deck design india",
-          "promotional design india",
+          "pitch deck design",
+          "promotional design",
           "design review",
-          "design improvement",
-          "graphic designer surat",
+          "design optimization",
+          "freelance brand designer",
         ]}
         canonicalPath="/services"
         jsonLd={[
@@ -125,7 +125,7 @@ const Services = () => {
         ]}
       />
       <SEOContent as="section">
-        <h1>Design Services by Meet Savani in Surat, India</h1>
+        <h1>Design Services by Meet Savani — For Startups Worldwide</h1>
         <p>
           Meet Savani offers six professional design services: Brand Identity
           Design, UI/UX Design, Pitch Deck Design, Promotional Design, Design

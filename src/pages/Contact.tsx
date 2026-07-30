@@ -68,7 +68,7 @@ const Contact = () => {
   return (
     <>
     <SEOHead
-      title="Contact Meet Savani — Graphic Designer in Surat, India"
+      title="Meet Savani — Graphic Designer"
       description="Contact Meet Savani for graphic design, brand identity design, UI/UX design, pitch deck design, and promotional design projects. Based in Surat, Gujarat, India. Available for freelance work locally and internationally."
       keywords={['contact graphic designer surat', 'hire graphic designer india', 'freelance designer surat', 'brand identity designer contact', 'ui ux designer contact india']}
       canonicalPath="/contact"

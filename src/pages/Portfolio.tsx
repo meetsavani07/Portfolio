@@ -81,7 +81,7 @@ const Portfolio = () => {
   return (
     <>
       <SEOHead
-        title="Portfolio — Brand Identity, UI/UX & Promotional Design Projects | Meet Savani"
+        title="Meet Savani — Graphic Designer"
         description="Explore the design portfolio of Meet Savani — brand identity design, UI/UX design, pitch deck design, and promotional design projects for clients across India. View case studies and creative work."
         keywords={[
           "design portfolio surat",

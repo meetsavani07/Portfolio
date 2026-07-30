@@ -1,14 +1,14 @@
 import type React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import avatar from '../assets/avatar/main.png';
+import avatar from '../assets/myImage/main.png';
 import { skills, tools, journey } from '../constants/about';
 import {
   Mail,
   MessageSquareText,
   Linkedin,
   ArrowRight,
-  MapPin,
+  Globe2,
   Briefcase,
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
@@ -25,9 +25,9 @@ const About: React.FC = () => {
   return (
     <>
     <SEOHead
-      title="About Meet Savani — Graphic Designer in Surat, Gujarat, India"
-      description="Meet Savani is a freelance graphic designer, brand identity designer, and UI/UX designer based in Surat, Gujarat, India. Learn about his design journey, skills, tools, and experience working with startups, SaaS companies, and brands across India."
-      keywords={['about meet savani', 'graphic designer surat', 'brand identity designer surat', 'ui ux designer surat', 'freelance designer india', 'designer portfolio surat gujarat']}
+      title="Meet Savani — Brand & UI/UX Designer"
+      description="Meet Savani is a freelance brand identity designer and UI/UX designer working with startups, SaaS companies, and brands worldwide. Learn about his design journey, skills, tools, and experience."
+      keywords={['about meet savani', 'brand identity designer', 'ui ux designer', 'freelance designer', 'designer portfolio']}
       canonicalPath="/about"
       ogType="profile"
       jsonLd={[
@@ -39,13 +39,21 @@ const About: React.FC = () => {
       ]}
     />
     <SEOContent as="section">
-      <h1>About Meet Savani — Graphic Designer in Surat, Gujarat, India</h1>
+      {/*
+        This hidden/crawlable block is the page's single semantic H1 —
+        the visible stylized "Let Me Introduce Myself" heading below has
+        been changed to an h2 so the page only has one H1, which is best
+        practice for on-page SEO.
+      */}
+      <h1>About Meet Savani — Brand & UI/UX Designer for Startups Worldwide</h1>
       <p>
-        Meet Savani is a freelance graphic designer, brand identity designer, and UI/UX designer
-        based in Surat, Gujarat, India. He specializes in creating cohesive brand identities,
-        intuitive user interfaces, persuasive pitch decks, and high-impact promotional designs.
-        His design skills include {skills.join(', ')}, and he works with tools including {tools.join(', ')}.
-        He serves clients in Surat, across India, and internationally.
+        Meet Savani is a freelance brand identity designer and UI/UX designer
+        working with startups, SaaS companies, and brands worldwide. He
+        specializes in creating cohesive brand identities, intuitive user
+        interfaces, persuasive pitch decks, and high-impact promotional
+        designs. His design skills include {skills.join(', ')}, and he works
+        with tools including {tools.join(', ')}. He works remotely with
+        clients across the globe.
       </p>
     </SEOContent>
     <motion.section
@@ -61,12 +69,14 @@ const About: React.FC = () => {
           <p className="text-xs font-mono tracking-[0.3em] text-gray-500 uppercase mb-4">
             About Me
           </p>
-          <h1 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
+          {/* Changed from h1 → h2: the true page H1 lives in the hidden
+              SEOContent block above so there's exactly one H1 per page */}
+          <h2 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
             Let Me Introduce{' '}
             <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
               Myself
             </span>
-          </h1>
+          </h2>
           <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-xl mx-auto leading-relaxed">
             A passionate designer crafting meaningful digital experiences
             through creativity and precision.
@@ -86,7 +96,7 @@ const About: React.FC = () => {
                 <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 pointer-events-none z-10" />
                 <img
                   src={avatar}
-                  alt="Meet Savani — Graphic and UI/UX Designer based in Surat, India"
+                  alt="Meet Savani — Brand & UI/UX Designer working with clients worldwide"
                   className="w-80 h-80 object-cover object-top rounded-2xl"
                 />
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-[#111] border border-white/10 rounded-full px-3 py-1.5 whitespace-nowrap">
@@ -97,15 +107,17 @@ const About: React.FC = () => {
                 </div>
               </div>
 
-              <h2 className="text-xl font-playfair font-black text-gray-200 mt-6 mb-1 text-center">
+              <h3 className="text-xl font-playfair font-black text-gray-200 mt-6 mb-1 text-center">
                 Meet Savani
-              </h2>
+              </h3>
               <p className="text-gray-500 text-xs font-mono text-center mb-1">
-                Graphic & UI/UX Designer
+                Brand & UI/UX Designer
               </p>
+              {/* "Surat, India" replaced with remote/global framing to match
+                  positioning goal, consistent with Home page */}
               <div className="flex items-center gap-1 text-gray-600 text-xs font-mono mb-6">
-                <MapPin size={11} />
-                Surat, India
+                <Globe2 size={11} />
+                Remote · Worldwide
               </div>
 
               {/* Social links */}
