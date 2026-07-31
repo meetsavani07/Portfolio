@@ -13,14 +13,21 @@ const PortfolioNotice = () => {
   return (
     <div className="fixed inset-0 z-9999 bg-black/70 backdrop-blur-sm flex items-center justify-center">
       <div className="w-[90%] max-w-lg rounded-2xl bg-[#0A0A0A] p-6 text-white border border-white/10">
-        <h3 className="text-xl font-semibold mb-3">Portfolio Notice</h3>
+        <h3 className="text-xl font-semibold mb-3">Portfolio Update Notice</h3>
         <p className="text-gray-400 leading-relaxed text-sm">
-          I'm currently Working On Migrating My Portfolio To A New Platform.
-          During This Transition, Some Projects May Not Be Fully Accessible Or
-          Displayed Correctly. I Appreciate Your Patience And Understanding As I
-          Work To Enhance The User Experience and project, Cilent details is
-          Demo using for Better User Experience and Better UI. Thank You For
-          Visiting My Portfolio!
+          I'm currently updating and improving my portfolio to provide a better
+          user experience (UX) and user interface (UI). During this process,
+          some pages, layouts, or project previews may be temporarily incomplete
+          or may not display as intended.
+          <br /><br />
+          All projects, concepts, and client information showcased in this
+          portfolio are based on real work and current collaborations. However,
+          to protect client privacy or because some assets are still being
+          updated, a few images are temporary placeholders and may not represent
+          the final visuals.
+          <br /><br />
+          Thank you for your patience and for visiting my portfolio. I
+          appreciate your understanding as I continue to enhance the experience.
         </p>
         <div className="mt-6 flex justify-end">
           <button
