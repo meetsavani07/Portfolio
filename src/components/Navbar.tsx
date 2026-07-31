@@ -1,5 +1,16 @@
 import { Link, useLocation } from "react-router-dom";
-import { Hop as Home, Info, Briefcase, Grid3x3, MessageSquare, PenTool, Phone, MessageCircle, Linkedin, Mail } from "lucide-react";
+import {
+  Home,
+  Info,
+  Briefcase,
+  Grid3x3,
+  MessageSquare,
+  PenTool,
+  Phone,
+  MessageCircle,
+  Linkedin,
+  Mail,
+} from "lucide-react";
 import {
   motion,
   AnimatePresence,
