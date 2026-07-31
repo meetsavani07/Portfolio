@@ -118,16 +118,6 @@ const Blog = () => {
             />
           </div>
 
-          {/* Subtle grid */}
-          <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-16 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
