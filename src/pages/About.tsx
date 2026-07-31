@@ -25,7 +25,7 @@ const About: React.FC = () => {
   return (
     <>
     <SEOHead
-      title="Meet Savani — Brand & UI/UX Designer"
+      title="About Meet Savani — Brand & UI/UX Designer for Startups Worldwide"
       description="Meet Savani is a freelance brand identity designer and UI/UX designer working with startups, SaaS companies, and brands worldwide. Learn about his design journey, skills, tools, and experience."
       keywords={['about meet savani', 'brand identity designer', 'ui ux designer', 'freelance designer', 'designer portfolio']}
       canonicalPath="/about"

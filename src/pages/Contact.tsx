@@ -68,9 +68,9 @@ const Contact = () => {
   return (
     <>
     <SEOHead
-      title="Meet Savani — Graphic Designer"
-      description="Contact Meet Savani for graphic design, brand identity design, UI/UX design, pitch deck design, and promotional design projects. Based in Surat, Gujarat, India. Available for freelance work locally and internationally."
-      keywords={['contact graphic designer surat', 'hire graphic designer india', 'freelance designer surat', 'brand identity designer contact', 'ui ux designer contact india']}
+      title="Contact Meet Savani — Brand & UI/UX Designer for Startups Worldwide"
+      description="Contact Meet Savani for brand identity design, UI/UX design, pitch deck design, and promotional design projects. Remote-first, working with startups and businesses worldwide."
+      keywords={['contact brand designer', 'hire ui ux designer', 'freelance brand designer contact', 'brand identity designer contact', 'ui ux designer contact']}
       canonicalPath="/contact"
       jsonLd={[
         buildContactSchema(),
@@ -81,12 +81,12 @@ const Contact = () => {
       ]}
     />
     <SEOContent as="section">
-      <h1>Contact Meet Savani — Graphic Designer in Surat, India</h1>
+      <h1>Contact Meet Savani — Brand & UI/UX Designer</h1>
       <p>
-        Get in touch with Meet Savani for graphic design, brand identity design, UI/UX design,
-        pitch deck design, and promotional design projects. Based in Surat, Gujarat, India.
-        Email: {SITE_CONFIG.email}. Phone: {SITE_CONFIG.phone}. Available for freelance
-        design work locally in Surat and remotely across India and internationally.
+        Get in touch with Meet Savani for brand identity design, UI/UX design,
+        pitch deck design, and promotional design projects. Email: {SITE_CONFIG.email}.
+        Phone: {SITE_CONFIG.phone}. Available for freelance design work
+        remotely with clients worldwide.
       </p>
     </SEOContent>
     <motion.section

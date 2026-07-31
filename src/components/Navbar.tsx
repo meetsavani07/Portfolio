@@ -1,15 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import {
-  Home,
-  Info,
-  Briefcase,
-  Grid3x3,
-  MessageSquare,
-  Phone,
-  MessageCircle,
-  Linkedin,
-  Mail,
-} from "lucide-react";
+import { Hop as Home, Info, Briefcase, Grid3x3, MessageSquare, PenTool, Phone, MessageCircle, Linkedin, Mail } from "lucide-react";
 import {
   motion,
   AnimatePresence,
@@ -17,7 +7,7 @@ import {
   useTransform,
   useMotionTemplate,
 } from "framer-motion";
-import logo from "../assets//myImage/Logo A.png";
+import logo from "../assets/myImage/Logo A.png";
 
 const Navbar = () => {
   const location = useLocation();
@@ -30,6 +20,7 @@ const Navbar = () => {
     { path: "/about", label: "About", icon: Info },
     { path: "/services", label: "Services", icon: Briefcase },
     { path: "/portfolio", label: "Portfolio", icon: Grid3x3 },
+    { path: "/blog", label: "Blog", icon: PenTool },
     { path: "/reviews", label: "Reviews", icon: MessageSquare },
     { path: "/contact", label: "Contact", icon: Phone },
   ];

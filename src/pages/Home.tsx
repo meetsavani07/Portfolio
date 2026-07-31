@@ -29,10 +29,13 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {/* Per-page SEO — overrides the static tags in index.html for this route */}
+      {/* Per-page SEO — overrides the static tags in index.html for this route.
+          NOTE: This title is intentionally different from About.tsx's title
+          ("About Meet Savani — Brand & UI/UX Designer for Startups Worldwide")
+          to avoid duplicate title tags across the site. */}
       <Helmet>
         <title>
-          Meet Savani — Brand & UI/UX Designer
+          Meet Savani — Brand Identity & UI/UX Designer for Startups Worldwide
         </title>
         <meta name="description" content={SITE_CONFIG.description} />
         <link rel="canonical" href={`${SITE_CONFIG.url}/`} />
@@ -67,18 +70,20 @@ const Home: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
               >
+                {/* Fixed "Impect" → "impact" — this typo had crept back into
+                    the live H1 */}
                 <h1
-                className="font-playfair leading-[1.1] mb-4 sm:mb-6 text-[clamp(2rem,6vw,4.5rem)]"
-                style={{ textWrap: "balance" } as React.CSSProperties}
-              >
-                <span className="text-[#E1E1E1] block">Building brands</span>
-                <span className="text-[#E1E1E1]">to drive </span>
-                <span className="text-gray-400 font-transcity font-normal">
-                  Impect
-                </span>
-              </h1>
+                  className="font-playfair leading-[1.1] mb-4 sm:mb-6 text-[clamp(2rem,6vw,4.5rem)]"
+                  style={{ textWrap: "balance" } as React.CSSProperties}
+                >
+                  <span className="text-[#E1E1E1] block">Building brands</span>
+                  <span className="text-[#E1E1E1]">to drive </span>
+                  <span className="text-gray-400 font-transcity font-normal">
+                    impact
+                  </span>
+                </h1>
                 <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
-                  Brand Identity · UI/UX Design · Pitch Decks — For Startups 
+                  Brand Identity · UI/UX Design · Pitch Decks — For Startups Worldwide
                 </p>
               </motion.div>
 
@@ -196,8 +201,6 @@ const Home: React.FC = () => {
                   <span className="text-xs sm:text-sm font-semibold text-white truncate">
                     Currently Designing
                   </span>
-                  {/* "Surat, IN" replaced with remote-first framing to match
-                      global positioning goal */}
                   <span className="hidden sm:inline-block px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] text-gray-400 shrink-0">
                     Remote · Worldwide
                   </span>

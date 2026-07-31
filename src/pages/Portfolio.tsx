@@ -81,15 +81,15 @@ const Portfolio = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Graphic Designer"
-        description="Explore the design portfolio of Meet Savani — brand identity design, UI/UX design, pitch deck design, and promotional design projects for clients across India. View case studies and creative work."
+        title="Design Portfolio — Meet Savani | Brand, UI/UX & Pitch Deck Case Studies"
+        description="Explore the design portfolio of Meet Savani — brand identity design, UI/UX design, pitch deck design, and promotional design projects for clients worldwide. View case studies and creative work."
         keywords={[
-          "design portfolio surat",
+          "design portfolio",
           "brand identity portfolio",
           "ui ux design portfolio",
           "pitch deck portfolio",
           "promotional design portfolio",
-          "graphic design portfolio india",
+          "freelance design case studies",
         ]}
         canonicalPath="/portfolio"
         jsonLd={[
@@ -106,9 +106,9 @@ const Portfolio = () => {
         <p>
           A curated collection of design work by Meet Savani, including brand
           identity design, UI/UX design, pitch deck design, and promotional
-          design projects for clients in Surat, Gujarat, India and
-          internationally. Each project demonstrates a commitment to visual
-          clarity, brand consistency, and conversion-focused design.
+          design projects for clients worldwide. Each project demonstrates a
+          commitment to visual clarity, brand consistency, and
+          conversion-focused design.
         </p>
       </SEOContent>
       <motion.section
