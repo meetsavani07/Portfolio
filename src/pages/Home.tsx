@@ -32,7 +32,7 @@ const Home: React.FC = () => {
       {/* Per-page SEO — overrides the static tags in index.html for this route */}
       <Helmet>
         <title>
-          {SITE_CONFIG.name} — Brand Identity & UI/UX Designer for Startups
+          Meet Savani — Brand & UI/UX Designer
         </title>
         <meta name="description" content={SITE_CONFIG.description} />
         <link rel="canonical" href={`${SITE_CONFIG.url}/`} />
