@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowDown, ShieldCheck, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowDown, ShieldCheck, Sparkles, Eye, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   BLOG_ARTICLES,
@@ -11,31 +11,41 @@ import {
   TRUST_SIGNALS,
   CATEGORY_SERVICE_MAP,
   getFeaturedArticle,
-  getPopularArticles,
   getAllTags,
+  getCategoryCount,
   type BlogCategory,
+  type BlogArticle,
 } from "../constants/blog";
 import { SITE_CONFIG, OG_IMAGE } from "../constants/seo";
 import {
   FeaturedArticle,
-  ArticleCard,
   SearchBar,
-  CategoryPills,
-  Newsletter,
-  PopularArticles,
   CTASection,
   ResourceSection,
 } from "../components/BlogComponents";
+import BlogBottomSheet from "../components/BlogBottomSheet";
 
 const Blog = () => {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<BlogCategory | "All">(
     "All",
   );
+   
+  const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(null);
+  const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
 
   const featuredArticle = getFeaturedArticle();
-  const popularArticles = getPopularArticles(3);
   const allTags = getAllTags();
+
+  const openArticlePreview = (article: BlogArticle) => {
+    setSelectedArticle(article);
+    setIsBottomSheetOpen(true);
+  };
+
+  const closeArticlePreview = () => {
+    setSelectedArticle(null);
+    setIsBottomSheetOpen(false);
+  };
 
   const filteredArticles = useMemo(() => {
     return BLOG_ARTICLES.filter((a) => {
@@ -225,16 +235,26 @@ const Blog = () => {
                 >
                   <Link
                     to="/contact"
-                    className="relative group h-11 sm:h-12 px-5 sm:px-7 bg-[#0A0A0A] border border-white/10 rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden hover:border-white/20"
+                    className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden hover:border-white/20"
                   >
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
+                      animate={{ x: ["-100%", "100%"] }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 0.5,
+                        ease: "easeInOut",
+                      }}
+                    />
                     <span className="relative z-10 font-['Playfair_Display'] text-sm text-gray-300">
                       Hire Me
                     </span>
                     <motion.div
                       className="relative z-10"
-                      animate={{ x: [0, 3, 0] }}
+                      animate={{ y: [0, 3, 0] }}
                       transition={{
-                        duration: 2,
+                        duration: 1.5,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
@@ -282,7 +302,7 @@ const Blog = () => {
               </h2>
               <div className="flex-1 h-px bg-linear-to-r from-white/10 to-transparent" />
             </motion.div>
-            <FeaturedArticle article={featuredArticle} />
+            <FeaturedArticle article={featuredArticle} onOpen={openArticlePreview} />
           </div>
         )}
 
@@ -309,11 +329,50 @@ const Blog = () => {
 
           <div className="space-y-8">
             <SearchBar value={search} onChange={setSearch} />
-            <CategoryPills
-              categories={BLOG_CATEGORIES}
-              active={activeCategory}
-              onSelect={setActiveCategory}
-            />
+            {/* FILTER TABS — matching portfolio style */}
+            <div className="flex flex-wrap justify-center gap-4">
+              {BLOG_CATEGORIES.map((cat) => (
+                <motion.div
+                  key={cat.label}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.4, duration: 0.5 }}
+                  className="relative group"
+                >
+                  {activeCategory === cat.label && (
+                    <motion.div className="absolute -inset-1 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full" />
+                  )}
+                  <button
+                    onClick={() => setActiveCategory(cat.label)}
+                    className={`relative px-4 py-2 rounded-full text-xs font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
+                      activeCategory === cat.label
+                        ? "shadow-inner shadow-white/20 bg-[#0A0A0A] text-white"
+                        : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400"
+                    }`}
+                  >
+                    {activeCategory === cat.label && (
+                      <motion.div
+                        className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                        animate={{ x: ["-100%", "100%"] }}
+                        transition={{
+                          duration: 1.5,
+                          repeat: Infinity,
+                          repeatDelay: 2,
+                        }}
+                      />
+                    )}
+                    <span className="relative z-10">{cat.label}</span>
+                    <span
+                      className={`relative z-10 ml-1.5 text-[10px] font-mono ${activeCategory === cat.label ? "text-gray-500" : "text-gray-600"}`}
+                    >
+                      {getCategoryCount(cat.label)}
+                    </span>
+                  </button>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           {/* CRO: Service suggestion based on active category */}
@@ -337,68 +396,113 @@ const Blog = () => {
           )}
         </div>
 
-        {/* ── ARTICLE GRID + SIDEBAR ── */}
+        {/* ── ARTICLE MASONRY GRID ── */}
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-10">
-            {/* Main grid */}
-            <div className="lg:col-span-3">
-              {filteredArticles.length === 0 ? (
-                <div className="text-center py-20">
-                  <p className="text-gray-500 font-merriweather">
-                    No articles found. Try a different search or category.
-                  </p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredArticles.map((article, i) => (
-                    <ArticleCard
-                      key={article.slug}
-                      article={article}
-                      index={i}
-                      variant={
-                        i === 0 && activeCategory === "All" && !search
-                          ? "large"
-                          : "standard"
-                      }
-                    />
-                  ))}
-                </div>
-              )}
+          {filteredArticles.length === 0 ? (
+            <div className="text-center py-20">
+              <p className="text-gray-500 font-merriweather">
+                No articles found. Try a different search or category.
+              </p>
             </div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeCategory + search}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
+                className="columns-1 sm:columns-2 lg:columns-3 gap-5"
+              >
+                {filteredArticles.map((article, i) => (
+                  <motion.div
+                    key={article.slug}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.3, delay: i * 0.03 }}
+                    className="mb-5 break-inside-avoid group rounded-2xl overflow-hidden"
+                  >
+                    <div
+                      className="relative overflow-hidden rounded-2xl cursor-pointer"
+                      onClick={() => openArticlePreview(article)}
+                    >
+                      <img
+                        src={article.coverImage}
+                        alt={article.title}
+                        loading="lazy"
+                        className="w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 gap-1">
+                        <div className="absolute top-3 left-3">
+                          <span className="px-2.5 py-1 bg-black/60 backdrop-blur-md rounded-full text-[10px] font-mono uppercase tracking-widest text-gray-300 border border-white/10">
+                            {article.category}
+                          </span>
+                        </div>
+                        <p className="text-white text-sm font-semibold leading-tight translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                          {article.title}
+                        </p>
+                        <p className="text-gray-400 text-xs flex items-center gap-3 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                          <span className="flex items-center gap-1">
+                            <Clock size={11} />
+                            {article.readingTime}m
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Eye size={11} />
+                            {article.views > 1000
+                              ? `${(article.views / 1000).toFixed(1)}k`
+                              : article.views}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          )}
+        </div>
 
-            {/* Sidebar */}
-            <aside className="lg:col-span-1">
-              <div className="sticky top-32 space-y-6">
-                <PopularArticles articles={popularArticles} />
-                <Newsletter />
-
-                {/* Tags */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-6 border border-white/5"
-                >
-                  <h3 className="font-playfair text-lg font-bold text-white mb-4">
-                    Tags
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {allTags.map((tag) => (
-                      <button
-                        key={tag}
-                        onClick={() => setSearch(tag)}
-                        className="px-3 py-1 bg-[#0f0f0f] border border-white/10 rounded-full text-xs text-gray-400 hover:text-white hover:border-white/20 transition-colors"
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-
-              </div>
-            </aside>
-          </div>
+        {/* ── BROWSE BY TOPIC ── */}
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <h2 className="font-playfair text-xl sm:text-2xl font-bold text-white">
+              Browse by Topic
+            </h2>
+            <div className="flex-1 h-px bg-linear-to-r from-white/10 to-transparent" />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-wrap gap-2.5"
+          >
+            {allTags.map((tag, i) => (
+              <motion.button
+                key={tag}
+                onClick={() => setSearch(tag)}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.03 }}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer border ${
+                  search.toLowerCase() === tag.toLowerCase()
+                    ? "bg-linear-to-r from-gray-200 to-gray-400 text-[#0c0c0c] border-transparent"
+                    : "bg-[#0A0A0A] text-gray-400 hover:text-white border-white/10 hover:border-white/20"
+                }`}
+              >
+                {tag}
+              </motion.button>
+            ))}
+          </motion.div>
         </div>
 
         {/* ── FREE RESOURCES ── */}
@@ -412,6 +516,12 @@ const Blog = () => {
           secondaryButton={{ text: "View Portfolio", link: "/portfolio" }}
         />
       </motion.section>
+
+      <BlogBottomSheet
+        isOpen={isBottomSheetOpen}
+        onClose={closeArticlePreview}
+        article={selectedArticle}
+      />
     </>
   );
 };

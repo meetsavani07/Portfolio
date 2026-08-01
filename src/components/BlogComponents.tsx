@@ -7,7 +7,6 @@ import {
   Clock,
   Eye,
   RefreshCw,
-  Share2,
   Bookmark,
   Search,
   X,
@@ -47,7 +46,13 @@ import {
 /* ─────────────────────────────────────────────
    FeaturedArticle
 ───────────────────────────────────────────── */
-export function FeaturedArticle({ article }: { article: BlogArticle }) {
+export function FeaturedArticle({
+  article,
+  onOpen,
+}: {
+  article: BlogArticle;
+  onOpen?: (article: BlogArticle) => void;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -56,9 +61,9 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="group relative w-full"
     >
-      <Link
-        to={`/blog/${article.slug}`}
-        className="block shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/5 hover:border-white/10 transition-all duration-500"
+      <div
+        onClick={() => onOpen?.(article)}
+        className="block cursor-pointer shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/5 hover:border-white/10 transition-all duration-500"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
           <div className="relative aspect-16/10 lg:aspect-auto lg:h-full overflow-hidden">
@@ -66,7 +71,7 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
               src={article.coverImage}
               alt={article.title}
               loading="lazy"
-              className="w-full h-full object-cover"
+              className="w-full h-full p-6 object-cover"
               initial={{ scale: 1 }}
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
@@ -77,22 +82,6 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
               <span className="text-[10px] font-mono uppercase tracking-widest text-gray-300">
                 Featured
               </span>
-            </div>
-            <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <button
-                onClick={(e) => e.preventDefault()}
-                className="w-8 h-8 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 hover:border-white/20 transition-colors"
-                aria-label="Bookmark article"
-              >
-                <Bookmark size={14} className="text-gray-300" />
-              </button>
-              <button
-                onClick={(e) => e.preventDefault()}
-                className="w-8 h-8 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center border border-white/10 hover:border-white/20 transition-colors"
-                aria-label="Share article"
-              >
-                <Share2 size={14} className="text-gray-300" />
-              </button>
             </div>
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
@@ -110,23 +99,7 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
             <p className="text-sm sm:text-base text-gray-400 font-merriweather leading-relaxed mb-6 line-clamp-3">
               {article.description}
             </p>
-            <div className="flex flex-wrap items-center gap-4 mb-6 text-xs text-gray-500 font-mono">
-              <span className="flex items-center gap-1.5">
-                <Clock size={12} /> {article.readingTime} min read
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Eye size={12} /> {article.views} views
-              </span>
-              {article.updated && (
-                <span className="flex items-center gap-1.5">
-                  <RefreshCw size={12} /> Updated{" "}
-                  {new Date(article.updated).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                  })}
-                </span>
-              )}
-            </div>
+
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-[#0f0f0f] border border-white/10 flex items-center justify-center">
@@ -137,13 +110,6 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
                 <div>
                   <p className="text-sm text-white font-medium">
                     {article.author.name}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    {new Date(article.date).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
                   </p>
                 </div>
               </div>
@@ -157,7 +123,7 @@ export function FeaturedArticle({ article }: { article: BlogArticle }) {
             </div>
           </div>
         </div>
-      </Link>
+      </div>
     </motion.div>
   );
 }
@@ -169,12 +135,14 @@ interface ArticleCardProps {
   article: BlogArticle;
   index?: number;
   variant?: "standard" | "large";
+  onOpen?: (article: BlogArticle) => void;
 }
 
 export function ArticleCard({
   article,
   index = 0,
   variant = "standard",
+  onOpen,
 }: ArticleCardProps) {
   const isLarge = variant === "large";
   return (
@@ -190,9 +158,9 @@ export function ArticleCard({
       whileHover={{ y: -6 }}
       className={`group relative h-full ${isLarge ? "sm:col-span-2 lg:col-span-2" : ""}`}
     >
-      <Link
-        to={`/blog/${article.slug}`}
-        className="block h-full shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/5 hover:border-white/10 transition-all duration-500"
+      <div
+        onClick={() => onOpen?.(article)}
+        className="block cursor-pointer h-full shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl overflow-hidden border border-white/5 hover:border-white/10 transition-all duration-500"
       >
         <div
           className={`relative overflow-hidden ${isLarge ? "aspect-video" : "aspect-16/10"}`}
@@ -201,7 +169,7 @@ export function ArticleCard({
             src={article.coverImage}
             alt={article.title}
             loading="lazy"
-            className="w-full h-full object-cover"
+            className="w-full h-full p-5 object-cover"
             initial={{ scale: 1 }}
             whileHover={{ scale: 1.08 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
@@ -280,7 +248,7 @@ export function ArticleCard({
             )}
           </div>
         </div>
-      </Link>
+      </div>
     </motion.article>
   );
 }
@@ -416,11 +384,16 @@ export function CategoryPills({
   );
 }
 
-
 /* ─────────────────────────────────────────────
    PopularArticles
 ───────────────────────────────────────────── */
-export function PopularArticles({ articles }: { articles: BlogArticle[] }) {
+export function PopularArticles({
+  articles,
+  onOpen,
+}: {
+  articles: BlogArticle[];
+  onOpen?: (article: BlogArticle) => void;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -437,10 +410,10 @@ export function PopularArticles({ articles }: { articles: BlogArticle[] }) {
       </div>
       <div className="space-y-3">
         {articles.map((article, i) => (
-          <Link
+          <div
             key={article.slug}
-            to={`/blog/${article.slug}`}
-            className="flex gap-3 group"
+            onClick={() => onOpen?.(article)}
+            className="flex gap-3 group cursor-pointer"
           >
             <span className="text-2xl font-playfair font-black text-gray-700 group-hover:text-gray-500 transition-colors leading-none">
               0{i + 1}
@@ -453,7 +426,7 @@ export function PopularArticles({ articles }: { articles: BlogArticle[] }) {
                 {article.readingTime} min read · {article.views} views
               </p>
             </div>
-          </Link>
+          </div>
         ))}
       </div>
     </motion.div>
@@ -957,7 +930,7 @@ export function TrustSignalsBar({ signals }: { signals: string[] }) {
 }
 
 /* ─────────────────────────────────────────────
-   ContentBlock (used in BlogPost)
+   ContentBlock (used in BlogBottomSheet)
 ───────────────────────────────────────────── */
 const calloutStyles: Record<
   string,

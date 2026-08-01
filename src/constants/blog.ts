@@ -73,7 +73,7 @@ export const BLOG_CATEGORIES: { label: BlogCategory | "All"; icon: string }[] = 
 ];
 
 export const BLOG_AUTHOR: BlogAuthor = {
-  name: "Meet Savan",
+  name: "Meet Savani",
   role: "Brand & UI/UX Designer",
 };
 
