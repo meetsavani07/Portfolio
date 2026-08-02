@@ -184,8 +184,6 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
     transition: { delay, duration: prefersRM ? 0.01 : 0.45, ease: E_OUT },
   });
 
-
-
   return (
     <AnimatePresence mode="wait">
       {isOpen && (
@@ -268,9 +266,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
               {/* SCROLLABLE BODY */}
               <div
                 ref={scrollRef}
-                onScroll={(e) =>
-                  setScrolled(e.currentTarget.scrollTop > 10)
-                }
+                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
                     ? "max-h-[calc(92vh-52px)]"
@@ -358,10 +354,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                 </motion.div>
 
                 {/* SECTION TABS */}
-                <motion.div
-                  {...fadeUp(0.28)}
-                  className="px-5 sm:px-8 mb-6"
-                >
+                <motion.div {...fadeUp(0.28)} className="px-5 sm:px-8 mb-6">
                   <div className="flex gap-1 p-1 bg-white/3 border border-white/[0.07] rounded-2xl w-fit">
                     {sections.map((s) => (
                       <button
