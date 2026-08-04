@@ -7,7 +7,6 @@ import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
   BLOG_AUTHOR,
-  TRUST_METRICS,
   TRUST_SIGNALS,
   CATEGORY_SERVICE_MAP,
   getFeaturedArticle,
@@ -151,7 +150,7 @@ const Blog = () => {
               <h1 className="font-playfair leading-[1.05] mb-6 text-[clamp(2rem,6vw,4.5rem)]">
                 <span className="text-[#E1E1E1] block">Insights on</span>
                 <span className="text-gray-400 font-normal">
-                  Design, Branding &
+                  Design, Branding & {""}
                 </span>
                 <span className="text-[#E1E1E1]">Case Studies</span>
               </h1>
@@ -160,30 +159,6 @@ const Blog = () => {
                 systems, and design audit frameworks based on real-world client
                 work — not generic AI content.
               </p>
-
-              {/* Trust metrics */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="grid grid-cols-4 gap-3 sm:gap-6 mb-8 max-w-lg"
-              >
-                {TRUST_METRICS.map((metric, i) => (
-                  <motion.div
-                    key={metric.label}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.6 + i * 0.1 }}
-                  >
-                    <p className="text-xl sm:text-2xl font-black text-white font-playfair">
-                      {metric.value}
-                    </p>
-                    <p className="text-[10px] sm:text-xs text-gray-500 font-mono uppercase tracking-widest mt-1">
-                      {metric.label}
-                    </p>
-                  </motion.div>
-                ))}
-              </motion.div>
 
               {/* CTAs */}
               <motion.div

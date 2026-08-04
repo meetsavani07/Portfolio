@@ -109,13 +109,6 @@ export const BLOG_AUTHOR: BlogAuthor = {
   },
 };
 
-export const TRUST_METRICS: { value: string; label: string }[] = [
-  { value: "40+", label: "Projects" },
-  { value: "8+", label: "Industries" },
-  { value: "100+", label: "Design Assets" },
-  { value: "6", label: "Core Services" },
-];
-
 export const TRUST_SIGNALS: string[] = [
   "Written by Meet Savani",
   "Based on real client projects",

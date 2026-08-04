@@ -14,7 +14,7 @@ const PortfolioNotice = () => {
     <div className="fixed inset-0 z-9999 bg-black/70 backdrop-blur-sm flex items-center justify-center">
       <div className="w-[90%] max-w-lg rounded-2xl bg-[#0A0A0A] p-6 text-white border border-white/10">
         <h3 className="text-xl font-semibold mb-3">Portfolio Update Notice</h3>
-        <p className="text-gray-400 leading-relaxed text-sm">
+        <p className="text-gray-400 leading-relaxed text-sm text-justify">
           I'm currently updating and improving my portfolio to provide a better
           user experience (UX) and user interface (UI). During this process,
           some pages, layouts, or project previews may be temporarily incomplete
