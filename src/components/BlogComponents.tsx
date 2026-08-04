@@ -20,11 +20,6 @@ import {
   Minus,
   ChevronUp,
   ChevronDown,
-  Download,
-  Type,
-  Presentation,
-  FileText,
-  Palette,
   ShieldCheck,
   Lightbulb,
   TriangleAlert as AlertTriangle,
@@ -32,10 +27,8 @@ import {
   Info,
   Quote,
   Calendar,
-  SquareCheck as CheckSquare,
 } from "lucide-react";
 import {
-  FREE_RESOURCES,
   getCategoryCount,
   type BlogArticle,
   type BlogCategory,
@@ -596,73 +589,6 @@ export function CTASection({
   );
 }
 
-/* ─────────────────────────────────────────────
-   ResourceSection
-───────────────────────────────────────────── */
-const resourceIconMap: Record<string, typeof Download> = {
-  CheckSquare,
-  Search,
-  Type,
-  Presentation,
-  FileText,
-  Palette,
-};
-
-export function ResourceSection() {
-  return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-16">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="flex items-center gap-3 mb-8"
-      >
-        <Download size={20} className="text-gray-400" />
-        <h2 className="font-playfair text-xl sm:text-2xl font-bold text-white">
-          Free Resources
-        </h2>
-        <div className="flex-1 h-px bg-linear-to-r from-white/10 to-transparent" />
-      </motion.div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {FREE_RESOURCES.map((resource, i) => {
-          const Icon = resourceIconMap[resource.icon] || Download;
-          return (
-            <motion.div
-              key={resource.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="group shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-2xl p-6 border border-white/5 hover:border-white/10 transition-all duration-300 cursor-pointer"
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#0f0f0f] border border-white/10 flex items-center justify-center shrink-0 group-hover:border-white/20 transition-colors">
-                  <Icon size={18} className="text-gray-300" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-playfair text-base font-bold text-white mb-1.5 group-hover:text-gray-200 transition-colors">
-                    {resource.title}
-                  </h3>
-                  <p className="text-sm text-gray-400 font-merriweather leading-relaxed mb-3">
-                    {resource.description}
-                  </p>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500 group-hover:text-gray-300 transition-colors">
-                    <span>Download</span>
-                    <ArrowRight
-                      size={12}
-                      className="group-hover:translate-x-1 transition-transform"
-                    />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 
 /* ─────────────────────────────────────────────
    FAQ
