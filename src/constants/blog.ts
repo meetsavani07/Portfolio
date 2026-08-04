@@ -1561,7 +1561,7 @@ export const getRelatedArticles = (slug: string, limit = 3): BlogArticle[] => {
     (a) => a.slug !== slug && a.category === current.category,
   ).slice(0, limit);
 };
-
+ 
 export const getAllTags = (): string[] => {
   const tags = BLOG_ARTICLES.flatMap((a) => a.tags);
   return [...new Set(tags)];
