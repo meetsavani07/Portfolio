@@ -184,6 +184,8 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
     transition: { delay, duration: prefersRM ? 0.01 : 0.45, ease: E_OUT },
   });
 
+
+
   return (
     <AnimatePresence mode="wait">
       {isOpen && (
@@ -266,7 +268,9 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
               {/* SCROLLABLE BODY */}
               <div
                 ref={scrollRef}
-                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
+                onScroll={(e) =>
+                  setScrolled(e.currentTarget.scrollTop > 10)
+                }
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
                     ? "max-h-[calc(92vh-52px)]"
@@ -276,7 +280,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                 {/* HERO */}
                 <div
                   className="relative overflow-hidden"
-                  style={{ height: isDesktop ? "22rem" : "16rem" }}
+                  style={{ height: isDesktop ? "26rem" : "16rem" }}
                 >
                   <img
                     src={article.coverImage || defaultImage}
@@ -286,7 +290,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-[#080808] via-[#080808]/20 to-transparent pointer-events-none" />
                   <div className="absolute inset-0 bg-linear-to-r from-[#080808]/60 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-0 left-0 right-0 px-6 sm:px-8 pb-6">
+                  <div className="absolute bottom-0 left-0 right-0 px-6 sm:px-8 lg:px-12 pb-6 lg:pb-8">
                     <motion.p
                       {...fadeUp(0.1)}
                       className="text-[10px] font-mono tracking-[0.26em] uppercase text-gray-400 mb-2"
@@ -302,7 +306,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                     {article.description && (
                       <motion.p
                         {...fadeUp(0.26)}
-                        className="text-gray-300 font-merriweather text-[13px] sm:text-sm leading-[1.75] max-w-xl line-clamp-2"
+                        className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.75] lg:leading-[1.7] max-w-xl line-clamp-2"
                       >
                         {article.description}
                       </motion.p>
@@ -329,7 +333,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                 {/* META CARDS */}
                 <motion.div
                   {...fadeUp(0.22)}
-                  className="px-5 sm:px-8 pt-5 pb-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5"
+                  className="px-5 sm:px-8 lg:px-12 pt-5 lg:pt-7 pb-5 lg:pb-7 grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-4"
                 >
                   {metaItems.map(({ icon: Icon, label, value }) => (
                     <div
@@ -346,7 +350,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                           {label}
                         </span>
                       </div>
-                      <p className="text-gray-200 text-[12px] font-medium leading-snug truncate">
+                      <p className="text-gray-200 text-[12px] lg:text-sm font-medium leading-snug truncate">
                         {value}
                       </p>
                     </div>
@@ -354,7 +358,10 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                 </motion.div>
 
                 {/* SECTION TABS */}
-                <motion.div {...fadeUp(0.28)} className="px-5 sm:px-8 mb-6">
+                <motion.div
+                  {...fadeUp(0.28)}
+                  className="px-5 sm:px-8 lg:px-12 mb-6"
+                >
                   <div className="flex gap-1 p-1 bg-white/3 border border-white/[0.07] rounded-2xl w-fit">
                     {sections.map((s) => (
                       <button
@@ -382,7 +389,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: prefersRM ? 0 : -8 }}
                         transition={{ duration: 0.28, ease: E_OUT }}
-                        className="px-5 sm:px-8 mb-8"
+                        className="px-5 sm:px-8 lg:px-12 mb-8"
                       >
                         <div className="flex items-center gap-3 mb-5">
                           <span className="text-[10px] font-mono text-gray-600 shrink-0">
@@ -396,7 +403,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
 
                         {s.id === "overview" && (
                           <div>
-                            <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm leading-[1.9] mb-6">
+                            <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.9] lg:leading-[1.85] mb-6">
                               {article.description}
                             </p>
                             <div className="flex flex-wrap gap-2">

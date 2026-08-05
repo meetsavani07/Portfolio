@@ -78,8 +78,8 @@ const Home: React.FC = () => {
                 >
                   <span className="text-[#E1E1E1] block">Building brands</span>
                   <span className="text-[#E1E1E1]">to drive </span>
-                  <span className="text-gray-400 font-transcity font-normal">
-                    impact
+                  <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
+                    Impact
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">

@@ -21,7 +21,7 @@ import {
   // ExternalLink,
 } from "lucide-react";
 import type { Project } from "../constants/portfolio";
-import defaultImage from "../assets/Gallery/none.png";
+import defaultImage from '../assets/Gallery/none.png'; 
 import { Link } from "react-router-dom";
 
 /* ─── easing ─── */
@@ -363,7 +363,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 <div
                   ref={heroRef}
                   className="relative overflow-hidden"
-                  style={{ height: isDesktop ? "22rem" : "16rem" }}
+                  style={{ height: isDesktop ? "26rem" : "16rem" }}
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.img
@@ -384,7 +384,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   <div className="absolute inset-0 bg-linear-to-r from-[#080808]/60 via-transparent to-transparent pointer-events-none" />
 
                   {/* Title block */}
-                  <div className="absolute bottom-0 left-0 right-0 px-6 sm:px-8 pb-6">
+                  <div className="absolute bottom-0 left-0 right-0 px-6 sm:px-8 lg:px-12 pb-6 lg:pb-8">
                     <motion.p
                       {...fadeUp(0.1)}
                       className="text-[10px] font-mono tracking-[0.26em] uppercase text-gray-400 mb-2"
@@ -402,7 +402,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     {project.description && (
                       <motion.p
                         {...fadeUp(0.26)}
-                        className="text-gray-300 font-merriweather text-[13px] sm:text-sm leading-[1.75] max-w-xl line-clamp-2"
+                        className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.75] lg:leading-[1.7] max-w-xl line-clamp-2"
                       >
                         {project.description}
                       </motion.p>
@@ -443,7 +443,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 {/* ── META CARDS ── */}
                 <motion.div
                   {...fadeUp(0.22)}
-                  className="px-5 sm:px-8 pt-5 pb-5 grid grid-cols-2 lg:grid-cols-4 gap-2.5"
+                  className="px-5 sm:px-8 lg:px-12 pt-5 lg:pt-7 pb-5 lg:pb-7 grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-4"
                 >
                   {metaItems.map(({ icon: Icon, label, value }) =>
                     value ? (
@@ -461,7 +461,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                             {label}
                           </span>
                         </div>
-                        <p className="text-gray-200 text-[12px] font-medium leading-snug truncate">
+                        <p className="text-gray-200 text-[12px] lg:text-sm font-medium leading-snug truncate">
                           {value}
                         </p>
                       </div>
@@ -472,7 +472,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 {/* ── SECTION TABS ── */}
                 <motion.div
                   {...fadeUp(0.28)}
-                  className="px-5 sm:px-8 mb-6"
+                  className="px-5 sm:px-8 lg:px-12 mb-6"
                 >
                   {/* Pill group */}
                   <div className="flex gap-1 p-1 bg-white/3 border border-white/[0.07] rounded-2xl w-fit">
@@ -506,9 +506,9 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: prefersRM ? 0 : -8 }}
                         transition={{ duration: 0.28, ease: E_OUT }}
-                        className="px-5 sm:px-8 mb-8"
+                        className="px-5 sm:px-8 lg:px-12 mb-8"
                       >
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-start">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14 items-start">
 
                           {/* Text column */}
                           <div>
@@ -520,11 +520,11 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                               <div className="h-px flex-1 bg-white/6" aria-hidden="true" />
                             </div>
 
-                            <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm leading-[1.9] mb-4">
+                            <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.9] lg:leading-[1.85] mb-4">
                               {s.content ?? "—"}
                             </p>
                             {s.extra && (
-                              <p className="text-gray-500 font-merriweather text-[13px] leading-[1.9]">
+                              <p className="text-gray-500 font-merriweather text-[13px] lg:text-sm leading-[1.9] lg:leading-[1.85]">
                                 {s.extra}
                               </p>
                             )}
@@ -568,7 +568,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 {hasMultipleImages && (
                   <motion.div
                     {...fadeUp(0.35)}
-                    className="px-5 sm:px-8 mb-8"
+                    className="px-5 sm:px-8 lg:px-12 mb-8"
                   >
                     {/* Header */}
                     <div className="flex items-center gap-3 mb-4">
@@ -652,7 +652,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 {/* ── BOTTOM CTA ── full-width editorial ── */}
                 <motion.div
                   {...fadeUp(0.42)}
-                  className="mx-5 sm:mx-8 mb-8 rounded-2xl border border-white/[0.07] bg-white/2 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
+                  className="mx-5 sm:mx-8 lg:mx-12 mb-8 rounded-2xl border border-white/[0.07] bg-white/2 p-6 lg:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5"
                 >
                   <div>
                     <p className="text-[10px] font-mono tracking-widest uppercase text-gray-500 mb-2">
