@@ -184,15 +184,13 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
     transition: { delay, duration: prefersRM ? 0.01 : 0.45, ease: E_OUT },
   });
 
-
-
   return (
     <AnimatePresence mode="wait">
       {isOpen && (
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 z-40"
+            className="fixed inset-0 z-510"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -204,7 +202,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
             onClick={handleClose}
           />
 
-          <div className="fixed inset-0 z-50 flex items-end lg:items-center justify-center px-0 lg:px-6">
+          <div className="fixed inset-0 z-520 flex items-end lg:items-center justify-center px-0 lg:px-6">
             <motion.div
               key="sheet"
               drag={isDesktop ? false : "y"}
@@ -268,9 +266,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
               {/* SCROLLABLE BODY */}
               <div
                 ref={scrollRef}
-                onScroll={(e) =>
-                  setScrolled(e.currentTarget.scrollTop > 10)
-                }
+                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
                     ? "max-h-[calc(92vh-52px)]"
