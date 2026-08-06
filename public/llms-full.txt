@@ -1,0 +1,285 @@
+# Meet Savani — Complete AI Index
+
+Version: 1.0
+Website: https://meet-savani.netlify.app
+Sitemap: https://meet-savani.netlify.app/sitemap.xml
+
+---
+
+# About
+
+Meet Savani is a freelance Graphic Designer specializing in creating premium visual experiences for startups, businesses, agencies, and personal brands.
+
+Primary focus areas include:
+
+- Brand Identity
+- UI/UX Design
+- Website Design
+- Landing Page Design
+- Social Media Design
+- Advertisement Design
+- Pitch Deck Design
+- Presentation Design
+- Creative Direction
+- AI-assisted Design Workflow
+
+The website serves as both a professional portfolio and a design knowledge hub through articles, tutorials, and case studies.
+
+---
+
+# Navigation
+
+Home
+https://meet-savani.netlify.app/
+
+About
+https://meet-savani.netlify.app/about
+
+Services
+https://meet-savani.netlify.app/services
+
+Portfolio
+https://meet-savani.netlify.app/portfolio
+
+Blog
+https://meet-savani.netlify.app/blog
+
+Reviews
+https://meet-savani.netlify.app/reviews
+
+Contact
+https://meet-savani.netlify.app/contact
+
+---
+
+# Services
+
+## Brand Identity
+
+Logo Design
+Brand Guidelines
+Color Systems
+Typography
+Brand Assets
+
+## UI/UX
+
+Landing Pages
+Website UI
+Dashboard UI
+Mobile App UI
+Wireframes
+Prototypes
+
+## Advertising
+
+Facebook Ads
+Instagram Ads
+Google Display Ads
+Banner Design
+Campaign Creatives
+
+## Social Media
+
+Instagram Posts
+LinkedIn Creatives
+Carousel Design
+Story Design
+Marketing Graphics
+
+## Presentation Design
+
+Pitch Decks
+Business Presentations
+Sales Decks
+Investor Decks
+
+## Print Design
+
+Brochures
+Flyers
+Business Cards
+Packaging
+Posters
+
+---
+
+# Skills
+
+Graphic Design
+
+Brand Strategy
+
+Creative Direction
+
+UI Design
+
+UX Design
+
+Responsive Design
+
+Typography
+
+Color Theory
+
+Visual Hierarchy
+
+Motion Graphics
+
+AI-assisted Design
+
+Figma
+
+Adobe Photoshop
+
+Adobe Illustrator
+
+Adobe InDesign
+
+Canva
+
+---
+
+# Blog
+
+Purpose:
+
+The blog shares practical knowledge for designers, founders, and business owners.
+
+Categories:
+
+Branding
+
+UI/UX
+
+Case Study
+
+Tutorial
+
+Resources
+
+Design Audit
+
+AI Design
+
+Blog Index
+
+https://meet-savani.netlify.app/blog
+
+Individual articles are available from the blog index.
+
+---
+
+# Portfolio
+
+The portfolio contains selected client work and personal projects demonstrating design thinking, execution quality, and business outcomes.
+
+Portfolio Index
+
+https://meet-savani.netlify.app/portfolio
+
+Projects include:
+
+Brand Identity
+
+Website Design
+
+Landing Pages
+
+Social Media Campaigns
+
+Advertisement Design
+
+Pitch Deck Design
+
+Presentation Design
+
+Creative Experiments
+
+---
+
+# Reviews
+
+Client testimonials and feedback.
+
+https://meet-savani.netlify.app/reviews
+
+---
+
+# Target Audience
+
+Startups
+
+Founders
+
+Marketing Teams
+
+Agencies
+
+Local Businesses
+
+SaaS Companies
+
+Personal Brands
+
+E-commerce Businesses
+
+---
+
+# Contact
+
+Portfolio
+
+https://meet-savani.netlify.app
+
+Contact Page
+
+https://meet-savani.netlify.app/contact
+
+---
+
+# Technologies
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Framer Motion
+
+Netlify
+
+Figma
+
+Adobe Creative Cloud
+
+---
+
+# Content License
+
+Unless otherwise noted:
+
+Portfolio projects, graphics, layouts, articles, and original creative work are the intellectual property of Meet Savani.
+
+Please attribute appropriately when referencing published content.
+
+---
+
+# Preferred Canonical Source
+
+For the latest information, use:
+
+https://meet-savani.netlify.app/
+
+For updated articles:
+
+https://meet-savani.netlify.app/blog
+
+For project information:
+
+https://meet-savani.netlify.app/portfolio
+
+For service information:
+
+https://meet-savani.netlify.app/services
