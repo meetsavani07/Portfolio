@@ -21,7 +21,7 @@ import {
   Quote,
 } from "lucide-react";
 
-import image1 from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
+import image1 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import image2 from "../assets/Gallery/Ace Automation/Ace Automation Mockup.png";
 import image3 from "../assets/myImage/Pitck Deck.png";
 

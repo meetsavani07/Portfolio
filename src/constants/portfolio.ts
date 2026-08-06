@@ -18,7 +18,7 @@ import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 import work1 from "../assets/Gallery/Concept Work/UIUX/Clothcart.jpg";
 import work2 from "../assets/Gallery/Concept Work/Promotional/Brand.png";
 import work3 from "../assets/Gallery/Concept Work/Promotional/Liceria&co.png";
-import work4 from "../assets/Gallery/Concept Work/Branding/FJALL.png";
+import work4 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import work5 from "../assets/Gallery/Concept Work/Promotional/Glow.jpg";
 import work6 from "../assets/Gallery/Concept Work/Promotional/Puruty.png";
 import work7 from "../assets/Gallery/Concept Work/UIUX/Medicare.png";
