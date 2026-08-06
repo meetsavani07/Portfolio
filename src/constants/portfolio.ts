@@ -2,7 +2,7 @@ import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
 import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
 import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
 import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
-import CoffeaBrandng from "../assets/Gallery/COFFEA/COFFEA Branding Benner.png";
+import CoffeaBrandng from "../assets/Gallery/COFFEA/Banner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
 import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
 import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     service: 'Branding & Visual Identity',
     datetime: '15-10-2025',
     image: CoffeaBrandng,
-    gallery: [CoffeaLogo, CoffeaA, CoffeaB],
+    gallery: [CoffeaBrandng, CoffeaLogo, CoffeaA, CoffeaB],
     technologies: ['Figma', 'Adobe Photoshop'],
     description:
       'COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.',
