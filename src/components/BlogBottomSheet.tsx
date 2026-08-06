@@ -8,10 +8,10 @@ import {
 import { useState, useEffect, useRef } from "react";
 import {
   X,
-  Clock,
-  Eye,
   Calendar,
   Layers,
+  Gauge,
+  User,
   ChevronDown,
   Plus,
   Minus,
@@ -155,17 +155,14 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
   const metaItems = [
     { icon: Layers, label: "Category", value: article.category },
     {
-      icon: Clock,
-      label: "Read Time",
-      value: `${article.readingTime} min`,
+      icon: Gauge,
+      label: "Difficulty",
+      value: article.difficulty,
     },
     {
-      icon: Eye,
-      label: "Views",
-      value:
-        article.views > 1000
-          ? `${(article.views / 1000).toFixed(1)}k`
-          : String(article.views),
+      icon: User,
+      label: "Author",
+      value: article.author.name,
     },
     {
       icon: Calendar,
@@ -183,6 +180,8 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
     animate: { opacity: 1, y: 0 },
     transition: { delay, duration: prefersRM ? 0.01 : 0.45, ease: E_OUT },
   });
+
+
 
   return (
     <AnimatePresence mode="wait">
@@ -266,7 +265,9 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
               {/* SCROLLABLE BODY */}
               <div
                 ref={scrollRef}
-                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
+                onScroll={(e) =>
+                  setScrolled(e.currentTarget.scrollTop > 10)
+                }
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
                     ? "max-h-[calc(92vh-52px)]"
