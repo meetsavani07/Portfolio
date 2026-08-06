@@ -284,7 +284,7 @@ const Navbar = () => {
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               whileTap={{ scale: 0.9, rotate: -8 }}
             >
-              <img src={logo} width={20} alt="Logo" />
+              <img src={logo} width={20} alt="Logo" className="shrink-0" />
             </motion.div>
           </motion.div>
 
