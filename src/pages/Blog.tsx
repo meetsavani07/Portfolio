@@ -72,9 +72,7 @@ const Blog = () => {
   return (
     <>
       <Helmet>
-        <title>
-          Blog — Insights on Design, Branding & Case Studies | Meet Savani
-        </title>
+        <title>Meet Savani — Design Portfolio</title>
         <meta
           name="description"
           content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work by Meet Savani — not generic AI content."

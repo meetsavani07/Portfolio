@@ -34,9 +34,7 @@ const Home: React.FC = () => {
           ("About Meet Savani — Brand & UI/UX Designer for Startups Worldwide")
           to avoid duplicate title tags across the site. */}
       <Helmet>
-        <title>
-          Meet Savani — Brand Identity & UI/UX Designer for Startups Worldwide
-        </title>
+        <title>Meet Savani — Design Portfolio</title>
         <meta name="description" content={SITE_CONFIG.description} />
         <link rel="canonical" href={`${SITE_CONFIG.url}/`} />
         <meta
@@ -83,7 +81,8 @@ const Home: React.FC = () => {
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
-                  Brand Identity · UI/UX Design · Pitch Decks — For Startups Worldwide
+                  Brand Identity · UI/UX Design · Pitch Decks — For Startups
+                  Worldwide
                 </p>
               </motion.div>
 
