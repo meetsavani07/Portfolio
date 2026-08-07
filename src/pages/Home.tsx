@@ -76,13 +76,12 @@ const Home: React.FC = () => {
                 >
                   <span className="text-[#E1E1E1] block">Building brands</span>
                   <span className="text-[#E1E1E1]">to drive </span>
-                  <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
+                  <span className="text-gray-400 font-transcity font-normal">
                     Impact
                   </span>
                 </h1>
                 <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-gray-500 uppercase mt-2">
-                  Brand Identity · UI/UX Design · Pitch Decks — For Startups
-                  Worldwide
+                  Brand Identity · UI/UX Design · Pitch Decks 
                 </p>
               </motion.div>
 
