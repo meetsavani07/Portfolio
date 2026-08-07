@@ -146,14 +146,14 @@ const Blog = () => {
               >
                 <ShieldCheck size={16} className="text-gray-400" />
                 <p className="text-xs font-mono tracking-[0.15em] text-gray-400 uppercase">
-                  Trusted by startups & growing businesses
+                  Insights
                 </p>
               </motion.div>
 
               <h1 className="font-playfair leading-[1.05] mb-6 text-[clamp(2rem,6vw,4.5rem)] text-center">
                 <span className="text-[#E1E1E1] block">Insights on</span>
                 <span className="text-gray-400 font-normal">
-                  Design, Branding &
+                  Design, Branding & {""}
                 </span>
                 <span className="text-[#E1E1E1]">Case Studies</span>
               </h1>
@@ -449,7 +449,6 @@ const Blog = () => {
           title="Need a designer who combines branding, UI/UX, and design strategy?"
           subtitle="Let's build something your customers will remember."
           primaryButton={{ text: "Start a Project", link: "/contact" }}
-          secondaryButton={{ text: "View Portfolio", link: "/portfolio" }}
         />
       </motion.section>
 

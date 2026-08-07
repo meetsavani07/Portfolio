@@ -508,7 +508,6 @@ export function CTASection({
   title = "Need a designer who combines branding, UI/UX, and design strategy?",
   subtitle = "Let's build something your customers will remember.",
   primaryButton = { text: "Start a Project", link: "/contact" },
-  secondaryButton = { text: "View Portfolio", link: "/portfolio" },
 }: CTASectionProps) {
   return (
     <motion.section
@@ -526,7 +525,7 @@ export function CTASection({
           transition={{ duration: 0.6 }}
           className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl p-10 sm:p-14 border border-white/5"
         >
-          <h2 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-4 text-[#E1E1E1]">
+          <h2 className="font-playfair text-2xl sm:text-3xl font-black leading-tight mb-4 text-[#E1E1E1]">
             {title}
           </h2>
           <p className="text-base sm:text-lg text-gray-400 font-merriweather mb-8 max-w-xl mx-auto">
@@ -566,20 +565,6 @@ export function CTASection({
                 >
                   <ArrowRight size={15} className="text-[#E1E1E1]" />
                 </motion.div>
-              </Link>
-            </motion.div>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block"
-            >
-              <Link
-                to={secondaryButton.link}
-                className="h-12 px-7 bg-[#0A0A0A] border border-white/10 rounded-full flex items-center gap-2 transition-all duration-300 hover:border-white/20"
-              >
-                <span className="font-['Playfair_Display'] text-sm text-gray-300">
-                  {secondaryButton.text}
-                </span>
               </Link>
             </motion.div>
           </div>

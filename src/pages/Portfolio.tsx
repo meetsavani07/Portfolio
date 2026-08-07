@@ -271,8 +271,8 @@ const Portfolio = () => {
               </p>
               <h3 className="text-2xl sm:text-3xl font-playfair font-black text-[#E1E1E1] mb-4 leading-tight">
                 Let's create something{" "}
-                <span className="text-gray-400 italic font-tinos">
-                  together
+                <span className="text-gray-400 font-transcity sm:tracking-wider">
+                  Together
                 </span>
               </h3>
               <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">

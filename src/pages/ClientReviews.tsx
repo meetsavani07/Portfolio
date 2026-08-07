@@ -243,7 +243,7 @@ const ClientReviews = () => {
               </p>
               <h3 className="text-2xl sm:text-3xl font-playfair font-black text-[#E1E1E1] mb-4 leading-tight">
                 Let's build something{" "}
-                <span className="text-gray-400 italic font-tinos">great</span>
+                <span className="text-gray-400 font-transcity sm:tracking-wider">Great</span>
               </h3>
               <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
                 Join the growing list of clients who've trusted me to craft
