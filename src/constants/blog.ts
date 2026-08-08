@@ -1,3 +1,18 @@
+import Blog1Image from "../assets/Blog/10 AI Tools Every Designer Should Use in 2025.png";
+import Blog2Image from "../assets/Blog/25 Free Design Resources Every Designer Should Bookmark.png";
+import Blog3Image from "../assets/Blog/Complete Branding Case Study From Strategy to Launch.png";
+import Blog4Image from "../assets/Blog/Design Audit Case Study How a UI Audit Improved Conversion by 32.png";
+import Blog5Image from "../assets/Blog/Brand Identity Design Process From Brief to Guidelines.png";
+import Blog6Image from "../assets/Blog/Premium Landing Page in Figma A Step-by-Step Tutorial.png";
+import Blog7Image from "../assets/Blog/Website Redesign Checklist Everything to Review Before You Rebuild.png";
+import Blog8Image from "../assets/Blog/My AI-Powered Graphic Design Workflow.png";
+
+
+
+import Blog10Image from "../assets/Blog/Brand Identity vs Logo Design What's the Difference.png";
+import Blog9Image from "../assets/Blog/10 UIUX Mistakes That Are Costing Your Website Customers.png";
+
+
 export type BlogCategory =
   | "Branding"
   | "UI/UX"
@@ -60,6 +75,7 @@ export interface BlogBlock {
 }
 
 export interface BlogArticle {
+  id: string;
   slug: string;
   title: string;
   description: string;
@@ -108,6 +124,13 @@ export const BLOG_AUTHOR: BlogAuthor = {
     email: "savanimeet11@gmail.com",
   },
 };
+
+export const TRUST_METRICS: { value: string; label: string }[] = [
+  { value: "40+", label: "Projects" },
+  { value: "8+", label: "Industries" },
+  { value: "100+", label: "Design Assets" },
+  { value: "6", label: "Core Services" },
+];
 
 export const TRUST_SIGNALS: string[] = [
   "Written by Meet Savani",
@@ -170,7 +193,9 @@ export const CATEGORY_SERVICE_MAP: Record<
 };
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  // Blog 10
   {
+    id: "blog-10",
     slug: "brand-identity-vs-logo-design",
     title: "Brand Identity vs Logo Design: What's the Difference?",
     description:
@@ -184,8 +209,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     date: "2025-11-15",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/7661590/pexels-photo-7661590.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog10Image,
     featured: true,
     readingTime: 6,
     views: 1820,
@@ -314,7 +338,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 9
   {
+    id: "Blog-9",
     slug: "10-ui-ux-mistakes-costing-customers",
     title: "10 UI/UX Mistakes That Are Costing Your Website Customers",
     description:
@@ -323,8 +349,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["ui ux", "conversion", "website design", "mistakes"],
     date: "2025-11-08",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/326514/pexels-photo-326514.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog9Image,
     readingTime: 8,
     views: 2450,
     difficulty: "Intermediate",
@@ -498,7 +523,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 8
   {
+    id: "Blog-8",
     slug: "ai-powered-graphic-design-workflow",
     title: "My AI-Powered Graphic Design Workflow",
     description:
@@ -507,8 +534,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["ai design", "workflow", "tools", "graphic design"],
     date: "2025-10-28",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/8439069/pexels-photo-8439069.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog8Image,
     readingTime: 7,
     views: 3100,
     difficulty: "Intermediate",
@@ -643,7 +669,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 7
   {
+    id: "Blog-7",
     slug: "website-redesign-checklist",
     title:
       "Website Redesign Checklist: Everything to Review Before You Rebuild",
@@ -653,8 +681,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["website redesign", "checklist", "ui ux", "conversion"],
     date: "2025-10-14",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/285814/pexels-photo-285814.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog7Image,
     readingTime: 7,
     views: 1560,
     difficulty: "Beginner",
@@ -790,7 +817,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 6
   {
+    id: "Blog-6",
     slug: "premium-landing-page-figma",
     title: "Premium Landing Page in Figma: A Step-by-Step Tutorial",
     description:
@@ -799,8 +828,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["figma", "landing page", "tutorial", "ui design"],
     date: "2025-09-30",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/17771096/pexels-photo-17771096.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog6Image,
     readingTime: 9,
     views: 1980,
     difficulty: "Intermediate",
@@ -922,7 +950,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 5
   {
+    id: "Blog-5",
     slug: "brand-identity-design-process",
     title: "Brand Identity Design Process: From Brief to Guidelines",
     description:
@@ -931,8 +961,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["brand identity", "design process", "branding", "design system"],
     date: "2025-09-18",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/7661184/pexels-photo-7661184.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog5Image,
     readingTime: 8,
     views: 1340,
     difficulty: "Intermediate",
@@ -1038,7 +1067,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 4
   {
+    id: "Blog-4",
     slug: "design-audit-case-study",
     title: "Design Audit Case Study: How a UI Audit Improved Conversion by 32%",
     description:
@@ -1047,8 +1078,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["design audit", "case study", "conversion", "saas"],
     date: "2025-09-02",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/7821674/pexels-photo-7821674.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog4Image,
     readingTime: 7,
     views: 1100,
     difficulty: "Intermediate",
@@ -1151,7 +1181,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 3
   {
+    id: "Blog-3",
     slug: "complete-branding-case-study",
     title: "Complete Branding Case Study: From Strategy to Launch",
     description:
@@ -1160,8 +1192,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["branding", "case study", "brand identity", "startup"],
     date: "2025-08-20",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/26576975/pexels-photo-26576975.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog3Image,
     readingTime: 8,
     views: 980,
     difficulty: "Intermediate",
@@ -1262,7 +1293,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 2
   {
+    id: "25-free-design-resources",
     slug: "25-free-design-resources",
     title: "25 Free Design Resources Every Designer Should Bookmark",
     description:
@@ -1271,8 +1304,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["resources", "free", "design tools", "fonts"],
     date: "2025-08-05",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/4312861/pexels-photo-4312861.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog2Image,
     readingTime: 6,
     views: 3200,
     difficulty: "Beginner",
@@ -1397,7 +1429,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  // Blog 1
   {
+    id: "Blog-1",
     slug: "10-ai-tools-every-designer-should-use",
     title: "10 AI Tools Every Designer Should Use in 2025",
     description:
@@ -1406,8 +1440,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     tags: ["ai tools", "ai design", "workflow", "productivity"],
     date: "2025-07-22",
     author: BLOG_AUTHOR,
-    coverImage:
-      "https://images.pexels.com/photos/8439095/pexels-photo-8439095.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    coverImage: Blog1Image,
     readingTime: 7,
     views: 4100,
     difficulty: "Beginner",
@@ -1553,6 +1586,11 @@ export const getRelatedArticles = (slug: string, limit = 3): BlogArticle[] => {
   return BLOG_ARTICLES.filter(
     (a) => a.slug !== slug && a.category === current.category,
   ).slice(0, limit);
+};
+
+export const getAllTags = (): string[] => {
+  const tags = BLOG_ARTICLES.flatMap((a) => a.tags);
+  return [...new Set(tags)];
 };
 
 export const getCategoryCount = (category: BlogCategory | "All"): number => {

@@ -12,7 +12,7 @@ import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Blog from "./pages/Blog";
 import { AnimatePresence } from "framer-motion";
-import PortfolioAlert from "./components/PortfolioAlert";
+// import PortfolioAlert from "./components/PortfolioAlert";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -42,7 +42,7 @@ function App() {
           <div className="min-h-screen bg-black text-white">
             <Navbar />
             <AnimatePresence mode="wait">
-              <PortfolioAlert />
+              {/* <PortfolioAlert /> */}
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
