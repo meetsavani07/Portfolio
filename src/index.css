@@ -1,18 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-transcity: "Transcity", sans-serif; /* Brand / Logo */
+  --font-transcity: "Transcity", sans-serif;
   --font-tinos: "Tinos", serif;
-  --font-irish: "Irish Grover", cursive; /* Fun / Playful */
-  --font-playfair: "Playfair Display", serif; /* Headings */
-  --font-trade: "Trade Winds", system-ui; /* Headlines / Captions */
+  --font-irish: "Irish Grover", cursive;
+  --font-playfair: "Playfair Display", serif;
+  --font-trade: "Trade Winds", system-ui;
   --font-inter:
-    "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif; /* Body & UI */
-  --font-merriweather: "Merriweather", serif; /* Subtext / Descriptions */
-  --font-pacifico: "Pacifico", cursive; /* Decorative (Use Sparingly) */
-  --font-signature {
-    font-family: "Alex Brush", "Playfair Display", cursive;
-  }
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-merriweather: "Merriweather", serif;
+  --font-pacifico: "Pacifico", cursive;
+  --font-signature: "Alex Brush", "Playfair Display", cursive;
 }
 
 body {
