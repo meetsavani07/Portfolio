@@ -29,10 +29,6 @@ const Home: React.FC = () => {
 
   return (
     <>
-      {/* Per-page SEO — overrides the static tags in index.html for this route.
-          NOTE: This title is intentionally different from About.tsx's title
-          ("About Meet Savani — Brand & UI/UX Designer for Startups Worldwide")
-          to avoid duplicate title tags across the site. */}
       <Helmet>
         <title>Meet Savani — Design Portfolio</title>
         <meta name="description" content={SITE_CONFIG.description} />
