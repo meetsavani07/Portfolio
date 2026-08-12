@@ -3,7 +3,7 @@
 @theme {
   --font-transcity: "Transcity", sans-serif;
   --font-tinos: "Tinos", serif;
-  --font-irish: "Irish Grover", cursive;
+  --font-irish: "Irish Grover";
   --font-playfair: "Playfair Display", serif;
   --font-trade: "Trade Winds", system-ui;
   --font-inter:
