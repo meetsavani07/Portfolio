@@ -12,6 +12,7 @@ export const tools = [
   "Figma",
   "Midjourney",
   "Adobe Photoshop",
+  "Adobe Express"
   "ChatGPT",
   "Flux AI",
   "Ideogram",
