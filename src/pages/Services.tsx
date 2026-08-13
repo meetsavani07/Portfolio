@@ -168,12 +168,12 @@ const Services = () => {
                 Expertise
               </span>
             </h2>
-            <div className="flex items-center justify-center mb-5">
+            {/* <div className="flex items-center justify-center mb-5">
               <div
                 className="w-2.5 h-2.5 bg-[#E1E1E1] rotate-45"
                 aria-hidden="true"
               />
-            </div>
+            </div> */}
             <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-2xl mx-auto leading-[1.8]">
               Crafting beautiful, functional designs that bridge creativity and
               technology.
