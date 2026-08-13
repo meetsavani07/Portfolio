@@ -10,9 +10,10 @@ export const skills = [
 
 export const tools = [
   "Figma",
-  "Midjourney",
+  "Canva",
   "Adobe Photoshop",
   "Adobe Express",
+  "Midjourney",
   "ChatGPT",
   "Flux AI",
   "Ideogram",
