@@ -305,7 +305,7 @@ const Home: React.FC = () => {
         </div>
       </motion.section>
     </>
-  );
+  );  
 };
 
 export default Home;
