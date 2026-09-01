@@ -14,6 +14,7 @@ import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
   BLOG_AUTHOR,
+  TRUST_METRICS,
   TRUST_SIGNALS,
   CATEGORY_SERVICE_MAP,
   getFeaturedArticle,
@@ -26,6 +27,7 @@ import {
   FeaturedArticle,
   SearchBar,
   CTASection,
+  
 } from "../components/BlogComponents";
 import BlogBottomSheet from "../components/BlogBottomSheet";
 
@@ -34,6 +36,7 @@ const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<BlogCategory | "All">(
     "All",
   );
+   
   const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(
     null,
   );
@@ -72,10 +75,12 @@ const Blog = () => {
   return (
     <>
       <Helmet>
-        <title>Meet Savani — Design Portfolio</title>
+        <title>
+          Blog — Insights on Design, Branding & Case Studies | Meet Savani
+        </title>
         <meta
           name="description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work by Meet Savani — not generic AI content."
+          content="Original articles, case studies, UI breakdowns, branding systems, and front-end development insights based on real-world client work by Meet Savani — not generic AI content."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/blog`} />
         <meta
@@ -84,7 +89,7 @@ const Blog = () => {
         />
         <meta
           property="og:description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work."
+          content="Original articles, case studies, UI breakdowns, branding systems, and front-end development insights based on real-world client work."
         />
         <meta property="og:url" content={`${SITE_CONFIG.url}/blog`} />
         <meta property="og:image" content={OG_IMAGE} />
@@ -146,22 +151,46 @@ const Blog = () => {
               >
                 <ShieldCheck size={16} className="text-gray-400" />
                 <p className="text-xs font-mono tracking-[0.15em] text-gray-400 uppercase">
-                  Insights
+                  Trusted by startups & growing businesses
                 </p>
               </motion.div>
 
               <h1 className="font-playfair leading-[1.05] mb-6 text-[clamp(2rem,6vw,4.5rem)] text-center">
                 <span className="text-[#E1E1E1] block">Insights on</span>
                 <span className="text-gray-400 font-normal">
-                  Design, Branding & {""}
+                  Design, Branding &
                 </span>
                 <span className="text-[#E1E1E1]">Case Studies</span>
               </h1>
               <p className="text-sm sm:text-base text-gray-400 font-merriweather leading-relaxed max-w-xl mb-8 text-center mx-auto">
                 Original insights, case studies, UI breakdowns, branding
-                systems, and design audit frameworks based on real-world client
-                work — not generic AI content.
+                systems, and front-end development frameworks based on
+                real-world client work — not generic AI content.
               </p>
+
+              {/* Trust metrics */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="grid grid-cols-4 gap-3 sm:gap-6 mb-8 max-w-lg mx-auto"
+              >
+                {TRUST_METRICS.map((metric, i) => (
+                  <motion.div
+                    key={metric.label}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6 + i * 0.1 }}
+                  >
+                    <p className="text-xl sm:text-2xl font-black text-white font-playfair">
+                      {metric.value}
+                    </p>
+                    <p className="text-[10px] sm:text-xs text-gray-500 font-mono uppercase tracking-widest mt-1">
+                      {metric.label}
+                    </p>
+                  </motion.div>
+                ))}
+              </motion.div>
 
               {/* CTAs */}
               <motion.div
@@ -443,12 +472,12 @@ const Blog = () => {
             </AnimatePresence>
           )}
         </div>
-
         {/* ── CTA ── */}
         <CTASection
           title="Need a designer who combines branding, UI/UX, and design strategy?"
           subtitle="Let's build something your customers will remember."
           primaryButton={{ text: "Start a Project", link: "/contact" }}
+          secondaryButton={{ text: "View Portfolio", link: "/portfolio" }}
         />
       </motion.section>
 

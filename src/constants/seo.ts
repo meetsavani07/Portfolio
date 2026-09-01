@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   name: "Meet Savani",
-  profession: "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer | Promotional Designer",
+  profession:
+    "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer | Promotional Designer",
   url: "https://meet-savani.netlify.app",
   tagline: "Building brands that drive impact — for founders worldwide",
   description:
@@ -121,20 +122,21 @@ export const SERVICES_SEO: ServiceSEO[] = [
     ],
   },
   {
-    slug: "design-review",
-    title: "Design Audit & Review",
-    seoTitle: "Design Audit & Review Services | UI, UX & Brand Audit",
+    slug: "front-end-development",
+    title: "Front-End Development",
+    seoTitle:
+      "Front-End Development Services | React, TypeScript & Modern Web Development",
     metaDescription:
-      "Comprehensive design audit and review services. Website audit, UI audit, UX audit, brand audit, accessibility review, and actionable feedback reports to elevate your product.",
-    h1: "Design Audit & Review",
+      "Professional front-end development services for startups, SaaS companies, and businesses worldwide. React development, TypeScript, responsive websites, component systems, and performance-optimized web applications.",
+    h1: "Front-End Development for Modern Web Applications",
     keywords: [
-      "design review",
-      "website audit",
-      "ui audit",
-      "ux audit",
-      "brand audit",
-      "accessibility review",
-      "design feedback report",
+      "front-end development",
+      "react developer",
+      "typescript developer",
+      "web development",
+      "responsive web development",
+      "component system development",
+      "frontend developer",
     ],
   },
   {
@@ -250,26 +252,26 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
         "Yes. I have created promotional designs for SaaS, e-commerce, hospitality, retail, manufacturing, and tech startups across multiple markets.",
     },
   ],
-  "design-review": [
+  "front-end-development": [
     {
-      question: "What does a design review include?",
+      question: "What does front-end development include?",
       answer:
-        "A design review includes a comprehensive audit of visual hierarchy, consistency, usability, accessibility, and brand alignment, delivered as a prioritized report with actionable improvement recommendations.",
+        "Front-end development includes building responsive, accessible web interfaces using React and TypeScript, component system development, performance optimization, and converting Figma designs into production-ready code.",
     },
     {
-      question: "How long does a design review take?",
+      question: "How much does front-end development cost?",
       answer:
-        "A standard design review takes 3 to 5 business days, depending on the scope of the product and number of screens or touchpoints being evaluated.",
+        "Front-end development costs depend on project scope. Landing page development starts from $600, while full web application development ranges from $1,500 to $6,000 depending on complexity and features.",
     },
     {
-      question: "Do you review websites, apps, and brand materials?",
+      question: "Do you develop responsive websites and web apps?",
       answer:
-        "Yes. I review websites, web apps, mobile apps, dashboards, and brand collateral including logo usage, color consistency, typography, and overall visual identity.",
+        "Yes. I develop responsive websites, SaaS dashboards, and web applications that work seamlessly across desktop, tablet, and mobile devices with a focus on performance and accessibility.",
     },
     {
-      question: "What format is the design review delivered in?",
+      question: "What technologies do you use for front-end development?",
       answer:
-        "The review is delivered as a structured PDF report with annotated screenshots, prioritized findings, and step-by-step recommendations for each issue identified.",
+        "I primarily use React, TypeScript, and Tailwind CSS for front-end development, with Vite for build tooling. I also work with modern component libraries and design systems.",
     },
   ],
   "design-improvement": [
@@ -306,7 +308,7 @@ export const SITE_FAQS: FAQItem[] = [
   {
     question: "What services does Meet Savani offer?",
     answer:
-      "Meet Savani offers six core services: brand identity design, UI/UX design, pitch deck design, promotional design, design review and audit, and design optimization. Each service is tailored to the specific needs of the client.",
+      "Meet Savani offers six core services: brand identity design, UI/UX design, pitch deck design, promotional design, front-end development, and design optimization. Each service is tailored to the specific needs of the client.",
   },
   {
     question: "Does Meet Savani work with international clients?",

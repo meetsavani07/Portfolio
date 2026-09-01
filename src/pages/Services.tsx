@@ -10,16 +10,7 @@ import {
   marqueeImages,
 } from "../constants/service";
 import Marquee from "react-fast-marquee";
-import {
-  Fingerprint,
-  LayoutDashboard,
-  Megaphone,
-  Presentation,
-  Search,
-  TrendingUp,
-  ArrowRight,
-  Quote,
-} from "lucide-react";
+import { Fingerprint, LayoutDashboard, Megaphone, Presentation, Code as Code2, TrendingUp, ArrowRight, Quote } from "lucide-react";
 
 import image1 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import image2 from "../assets/Gallery/Ace Automation/Ace Automation Mockup.png";
@@ -102,15 +93,15 @@ const Services = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Design Portfolio"
-        description="Professional design services by Meet Savani for startups, SaaS, agencies, and businesses worldwide. Brand identity design, UI/UX design, pitch deck design, promotional design, design review, and design optimization."
+        title="Meet Savani — Graphic Designer"
+        description="Professional design and development services by Meet Savani for startups, SaaS, agencies, and businesses worldwide. Brand identity design, UI/UX design, pitch deck design, promotional design, front-end development, and design optimization."
         keywords={[
           "design services",
           "brand identity design",
           "ui ux design",
           "pitch deck design",
           "promotional design",
-          "design review",
+          "front-end development",
           "design optimization",
           "freelance brand designer",
         ]}
@@ -128,8 +119,8 @@ const Services = () => {
         <h1>Design Services by Meet Savani — For Startups Worldwide</h1>
         <p>
           Meet Savani offers six professional design services: Brand Identity
-          Design, UI/UX Design, Pitch Deck Design, Promotional Design, Design
-          Audit &amp; Review, and Design Optimization.
+          Design, UI/UX Design, Pitch Deck Design, Promotional Design, Front-End
+          Development, and Design Optimization.
         </p>
         {SERVICES_SEO.map((s) => (
           <div key={s.slug}>
@@ -168,12 +159,12 @@ const Services = () => {
                 Expertise
               </span>
             </h2>
-            {/* <div className="flex items-center justify-center mb-5">
+            <div className="flex items-center justify-center mb-5">
               <div
                 className="w-2.5 h-2.5 bg-[#E1E1E1] rotate-45"
                 aria-hidden="true"
               />
-            </div> */}
+            </div>
             <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-2xl mx-auto leading-[1.8]">
               Crafting beautiful, functional designs that bridge creativity and
               technology.
@@ -265,7 +256,7 @@ const Services = () => {
               </div>
             </motion.div>
 
-            {/* Row 3: Pitch Deck + Design Audit */}
+            {/* Row 3: Pitch Deck + Front-End Development */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
               {/* Pitch Deck — whole card navigates to Pitch Deck Design */}
               <motion.div {...fadeUp(0.35)}>
@@ -293,22 +284,22 @@ const Services = () => {
                 </Card>
               </motion.div>
 
-              {/* Design Audit — whole card navigates to all portfolio */}
+              {/* Front-End Development — whole card navigates to UI/UX Design */}
               <motion.div {...fadeUp(0.4)}>
-                <Card onClick={() => goTo("all")}>
+                <Card onClick={() => goTo("UI/UX Design")}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 h-full">
                     <div className="p-6 sm:p-8 flex flex-col">
                       <CardHeader
                         num="05"
-                        icon={<Search size={16} />}
-                        title="Design Audit & Review"
+                        icon={<Code2 size={16} />}
+                        title="Front-End Development"
                       />
-                      <Desc text="I audit your existing design — evaluating visual hierarchy, consistency, usability, and brand alignment — then deliver a clear, actionable report with prioritized improvements to elevate your product." />
+                      <Desc text="I build fast, accessible, and responsive web interfaces using React and TypeScript — turning Figma designs into production-ready code with clean component systems and optimized performance." />
                     </div>
                     <div className="flex items-center justify-center p-5">
-                      <div className="w-full rounded-xl border border-white/8 bg-[#080808] p-4">
-                        <p className="text-[11px] font-mono text-gray-500 mb-3 tracking-wide">
-                          Design Audit Report
+                      <div className="w-full rounded-xl border border-green-900/50 bg-linear-to-br from-[#07140b] via-[#080808] to-[#050505] p-4 shadow-[0_0_32px_rgba(34,197,94,0.08)] transition-all duration-300 hover:border-green-700/60 hover:shadow-[0_0_40px_rgba(34,197,94,0.14)]">
+                        <p className="text-[11px] font-mono text-green-500/70 mb-3 tracking-wide">
+                          Build Report
                         </p>
                         <div className="flex items-center gap-4 mb-4">
                           <div className="relative w-14 h-14 shrink-0">
@@ -331,16 +322,16 @@ const Services = () => {
                                 fill="none"
                                 stroke="#22c55e"
                                 strokeWidth="4"
-                                strokeDasharray={`${2 * Math.PI * 22 * 0.86} ${2 * Math.PI * 22 * 0.22}`}
+                                strokeDasharray={`${2 * Math.PI * 22 * 0.94} ${2 * Math.PI * 22 * 0.22}`}
                                 strokeLinecap="round"
                               />
                             </svg>
                             <span className="absolute inset-0 flex items-center justify-center text-[13px] font-black text-white">
-                              86%
+                              94%
                             </span>
                           </div>
                           <span className="text-[11px] text-gray-500 font-mono leading-tight">
-                            Overall Design Score
+                            Performance Score
                           </span>
                         </div>
                         {auditMetrics.map((m) => (
