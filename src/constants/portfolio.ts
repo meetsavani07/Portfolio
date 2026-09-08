@@ -1,23 +1,23 @@
-import SnipHair from "../assets/Gallery/Client/Snip_Hair salon.png";
-import AviraFurniture from "../assets/Gallery/Client/Avira Furniture.png";
-import MobileHouse from "../assets/Gallery/Client/Mobile House.png";
-import StreetFeastfoodtruck from "../assets/Gallery/Client/Street Feast food truck.png";
+import SnipHair from "../assets/Gallery/Promotional/Snip_Hair salon.png";
+import AviraFurniture from "../assets/Gallery/Promotional/Avira Furniture.png";
+import MobileHouse from "../assets/Gallery/Promotional/Mobile House.png";
+import StreetFeastfoodtruck from "../assets/Gallery/Promotional/Street Feast food truck.png";
 import CoffeaBrandng from "../assets/Gallery/COFFEA/Banner.png";
 import CoffeaLogo from "../assets/Gallery/COFFEA/COFFEA Logos.png";
 import CoffeaA from "../assets/Gallery/COFFEA/COFFEA Brand Elements.png";
 import CoffeaB from "../assets/Gallery/COFFEA/COFFEA Brand Identity Palette.png";
-import ApplisSandaliz from "../assets/Gallery/Client/Applis Sandaliz.png";
+import ApplisSandaliz from "../assets/Gallery/Promotional/Applis Sandaliz.png";
 import TableLight from "../assets/Gallery/TableLight/Table Light.png";
 import AceAutomation from "../assets/Gallery/Ace Automation/Ace Automation.png";
 import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.png";
 import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
 import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
+import Liceriaco from "../assets/Gallery/Promotional/Liceria&co.png";
 import MahadevsawmillA from "../assets/Gallery/Mahadev Sawmill/Wood Chair.png";
 
 // Concept Work
 import work1 from "../assets/Gallery/Concept Work/UIUX/Clothcart.jpg";
 import work2 from "../assets/Gallery/Concept Work/Promotional/Brand.png";
-import work3 from "../assets/Gallery/Concept Work/Promotional/Liceria&co.png";
 import work4 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import work5 from "../assets/Gallery/Concept Work/Promotional/Glow.jpg";
 import work6 from "../assets/Gallery/Concept Work/Promotional/Puruty.png";
@@ -57,6 +57,20 @@ export const projects: Project[] = [
       'A premium social media promotional design created for Mahadev Saw Mill to showcase its handcrafted wooden chair collection with elegant visuals that reflect quality, durability, and timeless craftsmanship.',
     introduction:
       "This promotional campaign was designed to present Mahadev Saw Mill's premium wooden chair collection in a refined and luxurious way. The design combines a warm interior setting, sophisticated typography, and a clean visual hierarchy to emphasize the beauty of solid wood craftsmanship. It strengthens the brand's premium identity while creating an engaging social media post that attracts potential customers and builds trust.",
+  },
+  {
+    id: 'Liceria&co',
+    title: 'Liceria&co',
+    category: 'Promotional Design',
+    client: 'Liceria&co',
+    service: 'Promotional Design',
+    datetime: '00-00-0000',
+    image: Liceriaco,
+    technologies: ['Canva'],
+    description: '',
+    introduction: '',
+    problem: [],
+    solution: '',
   },
   {
     id: 'Vanshi-Infotech-Pitch-Deck',
@@ -224,20 +238,6 @@ export const projects: Project[] = [
     datetime: '00-00-0000',
     image: work2,
     technologies: ['Figma'],
-    description: '',
-    introduction: '',
-    problem: [],
-    solution: '',
-  },
-  {
-    id: 'Concept Work',
-    title: 'Concept Work',
-    category: 'Concept Work',
-    client: 'Meet Savani',
-    service: 'Concept Work',
-    datetime: '00-00-0000',
-    image: work3,
-    technologies: ['Canva'],
     description: '',
     introduction: '',
     problem: [],

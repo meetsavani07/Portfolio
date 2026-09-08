@@ -1,12 +1,11 @@
-import image1 from "../assets/Gallery/Client/Street Feast food truck.png";
+import image1 from "../assets/Gallery/Promotional/Street Feast food truck.png";
 import image2 from "../assets/Gallery/TableLight/Table Light.png";
-import image3 from "../assets/Gallery/Client/Snip_Hair salon.png";
-import image4 from "../assets/Gallery/Client/Applis Sandaliz.png";
+import image3 from "../assets/Gallery/Promotional/Snip_Hair salon.png";
+import image4 from "../assets/Gallery/Promotional/Applis Sandaliz.png";
 import image5 from "../assets/Gallery/COFFEA/Coffee Poster.jpg";
-import image6 from "../assets/Gallery/Client/Avira Furniture.png";
-import image7 from "../assets/Gallery/Client/Reusable Cup.png";
-import image8 from "../assets/Gallery/Client/Flight Ticket Booking Services Instagram Post.png";
-import image9 from "../assets/Gallery/Client/Mobile House.png";
+import image6 from "../assets/Gallery/Promotional/Avira Furniture.png";
+import image7 from "../assets/Gallery/Concept Work/Promotional/Flight Ticket Booking Services Instagram Post.png";
+import image8 from "../assets/Gallery/Promotional/Mobile House.png";
 import {
   Fingerprint,
   LayoutDashboard,
@@ -96,5 +95,4 @@ export const marqueeImages = [
   image6,
   image7,
   image8,
-  image9,
 ];
