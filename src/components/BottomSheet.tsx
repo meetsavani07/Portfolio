@@ -4,8 +4,6 @@ import {
   type PanInfo,
   useDragControls,
   useReducedMotion,
-  // useScroll,
-  // useTransform,
 } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -90,40 +88,6 @@ const Lightbox: React.FC<{ src: string; onClose: () => void }> = ({
         onClick={(e) => e.stopPropagation()}
       />
     </motion.div>
-  );
-};
-
-/* ══════════════════════════════════════════
-   SCROLL PROGRESS BAR
-   Scoped to the scrollable div via ref
-══════════════════════════════════════════ */
-const SheetProgress: React.FC<{
-  scrollRef: React.RefObject<HTMLDivElement>;
-}> = ({ scrollRef }) => {
-  const [pct, setPct] = useState(0);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const update = () => {
-      const { scrollTop, scrollHeight, clientHeight } = el;
-      const max = scrollHeight - clientHeight;
-      setPct(max > 0 ? scrollTop / max : 0);
-    };
-    el.addEventListener("scroll", update, { passive: true });
-    return () => el.removeEventListener("scroll", update);
-  }, [scrollRef]);
-
-  return (
-    <div
-      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white/6"
-      aria-hidden="true"
-    >
-      <motion.div
-        className="h-full bg-white/50 origin-left"
-        style={{ scaleX: pct, transformOrigin: "left" }}
-      />
-    </div>
   );
 };
 
@@ -236,8 +200,8 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
   }[] = [
     {
       id: "intro",
-      label: "Overview",
-      eyebrow: "01 — Overview",
+      label: "Introduction",
+      eyebrow: "01 — Introduction",
       content: project.introduction,
       extra: project.introduction2,
     },
@@ -246,12 +210,14 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
       label: "Challenge",
       eyebrow: "02 — Challenge",
       content: project.problem,
+      extra: project.problem2,
     },
     {
       id: "solution",
       label: "Solution",
       eyebrow: "03 — Solution",
       content: project.solution,
+      extra: project.solution2,
     },
   ];
 
@@ -354,9 +320,6 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 >
                   <X size={13} className="text-gray-400" />
                 </motion.button>
-
-                {/* Reading progress scoped to inner scroll */}
-                <SheetProgress scrollRef={scrollRef} />
               </div>
 
               {/* ═══════════════════════════════════════
@@ -420,22 +383,6 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       </motion.p>
                     )}
                   </div>
-
-                  {/* Fullscreen hint on hero image */}
-                  <motion.button
-                    onClick={() =>
-                      setLightboxSrc(galleryImages[activeImage] || defaultImage)
-                    }
-                    aria-label="View image fullscreen"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.4 }}
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.92 }}
-                    className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/50 border border-white/20 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                  >
-                    <ZoomIn size={13} className="text-white/70" />
-                  </motion.button>
                 </div>
 
                 {/* Scroll hint */}
