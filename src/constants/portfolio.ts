@@ -67,8 +67,9 @@ export const projects: Project[] = [
     datetime: '00-00-0000',
     image: Liceriaco,
     technologies: ['Canva'],
-    description: '',
-    introduction: '',
+    description: 'A luxury-focused social media campaign designed for Liceria & Co., featuring a new ring collection through a clean, editorial-inspired visual. The design combines premium jewelry imagery, elegant typography, and a strong “Shop Now” CTA to create an aspirational product presentation.',
+    introduction: 'For this project, the objective was to create a premium social media promotional design for Liceria & Co. to showcase their new jewelry arrival in a sophisticated and visually appealing way. The design was developed around the featured rings, using a soft neutral background that complements the warm gold and rose-gold tones of the jewelry while keeping the products as the primary visual focus. The spacious composition gives the jewelry room to stand out and creates the refined, high-end feeling expected from a luxury jewelry brand.',
+    introduction2: 'The visual direction combines elegant typography, modern geometric details, and a strong commercial call-to-action to balance brand aesthetics with promotional purpose. The handwritten “New Arrival” headline adds a fashionable and luxurious character, while the bold “Shop Now” element immediately communicates the desired action. Minimal geometric line patterns were added around the edges to frame the composition and give the artwork a distinctive contemporary touch. Overall, the design was created to make the new collection feel exclusive, elegant, modern, and desirable, while encouraging viewers to discover and shop the latest jewelry pieces.',
     problem: [],
     solution: '',
   },
@@ -145,7 +146,7 @@ export const projects: Project[] = [
     datetime: '15-10-2025',
     image: CoffeaBrandng,
     gallery: [CoffeaBrandng, CoffeaLogo, CoffeaA, CoffeaB],
-    technologies: ['Figma', 'Adobe Photoshop'],
+    technologies: ['Figma',],
     description:
       'COFFEA is a premium coffee brand designed to communicate craftsmanship, warmth, and elegance through a refined visual identity and consistent brand system.',
     introduction:
