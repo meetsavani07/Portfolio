@@ -1,6 +1,7 @@
 import { SITE_CONFIG, SERVICES_SEO, SERVICE_FAQS, SITE_FAQS } from '../constants/seo';
 import { projects } from '../constants/portfolio';
 import { getClientStats } from '../constants/clientsreviews';
+import { BLOG_ARTICLES } from '../constants/blog';
 import type { FAQItem } from '../constants/seo';
 
 const BASE_URL = SITE_CONFIG.url;
@@ -225,5 +226,177 @@ export function buildProfileSchema() {
       },
       sameAs: [SITE_CONFIG.linkedin],
     },
+  };
+}
+
+export function buildHomeSchema() {
+  return [
+    {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE_CONFIG.name,
+    jobTitle: SITE_CONFIG.profession,
+    description: SITE_CONFIG.description,
+    url: BASE_URL,
+    image: `${BASE_URL}/og-image.png`,
+    email: `mailto:${SITE_CONFIG.email}`,
+    telephone: SITE_CONFIG.phone,
+    sameAs: [SITE_CONFIG.linkedin, SITE_CONFIG.whatsapp],
+    knowsAbout: [
+      'Brand Identity Design',
+      'Logo Design',
+      'UI/UX Design',
+      'Pitch Deck Design',
+      'Promotional Design',
+      'Design Audit',
+      'Design Optimization',
+      'Figma',
+      'Adobe Photoshop',
+    ],
+    areaServed: 'Worldwide',
+    availableService: SERVICES_SEO.map((s) => ({
+      '@type': 'Service',
+      name: s.title,
+      description: s.metaDescription,
+    })),
+    },
+    {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${SITE_CONFIG.name} — Designer Portfolio`,
+    url: BASE_URL,
+    inLanguage: 'en',
+    publisher: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${BASE_URL}/portfolio?search={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+    },
+    buildFAQSchema(SITE_FAQS),
+  ];
+}
+
+export function buildBlogSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${SITE_CONFIG.name} — Blog`,
+    description:
+      'Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work by Meet Savani.',
+    url: `${BASE_URL}/blog`,
+    author: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      jobTitle: SITE_CONFIG.profession,
+      url: BASE_URL,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    inLanguage: 'en',
+  };
+}
+
+export function buildBlogPostingSchema(article: {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  updated?: string;
+  coverImage: string;
+  author: { name: string; role: string };
+  readingTime: number;
+  faq: { question: string; answer: string }[];
+}) {
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    image: article.coverImage,
+    datePublished: article.date,
+    dateModified: article.updated || article.date,
+    author: {
+      '@type': 'Person',
+      name: article.author.name,
+      jobTitle: article.author.role,
+      url: BASE_URL,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/blog`,
+    },
+    articleSection: article.category,
+    inLanguage: 'en',
+    url: `${BASE_URL}/blog`,
+  };
+
+  if (article.faq && article.faq.length > 0) {
+    schema.mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: article.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.answer,
+        },
+      })),
+    };
+  }
+
+  return schema;
+}
+
+export function buildAllBlogPostingSchemas() {
+  return BLOG_ARTICLES.map((a) => buildBlogPostingSchema(a));
+}
+
+export function buildTermsSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Terms of Service — Meet Savani',
+    description:
+      'Terms of Service for Meet Savani\u2019s freelance graphic design services, covering project scope, payment, intellectual property, revisions, timelines, liability, and termination.',
+    url: `${BASE_URL}/terms`,
+    inLanguage: 'en',
+    publisher: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    dateModified: '2025-10-17',
+  };
+}
+
+export function buildPrivacySchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Privacy Policy — Meet Savani',
+    description:
+      'Privacy Policy for Meet Savani\u2019s freelance design website. Learn how personal information is collected, used, protected, and what rights you have.',
+    url: `${BASE_URL}/privacy`,
+    inLanguage: 'en',
+    publisher: {
+      '@type': 'Person',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    dateModified: '2025-10-17',
   };
 }

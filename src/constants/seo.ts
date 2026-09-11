@@ -122,21 +122,20 @@ export const SERVICES_SEO: ServiceSEO[] = [
     ],
   },
   {
-    slug: "front-end-development",
-    title: "Front-End Development",
-    seoTitle:
-      "Front-End Development Services | React, TypeScript & Modern Web Development",
+    slug: "design-review",
+    title: "Design Audit & Review",
+    seoTitle: "Design Audit & Review Services | UI, UX & Brand Audit",
     metaDescription:
-      "Professional front-end development services for startups, SaaS companies, and businesses worldwide. React development, TypeScript, responsive websites, component systems, and performance-optimized web applications.",
-    h1: "Front-End Development for Modern Web Applications",
+      "Comprehensive design audit and review services. Website audit, UI audit, UX audit, brand audit, accessibility review, and actionable feedback reports to elevate your product.",
+    h1: "Design Audit & Review",
     keywords: [
-      "front-end development",
-      "react developer",
-      "typescript developer",
-      "web development",
-      "responsive web development",
-      "component system development",
-      "frontend developer",
+      "design review",
+      "website audit",
+      "ui audit",
+      "ux audit",
+      "brand audit",
+      "accessibility review",
+      "design feedback report",
     ],
   },
   {
@@ -252,26 +251,26 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
         "Yes. I have created promotional designs for SaaS, e-commerce, hospitality, retail, manufacturing, and tech startups across multiple markets.",
     },
   ],
-  "front-end-development": [
+  "design-review": [
     {
-      question: "What does front-end development include?",
+      question: "What does a design review include?",
       answer:
-        "Front-end development includes building responsive, accessible web interfaces using React and TypeScript, component system development, performance optimization, and converting Figma designs into production-ready code.",
+        "A design review includes a comprehensive audit of visual hierarchy, consistency, usability, accessibility, and brand alignment, delivered as a prioritized report with actionable improvement recommendations.",
     },
     {
-      question: "How much does front-end development cost?",
+      question: "How long does a design review take?",
       answer:
-        "Front-end development costs depend on project scope. Landing page development starts from $600, while full web application development ranges from $1,500 to $6,000 depending on complexity and features.",
+        "A standard design review takes 3 to 5 business days, depending on the scope of the product and number of screens or touchpoints being evaluated.",
     },
     {
-      question: "Do you develop responsive websites and web apps?",
+      question: "Do you review websites, apps, and brand materials?",
       answer:
-        "Yes. I develop responsive websites, SaaS dashboards, and web applications that work seamlessly across desktop, tablet, and mobile devices with a focus on performance and accessibility.",
+        "Yes. I review websites, web apps, mobile apps, dashboards, and brand collateral including logo usage, color consistency, typography, and overall visual identity.",
     },
     {
-      question: "What technologies do you use for front-end development?",
+      question: "What format is the design review delivered in?",
       answer:
-        "I primarily use React, TypeScript, and Tailwind CSS for front-end development, with Vite for build tooling. I also work with modern component libraries and design systems.",
+        "The review is delivered as a structured PDF report with annotated screenshots, prioritized findings, and step-by-step recommendations for each issue identified.",
     },
   ],
   "design-improvement": [
@@ -308,7 +307,7 @@ export const SITE_FAQS: FAQItem[] = [
   {
     question: "What services does Meet Savani offer?",
     answer:
-      "Meet Savani offers six core services: brand identity design, UI/UX design, pitch deck design, promotional design, front-end development, and design optimization. Each service is tailored to the specific needs of the client.",
+      "Meet Savani offers six core services: brand identity design, UI/UX design, pitch deck design, promotional design, design review and audit, and design optimization. Each service is tailored to the specific needs of the client.",
   },
   {
     question: "Does Meet Savani work with international clients?",
@@ -329,5 +328,25 @@ export const SITE_FAQS: FAQItem[] = [
     question: "How much do design services cost?",
     answer:
       "Design service costs vary based on project scope and deliverables. Brand identity design starts from $500, UI/UX design from $600, and pitch deck design from $400. Custom quotes are provided after understanding project requirements.",
+  },
+  {
+    question: "How long does a design project take?",
+    answer:
+      "Brand identity design takes 2 to 4 weeks, UI/UX design takes 2 to 6 weeks depending on scope, pitch deck design takes 1 to 2 weeks, and promotional design is typically delivered within 3 to 5 days. Timelines depend on client feedback speed and project complexity.",
+  },
+  {
+    question: "What is the design process?",
+    answer:
+      "The design process follows four steps: discovery and brief to understand the business, concept and direction to explore visual approaches, design and iteration to refine the chosen direction, and handoff and support to deliver source files and guidelines.",
+  },
+  {
+    question: "Do you provide source files and brand guidelines?",
+    answer:
+      "Yes. Every brand identity project includes source files in Figma or Adobe formats, exported assets in SVG and PNG, and a comprehensive brand guidelines document covering logo usage, color codes, typography rules, and spacing.",
+  },
+  {
+    question: "What is the difference between brand identity and logo design?",
+    answer:
+      "A logo is a single mark that identifies your business. A brand identity is the complete visual system including the logo, color palette, typography, spacing rules, and usage guidelines. A logo answers who you are; a brand identity answers how you look everywhere consistently.",
   },
 ];
