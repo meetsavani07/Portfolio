@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
-// import LoadingScreen from "./components/LoadingScreen";
+import LoadingScreen from "./components/LoadingScreen";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -12,6 +12,7 @@ import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Blog from "./pages/Blog";
 import { AnimatePresence } from "framer-motion";
+import ScrollToTop from "./components/ScrollToTop";
 // import PortfolioAlert from "./components/PortfolioAlert";
 
 function App() {
@@ -35,13 +36,15 @@ function App() {
   }, [isLoading]);
   return (
     <>
-      {/* {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />} */}
+      {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       {showContent && (
         <Router>
           <div className="min-h-screen bg-black text-white">
             <Navbar />
             <AnimatePresence mode="wait">
+              <ScrollToTop />
+
               {/* <PortfolioAlert /> */}
               <Routes>
                 <Route path="/" element={<Home />} />
