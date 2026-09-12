@@ -12,8 +12,8 @@ import { Link } from "react-router-dom";
 import { SEOHead } from "../components/SEOHead";
 import { SEOContent } from "../components/SEOContent";
 import { buildReviewSchema, buildBreadcrumbSchema } from "../utils/schema";
-import { clients, getClientStats } from "../constants/clientsreviews";
-import type { ClientReview } from "../constants/clientsreviews";
+import { clients, getClientStats } from "../constants/clientsReviews";
+import type { ClientReview } from "../constants/clientsReviews";
 import { cn } from "../utils/cn";
 
 /* ── Helpers ── */
@@ -455,7 +455,7 @@ const ClientReviews = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Design Portfolio"
+        title="Meet Savani — Portfolio showcase"
         description="Read client reviews and testimonials for Meet Savani, a brand identity and UI/UX designer working with clients worldwide. 5-star rated by startups, agencies, and businesses for brand identity, UI/UX, pitch deck, and promotional design work."
         keywords={[
           "client reviews meet savani",

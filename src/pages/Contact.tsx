@@ -67,7 +67,7 @@ const Contact = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Design Portfolio"
+        title="Meet Savani — Portfolio showcase"
         description="Contact Meet Savani for brand identity design, UI/UX design, pitch deck design, and promotional design projects. Remote-first, working with startups and businesses worldwide."
         keywords={[
           "contact brand designer",

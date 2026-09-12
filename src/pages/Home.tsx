@@ -30,7 +30,7 @@ const Home: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Meet Savani — Design Portfolio</title>
+        <title>Meet Savani — Portfolio showcase</title>
         <meta name="description" content={SITE_CONFIG.description} />
         <link rel="canonical" href={`${SITE_CONFIG.url}/`} />
         <meta

@@ -93,7 +93,7 @@ const Services = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Graphic Designer"
+        title="Meet Savani — Portfolio showcase"
         description="Professional design and development services by Meet Savani for startups, SaaS, agencies, and businesses worldwide. Brand identity design, UI/UX design, pitch deck design, promotional design, front-end development, and design optimization."
         keywords={[
           "design services",

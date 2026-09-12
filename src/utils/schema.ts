@@ -1,6 +1,6 @@
 import { SITE_CONFIG, SERVICES_SEO, SERVICE_FAQS, SITE_FAQS } from '../constants/seo';
 import { projects } from '../constants/portfolio';
-import { getClientStats } from '../constants/clientsreviews';
+import { getClientStats } from '../constants/clientsReviews';
 import { BLOG_ARTICLES } from '../constants/blog';
 import type { FAQItem } from '../constants/seo';
 

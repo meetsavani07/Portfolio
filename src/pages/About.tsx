@@ -25,7 +25,7 @@ const About: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Design Portfolio"
+        title="Meet Savani — Portfolio showcase"
         description="Meet Savani is a freelance brand identity designer and UI/UX designer working with startups, SaaS companies, and brands worldwide. Learn about his design journey, skills, tools, and experience."
         keywords={[
           "about meet savani",

@@ -76,7 +76,7 @@ const Blog = () => {
     <>
       <Helmet>
         <title>
-          Blog — Insights on Design, Branding & Case Studies | Meet Savani
+          Meet Savani — Portfolio Showcase
         </title>
         <meta
           name="description"
