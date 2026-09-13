@@ -18,6 +18,7 @@ import {
   TRUST_SIGNALS,
   CATEGORY_SERVICE_MAP,
   getFeaturedArticle,
+  getAllTags,
   getCategoryCount,
   type BlogCategory,
   type BlogArticle,
@@ -27,7 +28,6 @@ import {
   FeaturedArticle,
   SearchBar,
   CTASection,
-  
 } from "../components/BlogComponents";
 import BlogBottomSheet from "../components/BlogBottomSheet";
 
@@ -36,13 +36,13 @@ const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<BlogCategory | "All">(
     "All",
   );
-   
   const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(
     null,
   );
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
 
   const featuredArticle = getFeaturedArticle();
+  const allTags = getAllTags();
 
   const openArticlePreview = (article: BlogArticle) => {
     setSelectedArticle(article);
@@ -76,11 +76,11 @@ const Blog = () => {
     <>
       <Helmet>
         <title>
-          Meet Savani — Portfolio Showcase
+          Blog — Insights on Design, Branding & Case Studies | Meet Savani
         </title>
         <meta
           name="description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and front-end development insights based on real-world client work by Meet Savani — not generic AI content."
+          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work by Meet Savani — not generic AI content."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/blog`} />
         <meta
@@ -89,7 +89,7 @@ const Blog = () => {
         />
         <meta
           property="og:description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and front-end development insights based on real-world client work."
+          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work."
         />
         <meta property="og:url" content={`${SITE_CONFIG.url}/blog`} />
         <meta property="og:image" content={OG_IMAGE} />
@@ -164,8 +164,8 @@ const Blog = () => {
               </h1>
               <p className="text-sm sm:text-base text-gray-400 font-merriweather leading-relaxed max-w-xl mb-8 text-center mx-auto">
                 Original insights, case studies, UI breakdowns, branding
-                systems, and front-end development frameworks based on
-                real-world client work — not generic AI content.
+                systems, and design audit frameworks based on real-world client
+                work — not generic AI content.
               </p>
 
               {/* Trust metrics */}
@@ -206,6 +206,15 @@ const Blog = () => {
                 >
                   <a
                     href="#articles"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById("articles")
+                        ?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                    }}
                     className="relative group h-11 sm:h-12 px-5 sm:px-7 shadow-inner shadow-white/30 bg-[#0f0f0f] rounded-full flex items-center gap-3 transition-all duration-300 font-semibold overflow-hidden"
                   >
                     <motion.div
@@ -471,6 +480,48 @@ const Blog = () => {
               </motion.div>
             </AnimatePresence>
           )}
+        </div>
+
+        {/* ── BROWSE BY TOPIC ── */}
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <h2 className="font-playfair text-xl sm:text-2xl font-bold text-white">
+              Browse by Topic
+            </h2>
+            <div className="flex-1 h-px bg-linear-to-r from-white/10 to-transparent" />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-wrap gap-2.5"
+          >
+            {allTags.map((tag, i) => (
+              <motion.button
+                key={tag}
+                onClick={() => setSearch(tag)}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.03 }}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer border ${
+                  search.toLowerCase() === tag.toLowerCase()
+                    ? "bg-linear-to-r from-gray-200 to-gray-400 text-[#0c0c0c] border-transparent"
+                    : "bg-[#0A0A0A] text-gray-400 hover:text-white border-white/10 hover:border-white/20"
+                }`}
+              >
+                {tag}
+              </motion.button>
+            ))}
+          </motion.div>
         </div>
         {/* ── CTA ── */}
         <CTASection
