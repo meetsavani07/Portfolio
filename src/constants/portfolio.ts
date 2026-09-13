@@ -13,6 +13,7 @@ import AceAutomation2 from "../assets/Gallery/Ace Automation/Ace-Automation-2.pn
 import AceAutomation3 from "../assets/Gallery/Ace Automation/Ace-Automation-3.png";
 import PitchDeckDesign from "../assets/Gallery/Vanshi Infotech/Vanshi Infotech Pitch Deck.jpeg";
 import Liceriaco from "../assets/Gallery/Promotional/Liceria&co.png";
+// import TableLight2 from "../assets/Gallery/TableLight/Table Light Signature Collection Lineup.png";
 import PatelTradersUGC1 from "../assets/Gallery/Patel traders/UGC1.png";
 import PatelTradersUGC2 from "../assets/Gallery/Patel traders/UGC2.png";
 import PatelTradersUGC3 from "../assets/Gallery/Patel traders/UGC3.png";
