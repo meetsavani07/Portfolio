@@ -202,16 +202,18 @@ const About: React.FC = () => {
                   Who I Am
                 </p>
                 <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
-                  I'm Meet Savani, a graphic and digital designer who builds
-                  clean, functional, conversion-focused design systems. My work
-                  is rooted in problem-solving — clarifying messages,
-                  strengthening brand perception, and driving users toward
-                  meaningful action.
+                  I’m Meet Savani, a graphic and digital designer focused on
+                  creating clear, functional design that helps businesses
+                  communicate better and connect with their audience. My
+                  approach starts with understanding the problem, simplifying
+                  the message, and building visual systems that are easy to use
+                  and consistent across platforms.
                 </p>
                 <p className="text-gray-500 text-sm leading-relaxed">
-                  Whether it's a brand identity, a UI/UX system, or a pitch
-                  deck, every project I take on is an opportunity to solve a
-                  real business problem through the power of design.
+                  I work across brand identity, UI/UX, and pitch decks, treating
+                  each project as a practical design problem. The goal is
+                  simple: create work that looks considered, communicates
+                  clearly, and supports what the business needs to achieve.
                 </p>
               </motion.div>
 
