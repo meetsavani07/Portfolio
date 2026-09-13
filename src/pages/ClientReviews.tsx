@@ -1,6 +1,13 @@
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, Quote, Calendar, ArrowRight, ChevronDown, Star as StarIcon } from 'lucide-react';
+import {
+  Star,
+  Quote,
+  Calendar,
+  ArrowRight,
+  ChevronDown,
+  Star as StarIcon,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/SEOHead';
 import { SEOContent } from '../components/SEOContent';
@@ -18,7 +25,11 @@ function formatDate(dateString: string): string {
 
 /* ── Count-up hook ── */
 
-function useCountUp(target: number, duration: number = 1200, start: boolean = true) {
+function useCountUp(
+  target: number,
+  duration: number = 1200,
+  start: boolean = true
+) {
   const [value, setValue] = useState(0);
   const rafRef = useRef<number | undefined>(undefined);
 
@@ -37,7 +48,9 @@ function useCountUp(target: number, duration: number = 1200, start: boolean = tr
     };
 
     rafRef.current = requestAnimationFrame(animate);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, [target, duration, start]);
 
   return value;
@@ -46,7 +59,8 @@ function useCountUp(target: number, duration: number = 1200, start: boolean = tr
 /* ── Avatar ── */
 
 const ReviewAvatar = ({ name, image }: { name: string; image?: string }) => {
-  const hue = (name.charCodeAt(0) * 47 + name.charCodeAt(name.length - 1) * 13) % 360;
+  const hue =
+    (name.charCodeAt(0) * 47 + name.charCodeAt(name.length - 1) * 13) % 360;
 
   if (image) {
     return (
@@ -62,7 +76,10 @@ const ReviewAvatar = ({ name, image }: { name: string; image?: string }) => {
   return (
     <div
       className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-playfair font-bold text-sm"
-      style={{ background: `hsl(${hue}, 25%, 22%)`, color: `hsl(${hue}, 15%, 85%)` }}
+      style={{
+        background: `hsl(${hue}, 25%, 22%)`,
+        color: `hsl(${hue}, 15%, 85%)`,
+      }}
       aria-label={`${name} avatar`}
     >
       {name.charAt(0).toUpperCase()}
@@ -80,7 +97,9 @@ const StarRow = ({ rating, size = 14 }: { rating: number; size?: number }) => (
         size={size}
         className={cn(
           'transition-colors duration-200',
-          i < rating ? 'fill-yellow-500 text-yellow-500' : 'fill-white/5 text-white/10'
+          i < rating
+            ? 'fill-yellow-500 text-yellow-500'
+            : 'fill-white/5 text-white/10'
         )}
       />
     ))}
@@ -99,7 +118,8 @@ const RatingSummary = () => {
   const ratingBreakdown = [5, 4, 3, 2, 1].map((star) => ({
     star,
     count: clients.filter((c) => c.rating === star).length,
-    pct: (clients.filter((c) => c.rating === star).length / clients.length) * 100,
+    pct:
+      (clients.filter((c) => c.rating === star).length / clients.length) * 100,
   }));
 
   return (
@@ -140,7 +160,11 @@ const RatingSummary = () => {
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${row.pct}%` }}
-                  transition={{ delay: 0.6, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    delay: 0.6,
+                    duration: 0.8,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="h-full rounded-full bg-linear-to-r from-yellow-600 to-yellow-500"
                 />
               </div>
@@ -157,19 +181,18 @@ const RatingSummary = () => {
         {/* Mini stats */}
         <div className="flex gap-6 md:flex-col md:gap-4 shrink-0">
           <div className="text-center">
-              <p className="text-2xl font-black text-[#E1E1E1] tabular-nums">
-                {Math.round(animatedTotal)}+
-              </p>
-              <p className="text-xs text-gray-500 font-inter">Total</p>
+            <p className="text-2xl font-black text-[#E1E1E1] tabular-nums">
+              {Math.round(animatedTotal)}+
+            </p>
+            <p className="text-xs text-gray-500 font-inter">Total</p>
           </div>
           <div className="text-center">
-              <p className="text-2xl font-black text-[#E1E1E1] tabular-nums">
-                {Math.round(animatedFiveStar)}
-              </p>
-              <p className="text-xs text-gray-500 font-inter">5-Star</p>
+            <p className="text-2xl font-black text-[#E1E1E1] tabular-nums">
+              {Math.round(animatedFiveStar)}
+            </p>
+            <p className="text-xs text-gray-500 font-inter">5-Star</p>
           </div>
         </div>
-
       </div>
     </motion.div>
   );
@@ -238,7 +261,11 @@ const FilterBar = ({
                 <motion.div
                   className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
                   animate={{ x: ['-100%', '100%'] }}
-                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    repeatDelay: 2,
+                  }}
                 />
               )}
               <span className="relative z-10">{opt.label}</span>
@@ -260,12 +287,19 @@ const FilterBar = ({
             aria-label="Sort reviews"
           >
             {sortOptions.map((opt) => (
-              <option key={opt.value} value={opt.value} className="bg-[#0A0A0A] text-gray-300">
+              <option
+                key={opt.value}
+                value={opt.value}
+                className="bg-[#0A0A0A] text-gray-300"
+              >
                 {opt.label}
               </option>
             ))}
           </select>
-          <ChevronDown size={14} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+          <ChevronDown
+            size={14}
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+          />
         </div>
       </div>
     </div>
@@ -274,14 +308,24 @@ const FilterBar = ({
 
 /* ── Review Card ── */
 
-const ReviewCard = ({ review, index }: { review: ClientReview; index: number }) => {
+const ReviewCard = ({
+  review,
+  index,
+}: {
+  review: ClientReview;
+  index: number;
+}) => {
   return (
     <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ delay: Math.min(index * 0.06, 0.5), duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        delay: Math.min(index * 0.06, 0.5),
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       whileHover={{ y: -6 }}
       className="group relative mb-4 sm:mb-5 md:mb-6 break-inside-avoid"
     >
@@ -427,7 +471,10 @@ const ClientReviews = () => {
           />
 
           {/* Reviews Grid */}
-          <motion.div layout className="columns-1 md:columns-2 lg:columns-3 gap-4 sm:gap-5 md:gap-6">
+          <motion.div
+            layout
+            className="columns-1 md:columns-2 lg:columns-3 gap-4 sm:gap-5 md:gap-6"
+          >
             <AnimatePresence mode="popLayout">
               {processedReviews.map((review, index) => (
                 <ReviewCard key={review.id} review={review} index={index} />
@@ -482,7 +529,12 @@ const ClientReviews = () => {
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
                     animate={{ x: ['-100%', '100%'] }}
-                    transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: 'easeInOut' }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 0.5,
+                      ease: 'easeInOut',
+                    }}
                   />
                   <span className="relative z-10 font-merriweather text-gray-300">
                     Start a Project
@@ -490,7 +542,11 @@ const ClientReviews = () => {
                   <motion.div
                     className="relative z-10"
                     animate={{ x: [0, 3, 0] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
                   >
                     <ArrowRight size={15} className="text-gray-300" />
                   </motion.div>
