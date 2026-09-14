@@ -1,34 +1,34 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Eye, ArrowRight, BadgeCheck, Lightbulb } from "lucide-react";
-import { projects } from "../constants/portfolio";
-import BottomSheet from "../components/BottomSheet";
-import { Link, useLocation } from "react-router-dom";
-import { SEOHead } from "../components/SEOHead";
-import { SEOContent } from "../components/SEOContent";
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Eye, ArrowRight, BadgeCheck, Lightbulb } from 'lucide-react';
+import { projects } from '../constants/portfolio';
+import BottomSheet from '../components/BottomSheet';
+import { Link, useLocation } from 'react-router-dom';
+import { SEOHead } from '../components/SEOHead';
+import { SEOContent } from '../components/SEOContent';
 import {
   buildBreadcrumbSchema,
   buildAllProjectsSchema,
   buildSiteFAQSchema,
-} from "../utils/schema";
+} from '../utils/schema';
 
 const categories = [
-  { id: "all", label: "All Projects" },
-  { id: "Branding", label: "Branding" },
-  { id: "UI/UX Design", label: "UI/UX Design" },
-  { id: "Promotional Design", label: "Promotional" },
-  { id: "Pitch Deck Design", label: "Pitch Deck" },
-  { id: "Concept Work", label: "Concept Work" },
+  { id: 'all', label: 'All Projects' },
+  { id: 'Branding', label: 'Branding' },
+  { id: 'UI/UX Design', label: 'UI/UX Design' },
+  { id: 'Promotional Design', label: 'Promotional' },
+  { id: 'Pitch Deck Design', label: 'Pitch Deck' },
+  { id: 'Concept Work', label: 'Concept Work' },
 ];
 
 const ProjectBadge = ({ category }: { category: string }) => {
-  const isConcept = category === "Concept Work";
+  const isConcept = category === 'Concept Work';
   return (
     <span
       className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full border ${
         isConcept
-          ? "border-yellow-500/30 bg-yellow-500/10 text-yellow-400"
-          : "border-green-500/30 bg-green-500/10 text-green-400"
+          ? 'border-yellow-500/30 bg-yellow-500/10 text-yellow-400'
+          : 'border-green-500/30 bg-green-500/10 text-green-400'
       }`}
     >
       {isConcept ? (
@@ -49,7 +49,7 @@ const ProjectBadge = ({ category }: { category: string }) => {
 const Portfolio = () => {
   const location = useLocation();
   const initialFilter =
-    (location.state as { category?: string } | null)?.category ?? "all";
+    (location.state as { category?: string } | null)?.category ?? 'all';
   const [filter, setFilter] = useState(initialFilter);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [selectedProject, setSelectedProject] = useState<any>(null);
@@ -61,8 +61,8 @@ const Portfolio = () => {
   }, [location.state]);
 
   const filteredProjects =
-    filter === "all"
-      ? projects.filter((p) => p.category !== "Concept Work")
+    filter === 'all'
+      ? projects.filter((p) => p.category !== 'Concept Work')
       : projects.filter((p) => p.category === filter);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -81,21 +81,21 @@ const Portfolio = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Portfolio showcase"
-        description="Boost your project’s impact with Meet Savani’s expert design services. See how professional UI/UX and creative web solutions bring your vision to life."
+        title="Portfolio | Meet Savani"
+        description="Design portfolio by Meet Savani: brand identity, UI/UX, pitch deck, and promotional design projects for clients worldwide."
         keywords={[
-          "design portfolio",
-          "brand identity portfolio",
-          "ui ux design portfolio",
-          "pitch deck portfolio",
-          "promotional design portfolio",
-          "freelance design case studies",
+          'design portfolio',
+          'brand identity portfolio',
+          'ui ux design portfolio',
+          'pitch deck portfolio',
+          'promotional design portfolio',
+          'freelance design case studies',
         ]}
         canonicalPath="/portfolio"
         jsonLd={[
           buildBreadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Portfolio", path: "/portfolio" },
+            { name: 'Home', path: '/' },
+            { name: 'Portfolio', path: '/portfolio' },
           ]),
           ...buildAllProjectsSchema(),
           buildSiteFAQSchema(),
@@ -104,11 +104,8 @@ const Portfolio = () => {
       <SEOContent as="section">
         <h1>Design Portfolio — Meet Savani</h1>
         <p>
-          A curated collection of design work by Meet Savani, including brand
-          identity design, UI/UX design, pitch deck design, and promotional
-          design projects for clients worldwide. Each project demonstrates a
-          commitment to visual clarity, brand consistency, and
-          conversion-focused design.
+          Design work by Meet Savani, including brand identity, UI/UX, pitch
+          deck, and promotional design projects for clients worldwide.
         </p>
       </SEOContent>
       <motion.section
@@ -130,15 +127,15 @@ const Portfolio = () => {
               My Work
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[3.2rem] font-playfair font-black mb-4">
-              Creative{" "}
+              Creative{' '}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Gallery
               </span>
             </h2>
             <p className="text-gray-500 text-sm sm:text-base font-merriweather max-w-2xl mx-auto leading-relaxed">
-              Curated collection of design work spanning branding, UI/UX, and
-              visual storytelling. Each project crafted with precision and
-              purpose.
+              Design work across branding, UI/UX, pitch decks, and
+              promotional graphics. Click any project to see the full case
+              study.
             </p>
           </motion.div>
 
@@ -161,14 +158,14 @@ const Portfolio = () => {
                   onClick={() => setFilter(cat.id)}
                   className={`relative px-4 py-2 rounded-full text-xs font-trade sm:tracking-wider transition-all duration-300 overflow-hidden ${
                     filter === cat.id
-                      ? "shadow-inner shadow-white/20 bg-[#0A0A0A] text-white"
-                      : "shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400"
+                      ? 'shadow-inner shadow-white/20 bg-[#0A0A0A] text-white'
+                      : 'shadow-inner shadow-white/10 bg-[#0F0F0F] text-gray-400'
                   }`}
                 >
                   {filter === cat.id && (
                     <motion.div
                       className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -skew-x-12"
-                      animate={{ x: ["-100%", "100%"] }}
+                      animate={{ x: ['-100%', '100%'] }}
                       transition={{
                         duration: 1.5,
                         repeat: Infinity,
@@ -189,7 +186,7 @@ const Portfolio = () => {
             animate={{ opacity: 1 }}
             className="text-center text-xs text-gray-600 font-mono mb-10"
           >
-            {projectCount} {projectCount === 1 ? "project" : "projects"} shown
+            {projectCount} {projectCount === 1 ? 'project' : 'projects'} shown
           </motion.p>
 
           {/* GALLERY GRID */}
@@ -253,7 +250,7 @@ const Portfolio = () => {
                 No projects in this category yet.
               </p>
               <p className="text-gray-700 text-xs">
-                Check back soon — new work is always in progress.
+                Check back soon, new work is always in progress.
               </p>
             </motion.div>
           )}
@@ -270,14 +267,13 @@ const Portfolio = () => {
                 Like what you see?
               </p>
               <h3 className="text-2xl sm:text-3xl font-playfair font-black text-[#E1E1E1] mb-4 leading-tight">
-                Let's create something{" "}
+                Let's create something{' '}
                 <span className="text-gray-400 font-transcity sm:tracking-wider">
                   Together
                 </span>
               </h3>
               <p className="text-gray-400 text-sm font-merriweather mb-8 max-w-md mx-auto leading-relaxed">
-                Every great brand starts with a conversation. Tell me about your
-                project and let's build something memorable.
+                Tell me about your project and let's see if we're a good fit.
               </p>
               <motion.div
                 whileHover={{ scale: 1.05 }}
@@ -290,7 +286,7 @@ const Portfolio = () => {
                 >
                   <motion.div
                     className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                    animate={{ x: ["-100%", "100%"] }}
+                    animate={{ x: ['-100%', '100%'] }}
                     transition={{
                       duration: 1.5,
                       repeat: Infinity,

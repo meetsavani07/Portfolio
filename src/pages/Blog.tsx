@@ -6,19 +6,15 @@ import {
   ArrowDown,
   ShieldCheck,
   Sparkles,
-  Eye,
-  Clock,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
   BLOG_AUTHOR,
-  TRUST_METRICS,
   TRUST_SIGNALS,
   CATEGORY_SERVICE_MAP,
   getFeaturedArticle,
-  getAllTags,
   getCategoryCount,
   type BlogCategory,
   type BlogArticle,
@@ -36,13 +32,13 @@ const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<BlogCategory | "All">(
     "All",
   );
+  
   const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(
     null,
   );
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
 
   const featuredArticle = getFeaturedArticle();
-  const allTags = getAllTags();
 
   const openArticlePreview = (article: BlogArticle) => {
     setSelectedArticle(article);
@@ -80,7 +76,7 @@ const Blog = () => {
         </title>
         <meta
           name="description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work by Meet Savani — not generic AI content."
+          content="Articles, case studies, UI breakdowns, branding systems, and design audits based on real client work by Meet Savani."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/blog`} />
         <meta
@@ -89,7 +85,7 @@ const Blog = () => {
         />
         <meta
           property="og:description"
-          content="Original articles, case studies, UI breakdowns, branding systems, and design audits based on real-world client work."
+          content="Articles, case studies, UI breakdowns, branding systems, and design audits based on real client work."
         />
         <meta property="og:url" content={`${SITE_CONFIG.url}/blog`} />
         <meta property="og:image" content={OG_IMAGE} />
@@ -101,7 +97,7 @@ const Blog = () => {
             "@type": "Blog",
             name: "Meet Savani — Blog",
             description:
-              "Insights on design, branding, and case studies from real client work.",
+              "Articles, case studies, UI breakdowns, branding systems, and design audits based on real client work.",
             url: `${SITE_CONFIG.url}/blog`,
             author: {
               "@type": "Person",
@@ -163,34 +159,10 @@ const Blog = () => {
                 <span className="text-[#E1E1E1]">Case Studies</span>
               </h1>
               <p className="text-sm sm:text-base text-gray-400 font-merriweather leading-relaxed max-w-xl mb-8 text-center mx-auto">
-                Original insights, case studies, UI breakdowns, branding
-                systems, and design audit frameworks based on real-world client
-                work — not generic AI content.
+                Articles, case studies, UI breakdowns, branding systems, and
+                design audit frameworks based on real client work, not generic
+                AI content.
               </p>
-
-              {/* Trust metrics */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="grid grid-cols-4 gap-3 sm:gap-6 mb-8 max-w-lg mx-auto"
-              >
-                {TRUST_METRICS.map((metric, i) => (
-                  <motion.div
-                    key={metric.label}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.6 + i * 0.1 }}
-                  >
-                    <p className="text-xl sm:text-2xl font-black text-white font-playfair">
-                      {metric.value}
-                    </p>
-                    <p className="text-[10px] sm:text-xs text-gray-500 font-mono uppercase tracking-widest mt-1">
-                      {metric.label}
-                    </p>
-                  </motion.div>
-                ))}
-              </motion.div>
 
               {/* CTAs */}
               <motion.div
@@ -461,18 +433,6 @@ const Blog = () => {
                         <p className="text-white text-sm font-semibold leading-tight translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                           {article.title}
                         </p>
-                        <p className="text-gray-400 text-xs flex items-center gap-3 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                          <span className="flex items-center gap-1">
-                            <Clock size={11} />
-                            {article.readingTime}m
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Eye size={11} />
-                            {article.views > 1000
-                              ? `${(article.views / 1000).toFixed(1)}k`
-                              : article.views}
-                          </span>
-                        </p>
                       </div>
                     </div>
                   </motion.div>
@@ -480,48 +440,6 @@ const Blog = () => {
               </motion.div>
             </AnimatePresence>
           )}
-        </div>
-
-        {/* ── BROWSE BY TOPIC ── */}
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-6"
-          >
-            <h2 className="font-playfair text-xl sm:text-2xl font-bold text-white">
-              Browse by Topic
-            </h2>
-            <div className="flex-1 h-px bg-linear-to-r from-white/10 to-transparent" />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap gap-2.5"
-          >
-            {allTags.map((tag, i) => (
-              <motion.button
-                key={tag}
-                onClick={() => setSearch(tag)}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * 0.03 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer border ${
-                  search.toLowerCase() === tag.toLowerCase()
-                    ? "bg-linear-to-r from-gray-200 to-gray-400 text-[#0c0c0c] border-transparent"
-                    : "bg-[#0A0A0A] text-gray-400 hover:text-white border-white/10 hover:border-white/20"
-                }`}
-              >
-                {tag}
-              </motion.button>
-            ))}
-          </motion.div>
         </div>
         {/* ── CTA ── */}
         <CTASection

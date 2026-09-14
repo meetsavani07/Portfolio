@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   profession:
     "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer | Promotional Designer",
   url: "https://meet-savani.netlify.app",
-  tagline: "Building brands that drive impact — for founders worldwide",
+  tagline: "Building brands that drive impact, for founders worldwide",
   description:
     "Meet Savani is a freelance brand identity designer, UI/UX designer, and pitch deck designer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. Specializing in logo design, brand systems, product design, pitch decks, and promotional design.",
   email: "savanimeet11@gmail.com",
@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     city: "Surat",
     state: "Gujarat",
     country: "India",
-    full: "Remote — available worldwide",
+    full: "Remote, available worldwide",
   },
   keywords: [
     "brand identity designer",
@@ -58,8 +58,8 @@ export const SERVICES_SEO: ServiceSEO[] = [
     seoTitle:
       "Brand Identity Design Services | Logo & Visual Identity for Startups Worldwide",
     metaDescription:
-      "Professional brand identity design for startups, agencies, and premium businesses worldwide. Logo design, brand guidelines, typography systems, color palettes, and complete visual identity.",
-    h1: "Brand Identity Design for Startups & Premium Brands Worldwide",
+      "Brand identity design for startups, agencies, and businesses worldwide. Logo design, brand guidelines, typography systems, color palettes, and complete visual identity.",
+    h1: "Brand Identity Design for Startups & Businesses Worldwide",
     keywords: [
       "brand identity design",
       "logo designer",
@@ -94,7 +94,7 @@ export const SERVICES_SEO: ServiceSEO[] = [
     seoTitle:
       "Pitch Deck Design Services | Investor & Startup Pitch Decks Worldwide",
     metaDescription:
-      "Professional pitch deck design for founders worldwide. Investor pitch decks, startup pitch decks, company profiles, and business presentations that secure funding and close deals.",
+      "Pitch deck design for founders worldwide. Investor pitch decks, startup pitch decks, company profiles, and business presentations that secure funding and close deals.",
     h1: "Pitch Deck Design for Founders & Investors",
     keywords: [
       "pitch deck designer",
@@ -126,7 +126,7 @@ export const SERVICES_SEO: ServiceSEO[] = [
     title: "Design Audit & Review",
     seoTitle: "Design Audit & Review Services | UI, UX & Brand Audit",
     metaDescription:
-      "Comprehensive design audit and review services. Website audit, UI audit, UX audit, brand audit, accessibility review, and actionable feedback reports to elevate your product.",
+      "Design audit and review services. Website audit, UI audit, UX audit, brand audit, accessibility review, and feedback reports with specific recommendations.",
     h1: "Design Audit & Review",
     keywords: [
       "design review",
@@ -144,7 +144,7 @@ export const SERVICES_SEO: ServiceSEO[] = [
     seoTitle:
       "Design Optimization Services | Website Redesign & UX Optimization",
     metaDescription:
-      "Design optimization for growing companies worldwide. Website redesign, UI improvement, brand refresh, visual enhancement, and UX optimization to boost conversions and engagement.",
+      "Design optimization for growing companies. Website redesign, UI improvement, brand refresh, and UX optimization to boost conversions and engagement.",
     h1: "Design Optimization & Redesign Services",
     keywords: [
       "website redesign",
@@ -167,29 +167,29 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What is included in brand identity design?",
       answer:
-        "Brand identity design includes logo design, brand guidelines, typography system, color palette, visual identity system, and brand assets such as business cards, letterheads, and social media templates.",
+        "Brand identity design includes logo design, brand guidelines, typography system, color palette, and brand assets like business cards, letterheads, and social media templates.",
     },
     {
       question: "How much does brand identity design cost?",
       answer:
-        "Brand identity design costs vary based on scope. A complete brand identity package including logo, color system, typography, and guidelines typically ranges from $500 to $2,500 depending on deliverables and brand complexity.",
+        "Brand identity design costs vary based on scope. A complete package including logo, color system, typography, and guidelines typically ranges from $500 to $2,500 depending on deliverables and complexity.",
     },
     {
       question: "How long does a brand identity project take?",
       answer:
-        "A complete brand identity design project typically takes 2 to 4 weeks, including discovery, concept exploration, revisions, and final brand guidelines delivery.",
+        "A complete brand identity design project takes 2 to 4 weeks, including discovery, concept exploration, revisions, and final guidelines delivery.",
     },
     {
       question: "Do you provide brand guidelines documentation?",
       answer:
-        "Yes. Every brand identity project includes a comprehensive brand guidelines document covering logo usage, color codes, typography rules, spacing, and application examples.",
+        "Yes. Every brand identity project includes a brand guidelines document covering logo usage, color codes, typography rules, spacing, and application examples.",
     },
   ],
   "ui-ux-design": [
     {
       question: "What does UI/UX design include?",
       answer:
-        "UI/UX design includes user research, wireframing, prototyping, visual interface design, landing page design, dashboard design, and mobile app design focused on usability, engagement, and conversion.",
+        "UI/UX design includes user research, wireframing, prototyping, visual interface design, landing page design, dashboard design, and mobile app design with a focus on usability and conversion.",
     },
     {
       question: "How much does UI/UX design cost?",
@@ -199,7 +199,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "Do you design mobile apps and dashboards?",
       answer:
-        "Yes. I design responsive websites, SaaS dashboards, and mobile app interfaces with a focus on clean visual hierarchy, intuitive navigation, and conversion-optimized layouts.",
+        "Yes. I design responsive websites, SaaS dashboards, and mobile app interfaces with a focus on visual hierarchy, clear navigation, and layouts that convert.",
     },
     {
       question: "What tools do you use for UI/UX design?",
@@ -211,7 +211,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What is a pitch deck and why is it important?",
       answer:
-        "A pitch deck is a visual presentation that communicates your business idea, market opportunity, traction, and ask to investors or clients. A well-designed pitch deck increases credibility and improves your chances of securing funding.",
+        "A pitch deck is a visual presentation that communicates your business idea, market opportunity, traction, and ask to investors or clients. A well-designed pitch deck increases credibility and improves your chances of getting funded.",
     },
     {
       question: "How much does pitch deck design cost?",
@@ -221,7 +221,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "Do you help with pitch deck content and storytelling?",
       answer:
-        "Yes. Beyond visual design, I help structure the narrative flow, refine key messages, and organize information for maximum clarity and persuasion.",
+        "Yes. Beyond visual design, I help structure the narrative flow, refine key messages, and organize information for clarity and persuasion.",
     },
     {
       question: "How many slides should a pitch deck have?",
@@ -233,7 +233,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What types of promotional design do you create?",
       answer:
-        "I create social media creatives, product promotion graphics, advertising creatives, campaign designs, marketing graphics, and print materials including flyers, posters, and brochures.",
+        "I create social media creatives, product promotion graphics, advertising creatives, campaign designs, marketing graphics, and print materials like flyers, posters, and brochures.",
     },
     {
       question: "How much do promotional designs cost?",
@@ -255,7 +255,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What does a design review include?",
       answer:
-        "A design review includes a comprehensive audit of visual hierarchy, consistency, usability, accessibility, and brand alignment, delivered as a prioritized report with actionable improvement recommendations.",
+        "A design review includes an audit of visual hierarchy, consistency, usability, accessibility, and brand alignment, delivered as a prioritized report with specific recommendations.",
     },
     {
       question: "How long does a design review take?",
@@ -270,7 +270,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "What format is the design review delivered in?",
       answer:
-        "The review is delivered as a structured PDF report with annotated screenshots, prioritized findings, and step-by-step recommendations for each issue identified.",
+        "The review is delivered as a PDF report with annotated screenshots, prioritized findings, and step-by-step recommendations for each issue found.",
     },
   ],
   "design-improvement": [
@@ -278,7 +278,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
       question:
         "What is the difference between redesign and design improvement?",
       answer:
-        "A redesign is a complete visual overhaul, while design improvement focuses on targeted enhancements to specific areas like UI clarity, UX flow, visual hierarchy, or brand consistency without starting from scratch.",
+        "A redesign is a complete visual overhaul, while design improvement focuses on targeted changes to specific areas like UI clarity, UX flow, visual hierarchy, or brand consistency without starting from scratch.",
     },
     {
       question: "How much does a website redesign cost?",
@@ -288,12 +288,12 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: "Can you improve an existing design without rebuilding it?",
       answer:
-        "Yes. I analyze your existing design, identify friction points, and apply targeted improvements to color, typography, layout, spacing, and interaction patterns to enhance usability and conversion.",
+        "Yes. I review your existing design, find friction points, and apply targeted improvements to color, typography, layout, spacing, and interaction patterns to improve usability and conversion.",
     },
     {
       question: "Will design improvement help my conversion rate?",
       answer:
-        "Yes. By improving visual hierarchy, call-to-action clarity, and user flow, design improvements typically lead to measurable increases in engagement and conversion rates.",
+        "Yes. By improving visual hierarchy, call-to-action clarity, and user flow, design improvements typically lead to measurable increases in engagement and conversion.",
     },
   ],
 };
@@ -302,17 +302,17 @@ export const SITE_FAQS: FAQItem[] = [
   {
     question: "Who is Meet Savani?",
     answer:
-      "Meet Savani is a freelance brand identity designer, UI/UX designer, and pitch deck designer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. He helps founders build cohesive visual identities and conversion-focused digital experiences.",
+      "Meet Savani is a freelance brand identity designer, UI/UX designer, and pitch deck designer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. He helps founders build consistent visual identities and digital experiences that convert.",
   },
   {
     question: "What services does Meet Savani offer?",
     answer:
-      "Meet Savani offers six core services: brand identity design, UI/UX design, pitch deck design, promotional design, design review and audit, and design optimization. Each service is tailored to the specific needs of the client.",
+      "Meet Savani offers six services: brand identity design, UI/UX design, pitch deck design, promotional design, design review and audit, and design optimization. Each service is tailored to the client's needs.",
   },
   {
     question: "Does Meet Savani work with international clients?",
     answer:
-      "Yes. Meet Savani works remotely with clients worldwide, across time zones, collaborating via video calls, Figma, and async communication tools to fit any client's workflow.",
+      "Yes. Meet Savani works remotely with clients worldwide across time zones, collaborating via video calls, Figma, and async communication tools to fit any workflow.",
   },
   {
     question: "How can I hire Meet Savani for a design project?",
@@ -322,31 +322,11 @@ export const SITE_FAQS: FAQItem[] = [
   {
     question: "What industries does Meet Savani work with?",
     answer:
-      "Meet Savani works with startups, SaaS companies, agencies, e-commerce brands, and premium businesses across a range of industries worldwide.",
+      "Meet Savani works with startups, SaaS companies, agencies, e-commerce brands, and established businesses across a range of industries worldwide.",
   },
   {
     question: "How much do design services cost?",
     answer:
-      "Design service costs vary based on project scope and deliverables. Brand identity design starts from $500, UI/UX design from $600, and pitch deck design from $400. Custom quotes are provided after understanding project requirements.",
-  },
-  {
-    question: "How long does a design project take?",
-    answer:
-      "Brand identity design takes 2 to 4 weeks, UI/UX design takes 2 to 6 weeks depending on scope, pitch deck design takes 1 to 2 weeks, and promotional design is typically delivered within 3 to 5 days. Timelines depend on client feedback speed and project complexity.",
-  },
-  {
-    question: "What is the design process?",
-    answer:
-      "The design process follows four steps: discovery and brief to understand the business, concept and direction to explore visual approaches, design and iteration to refine the chosen direction, and handoff and support to deliver source files and guidelines.",
-  },
-  {
-    question: "Do you provide source files and brand guidelines?",
-    answer:
-      "Yes. Every brand identity project includes source files in Figma or Adobe formats, exported assets in SVG and PNG, and a comprehensive brand guidelines document covering logo usage, color codes, typography rules, and spacing.",
-  },
-  {
-    question: "What is the difference between brand identity and logo design?",
-    answer:
-      "A logo is a single mark that identifies your business. A brand identity is the complete visual system including the logo, color palette, typography, spacing rules, and usage guidelines. A logo answers who you are; a brand identity answers how you look everywhere consistently.",
+      "Design service costs vary based on scope and deliverables. Brand identity design starts from $500, UI/UX design from $600, and pitch deck design from $400. Custom quotes are provided after understanding the project.",
   },
 ];
