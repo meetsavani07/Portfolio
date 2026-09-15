@@ -4,8 +4,8 @@ import {
   type PanInfo,
   useDragControls,
   useReducedMotion,
-} from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+} from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import {
   ArrowRight,
   X,
@@ -16,27 +16,27 @@ import {
   ChevronDown,
   ZoomIn,
   ArrowLeft,
-} from "lucide-react";
-import type { Project } from "../constants/portfolio";
-import defaultImage from "../assets/Gallery/none.png";
-import { Link } from "react-router-dom";
+} from 'lucide-react';
+import type { Project } from '../constants/portfolio';
+import defaultImage from '../assets/Gallery/none.png';
+import { Link } from 'react-router-dom';
 
 /* ─── easing ─── */
 const E_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 const sheetAnim = {
-  type: "tween" as const,
+  type: 'tween' as const,
   duration: 0.55,
   ease: [0.32, 0.72, 0, 1] as [number, number, number, number],
 };
 const closeAnim = {
-  type: "tween" as const,
+  type: 'tween' as const,
   duration: 0.45,
   ease: [0.4, 0, 1, 1] as [number, number, number, number],
 };
 
 /* ─── types ─── */
-type SectionId = "intro" | "problem" | "solution";
+type SectionId = 'intro' | 'problem' | 'solution';
 
 interface BottomSheetProps {
   isOpen: boolean;
@@ -53,10 +53,10 @@ const Lightbox: React.FC<{ src: string; onClose: () => void }> = ({
 }) => {
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === 'Escape') onClose();
     };
-    document.addEventListener("keydown", fn);
-    return () => document.removeEventListener("keydown", fn);
+    document.addEventListener('keydown', fn);
+    return () => document.removeEventListener('keydown', fn);
   }, [onClose]);
 
   return (
@@ -110,7 +110,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
   /* ── ui state ── */
   const [isDesktop, setIsDesktop] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
-  const [activeSection, setActiveSection] = useState<SectionId>("intro");
+  const [activeSection, setActiveSection] = useState<SectionId>('intro');
   const [scrolled, setScrolled] = useState(false);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
@@ -129,27 +129,27 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 1024);
     check();
-    window.addEventListener("resize", check);
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    window.addEventListener('resize', check);
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
     return () => {
-      window.removeEventListener("resize", check);
-      document.body.style.overflow = "unset";
+      window.removeEventListener('resize', check);
+      document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
 
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !lightboxSrc) handleClose();
+      if (e.key === 'Escape' && !lightboxSrc) handleClose();
     };
-    if (isOpen) document.addEventListener("keydown", fn);
-    return () => document.removeEventListener("keydown", fn);
+    if (isOpen) document.addEventListener('keydown', fn);
+    return () => document.removeEventListener('keydown', fn);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, lightboxSrc]);
 
   useEffect(() => {
     if (isOpen) {
       setActiveImage(0);
-      setActiveSection("intro");
+      setActiveSection('intro');
       setScrolled(false);
       setLightboxSrc(null);
       scrollRef.current?.scrollTo({ top: 0 });
@@ -167,7 +167,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDrag = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(true);
     setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.08);
@@ -175,7 +175,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
 
   const handleDragEnd = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(false);
     if (info.offset.y > 180 || info.velocity.y > 900) handleClose();
@@ -199,37 +199,37 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     extra?: string;
   }[] = [
     {
-      id: "intro",
-      label: "Introduction",
-      eyebrow: "01 — Introduction",
+      id: 'intro',
+      label: 'Introduction',
+      eyebrow: '01, Introduction',
       content: project.introduction,
       extra: project.introduction2,
     },
     {
-      id: "problem",
-      label: "Challenge",
-      eyebrow: "02 — Challenge",
+      id: 'problem',
+      label: 'Challenge',
+      eyebrow: '02, Challenge',
       content: project.problem,
       extra: project.problem2,
     },
     {
-      id: "solution",
-      label: "Solution",
-      eyebrow: "03 — Solution",
+      id: 'solution',
+      label: 'Solution',
+      eyebrow: '03, Solution',
       content: project.solution,
       extra: project.solution2,
     },
   ];
 
   const metaItems = [
-    { icon: Layers, label: "Service", value: project.service },
+    { icon: Layers, label: 'Service', value: project.service },
     {
       icon: Wrench,
-      label: "Tools",
-      value: project.technologies?.slice(0, 2).join(" · "),
+      label: 'Tools',
+      value: project.technologies?.slice(0, 2).join(' · '),
     },
-    { icon: User, label: "Client", value: project.client },
-    { icon: Calendar, label: "Date", value: project.datetime },
+    { icon: User, label: 'Client', value: project.client },
+    { icon: Calendar, label: 'Date', value: project.datetime },
   ];
 
   /* ── animation helpers ── */
@@ -253,7 +253,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
             transition={{ duration: 0.4 }}
             style={{
               background:
-                "radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.88) 70%)",
+                'radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.88) 70%)',
             }}
             onClick={handleClose}
           />
@@ -261,24 +261,24 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
           <div className="fixed inset-0 z-520 flex items-end lg:items-center justify-center px-0 lg:px-6">
             <motion.div
               key="sheet"
-              drag={isDesktop ? false : "y"}
+              drag={isDesktop ? false : 'y'}
               dragControls={dragControls}
               dragListener={false}
               dragConstraints={{ top: 0 }}
               dragElastic={{ top: 0.05, bottom: 0.3 }}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: "100%", opacity: 0 }}
+              initial={{ y: '100%', opacity: 0 }}
               animate={{
-                y: isDragging ? Math.max(0, dragY) : isClosing ? "100%" : 0,
+                y: isDragging ? Math.max(0, dragY) : isClosing ? '100%' : 0,
                 opacity: 1,
               }}
-              exit={{ y: "100%", opacity: 0, transition: closeAnim }}
+              exit={{ y: '100%', opacity: 0, transition: closeAnim }}
               transition={isClosing ? closeAnim : sheetAnim}
               className={`w-full bg-[#080808] border border-white/9 overflow-hidden ${
                 isDesktop
-                  ? "max-w-6xl rounded-3xl max-h-[92vh] shadow-[0_0_120px_rgba(0,0,0,0.9)]"
-                  : "rounded-t-[28px] max-h-[96vh] shadow-[0_-32px_80px_rgba(0,0,0,0.7)]"
+                  ? 'max-w-6xl rounded-3xl max-h-[92vh] shadow-[0_0_120px_rgba(0,0,0,0.9)]'
+                  : 'rounded-t-[28px] max-h-[96vh] shadow-[0_-32px_80px_rgba(0,0,0,0.7)]'
               }`}
             >
               {/* ═══════════════════════════════════════
@@ -295,7 +295,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     aria-hidden="true"
                   />
                   <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-gray-500">
-                    {project.category ?? "Project"}
+                    {project.category ?? 'Project'}
                   </span>
                 </div>
 
@@ -313,7 +313,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                   aria-label="Close case study"
                   whileHover={{
                     scale: 1.1,
-                    backgroundColor: "rgba(255,255,255,0.1)",
+                    backgroundColor: 'rgba(255,255,255,0.1)',
                   }}
                   whileTap={{ scale: 0.92 }}
                   className="w-8 h-8 rounded-full border border-white/10 bg-white/4 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
@@ -330,27 +330,27 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                 onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
-                    ? "max-h-[calc(92vh-52px)]"
-                    : "max-h-[calc(96vh-52px)]"
+                    ? 'max-h-[calc(92vh-52px)]'
+                    : 'max-h-[calc(96vh-52px)]'
                 }`}
               >
                 {/* ── CINEMATIC HERO ── */}
                 <div
                   ref={heroRef}
                   className="relative overflow-hidden"
-                  style={{ height: isDesktop ? "26rem" : "16rem" }}
+                  style={{ height: isDesktop ? '26rem' : '16rem' }}
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.img
                       key={activeImage}
                       src={galleryImages[activeImage] || defaultImage}
-                      alt={`${project.title} — hero`}
+                      alt={`${project.title}, hero`}
                       initial={{ opacity: 0, scale: prefersRM ? 1 : 1.04 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.45, ease: E_OUT }}
                       className="absolute inset-0 w-full h-full object-cover object-center"
-                      style={{ filter: "brightness(0.42)" }}
+                      style={{ filter: 'brightness(0.42)' }}
                     />
                   </AnimatePresence>
 
@@ -426,7 +426,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           {value}
                         </p>
                       </div>
-                    ) : null,
+                    ) : null
                   )}
                 </motion.div>
 
@@ -447,8 +447,8 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40
                           ${
                             activeSection === s.id
-                              ? "bg-white text-[#080808] shadow-sm"
-                              : "text-gray-500 hover:text-gray-300"
+                              ? 'bg-white text-[#080808] shadow-sm'
+                              : 'text-gray-500 hover:text-gray-300'
                           }
                         `}
                       >
@@ -485,7 +485,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                             </div>
 
                             <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.9] lg:leading-[1.85] mb-4">
-                              {s.content ?? "—"}
+                              {s.content ?? '-'}
                             </p>
                             {s.extra && (
                               <p className="text-gray-500 font-merriweather text-[13px] lg:text-sm leading-[1.9] lg:leading-[1.85]">
@@ -507,7 +507,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                               >
                                 <img
                                   src={img}
-                                  alt={`${project.title} — ${s.label}`}
+                                  alt={`${project.title}, ${s.label}`}
                                   loading="lazy"
                                   className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
@@ -524,7 +524,7 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                           })()}
                         </div>
                       </motion.div>
-                    ) : null,
+                    ) : null
                   )}
                 </AnimatePresence>
 
@@ -548,79 +548,86 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                       </span>
                     </div>
 
-                    {/* Thumbnail row */}
-                    <div className="flex gap-2 overflow-x-auto pb-2 mb-4">
-                      {galleryImages.map((img, i) => (
-                        <motion.button
-                          key={i}
-                          onClick={() => setActiveImage(i)}
-                          whileHover={prefersRM ? {} : { scale: 1.04 }}
-                          whileTap={prefersRM ? {} : { scale: 0.96 }}
-                          aria-label={`View image ${i + 1} of ${galleryImages.length}`}
-                          className={`
-                            shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200
-                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40
-                            ${
-                              activeImage === i
-                                ? "border-white/60 opacity-100 shadow-[0_0_10px_rgba(255,255,255,0.1)]"
-                                : "border-transparent opacity-40 hover:opacity-70"
-                            }
-                          `}
-                        >
-                          <img
-                            src={img}
-                            alt={`Thumbnail ${i + 1}`}
-                            loading="lazy"
-                            className="w-16 h-12 sm:w-20 sm:h-14 object-cover"
-                          />
-                        </motion.button>
-                      ))}
-                    </div>
+                    {/* Desktop: vertical thumbnail strip + main image side by side.
+                        Mobile: horizontal thumbnails above, main image below. */}
+                    <div className="flex flex-col lg:flex-row gap-3 lg:gap-4">
+                      {/* Thumbnails */}
+                      <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto pb-2 lg:pb-0 lg:w-22 shrink-0 lg:max-h-140">
+                        {galleryImages.map((img, i) => (
+                          <motion.button
+                            key={i}
+                            onClick={() => setActiveImage(i)}
+                            whileHover={prefersRM ? {} : { scale: 1.04 }}
+                            whileTap={prefersRM ? {} : { scale: 0.96 }}
+                            aria-label={`View image ${i + 1} of ${
+                              galleryImages.length
+                            }`}
+                            className={`
+                              shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200
+                              lg:w-full
+                              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40
+                              ${
+                                activeImage === i
+                                  ? 'border-white/60 opacity-100 shadow-[0_0_10px_rgba(255,255,255,0.1)]'
+                                  : 'border-transparent opacity-40 hover:opacity-70'
+                              }
+                            `}
+                          >
+                            <img
+                              src={img}
+                              alt={`Thumbnail ${i + 1}`}
+                              loading="lazy"
+                              className="w-16 h-12 sm:w-20 sm:h-14 lg:w-full lg:h-16 object-cover"
+                            />
+                          </motion.button>
+                        ))}
+                      </div>
 
-                    {/* Main viewer */}
-                    <div className="rounded-2xl overflow-hidden border border-white/8 relative group cursor-zoom-in">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.img
-                          key={`gallery-main-${activeImage}`}
-                          src={galleryImages[activeImage]}
-                          alt={`${project.title} — image ${activeImage + 1}`}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.28 }}
-                          className="w-full object-contain"
-                          onClick={() =>
-                            setLightboxSrc(galleryImages[activeImage])
-                          }
-                        />
-                      </AnimatePresence>
-                      {/* Prev / Next image arrows */}
-                      {hasMultipleImages && (
-                        <>
-                          <button
+                      {/* Main viewer */}
+                      <div className="flex-1 rounded-2xl overflow-hidden border border-white/8 relative group cursor-zoom-in">
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.img
+                            key={`gallery-main-${activeImage}`}
+                            src={galleryImages[activeImage]}
+                            alt={`${project.title}, image ${activeImage + 1}`}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.28 }}
+                            className="w-full object-contain"
                             onClick={() =>
-                              setActiveImage((i) => Math.max(0, i - 1))
+                              setLightboxSrc(galleryImages[activeImage])
                             }
-                            aria-label="Previous image"
-                            disabled={activeImage === 0}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                          >
-                            <ArrowLeft size={13} className="text-white" />
-                          </button>
-                          <button
-                            onClick={() =>
-                              setActiveImage((i) =>
-                                Math.min(galleryImages.length - 1, i + 1),
-                              )
-                            }
-                            aria-label="Next image"
-                            disabled={activeImage === galleryImages.length - 1}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                          >
-                            <ArrowRight size={13} className="text-white" />
-                          </button>
-                        </>
-                      )}
+                          />
+                        </AnimatePresence>
+                        {/* Prev / Next image arrows */}
+                        {hasMultipleImages && (
+                          <>
+                            <button
+                              onClick={() =>
+                                setActiveImage((i) => Math.max(0, i - 1))
+                              }
+                              aria-label="Previous image"
+                              disabled={activeImage === 0}
+                              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                            >
+                              <ArrowLeft size={13} className="text-white" />
+                            </button>
+                            <button
+                              onClick={() =>
+                                setActiveImage((i) =>
+                                  Math.min(galleryImages.length - 1, i + 1)
+                                )
+                              }
+                              aria-label="Next image"
+                              disabled={activeImage === galleryImages.length - 1}
+                              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                            >
+                              <ArrowRight size={13} className="text-white" />
+                            </button>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -636,13 +643,13 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                     </p>
                     {/* gate 38a — no italic heading */}
                     <p className="text-white text-sm sm:text-base font-playfair font-semibold leading-snug mb-1">
-                      Let's build your next project{" "}
+                      Let's build your next project{' '}
                       <span className="text-gray-400 font-normal">
                         together
                       </span>
                     </p>
                     <p className="text-gray-600 text-[12px] font-mono">
-                      Share your vision — I'll come back with a clear plan.
+                      Tell me what you need and I'll come back with a plan.
                     </p>
                   </div>
 
