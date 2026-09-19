@@ -24,7 +24,6 @@ import TableLight3 from "../assets/Gallery/TableLight/Table Light Bedroom Mood.p
 import TableLight4 from "../assets/Gallery/TableLight/Table Light Living Room Lifestyle.png";
 import TableLight5 from "../assets/Gallery/TableLight/Table Light Luxury Dining Campaign.png";
 
-
 // Concept Work
 import work1 from "../assets/Gallery/Concept Work/UIUX/Clothcart.jpg";
 import work2 from "../assets/Gallery/Concept Work/Promotional/Product poster design.jpg";
@@ -66,10 +65,14 @@ export const projects: Project[] = [
     image: TableLight3,
     gallery: [TableLight3, TableLight4, TableLight5],
     technologies: ["ChatGPT", "Canva"],
-    description: "Table Light is a scented candle brand that wants to create memorable moments for the customer through beautifully crafted fragrances and atmospheres. The project introduces Signature Collection candles through lifestyle imagery portraying them in different rooms in people’s homes.",
-    introduction: "The purpose of the project was to develop a visual concept that would communicate not only the tangible aspect of the product but highlight how Table Light could be incorporated in a buyer's lifestyle. Every image was meticulously composed using warm natural lighting, neutral settings, stylish yet understated interiors and subtle lifestyle accents to create a signature look that would present the product in multiple contexts.",
-    problem: "The task was to visually interpret a particular mood and the feeling of using a specific product — a scented candle. The campaign had to make the product desirable in different environments (dining room, bedroom, living room) and use the same visual language in various ways.",
-    solution: "The solution was to create a lifestyle-driven visual campaign that places Table Light naturally within carefully styled interiors. Warm sunlight, earthy materials, soft textiles, natural décor, and minimal compositions were used to reinforce the brand’s calming character, while consistent typography, product placement, and color tones connected every visual into one cohesive campaign.",
+    description:
+      "Table Light is a scented candle brand that wants to create memorable moments for the customer through beautifully crafted fragrances and atmospheres. The project introduces Signature Collection candles through lifestyle imagery portraying them in different rooms in people’s homes.",
+    introduction:
+      "The purpose of the project was to develop a visual concept that would communicate not only the tangible aspect of the product but highlight how Table Light could be incorporated in a buyer's lifestyle. Every image was meticulously composed using warm natural lighting, neutral settings, stylish yet understated interiors and subtle lifestyle accents to create a signature look that would present the product in multiple contexts.",
+    problem:
+      "The task was to visually interpret a particular mood and the feeling of using a specific product — a scented candle. The campaign had to make the product desirable in different environments (dining room, bedroom, living room) and use the same visual language in various ways.",
+    solution:
+      "The solution was to create a lifestyle-driven visual campaign that places Table Light naturally within carefully styled interiors. Warm sunlight, earthy materials, soft textiles, natural décor, and minimal compositions were used to reinforce the brand’s calming character, while consistent typography, product placement, and color tones connected every visual into one cohesive campaign.",
   },
   {
     id: "Mahadev Saw Mill",
@@ -99,7 +102,8 @@ export const projects: Project[] = [
     introduction:
       "The Table Light is a collection of candles with different scents. For this project, I had to develop a concept that would bring all scents together and at the same time give each candle its individuality.",
 
-    introduction2: "I came up with the idea to use warm neutral colors, elegant typography, line drawing, and styling to create a harmonious whole that would appeal to all scents.",
+    introduction2:
+      "I came up with the idea to use warm neutral colors, elegant typography, line drawing, and styling to create a harmonious whole that would appeal to all scents.",
   },
   {
     id: "Patel Traders",
