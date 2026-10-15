@@ -9,7 +9,6 @@ import {
   Target,
   CheckCircle2,
   Circle,
-  Briefcase,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "../constants/portfolio";
@@ -50,14 +49,14 @@ const Home: React.FC = () => {
         id="home"
         className="min-h-screen flex items-center relative overflow-hidden bg-[#090A09]"
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-20 sm:py-24 lg:py-28 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* ── LEFT CONTENT ── */}
             <motion.div
               initial={{ x: -50, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="space-y-6 sm:space-y-8"
+              className="space-y-4 sm:space-y-5"
             >
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -281,24 +280,6 @@ const Home: React.FC = () => {
                     </div>
                   ))}
                 </div>
-              </motion.div>
-
-              {/* Bottom stat bar */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.1 }}
-                className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2">
-                  <Briefcase size={16} className="text-gray-500" />
-                  <span className="text-xs sm:text-sm text-white font-medium">
-                    1–3 Yrs Freelance
-                  </span>
-                </div>
-                <span className="text-xs sm:text-sm text-gray-400">
-                  6 Services Offered
-                </span>
               </motion.div>
             </motion.div>
           </div>
