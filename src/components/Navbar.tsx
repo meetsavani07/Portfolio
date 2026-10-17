@@ -19,6 +19,7 @@ import {
   useMotionTemplate,
 } from "framer-motion";
 import logo from "../assets/myImage/Logo A.png";
+import ContraHireButton from "./ContraHireButton";
 
 const Navbar = () => {
   const location = useLocation();
@@ -205,6 +206,7 @@ const Navbar = () => {
             transition={{ delay: 0.55, duration: 0.5 }}
             className="flex items-center gap-1.5 shrink-0 pl-1"
           >
+            <ContraHireButton />
             {socials.map((social) => {
               const Icon = social.icon;
               const commonProps = {
@@ -294,6 +296,7 @@ const Navbar = () => {
             transition={{ delay: 0.55, duration: 0.5 }}
             className="flex items-center gap-1.5 shrink-0 pl-1"
           >
+            <ContraHireButton />
             {socials.map((social) => {
               const Icon = social.icon;
               const commonProps = {
