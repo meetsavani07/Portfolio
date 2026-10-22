@@ -16,8 +16,8 @@ import image1 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import image2 from "../assets/Gallery/Ace Automation/Ace Automation Mockup.png";
 import image3 from "../assets/myImage/Pitck Deck.png";
 
-import { SEOHead } from "../components/SEOHead";
-import { SEOContent } from "../components/SEOContent";
+import { SEOHead } from "../seo/SEOHead";
+import { SEOContent } from "../seo/SEOContent";
 import { SERVICES_SEO, SERVICE_FAQS } from "../constants/seo";
 import {
   buildBreadcrumbSchema,

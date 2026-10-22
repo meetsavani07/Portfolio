@@ -9,8 +9,8 @@ import {
   User,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SEOHead } from "../components/SEOHead";
-import { SEOContent } from "../components/SEOContent";
+import { SEOHead } from "../seo/SEOHead";
+import { SEOContent } from "../seo/SEOContent";
 import { SITE_CONFIG } from "../constants/seo";
 import { buildContactSchema, buildBreadcrumbSchema } from "../utils/schema";
 

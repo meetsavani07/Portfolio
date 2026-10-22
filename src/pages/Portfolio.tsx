@@ -4,8 +4,8 @@ import { Eye, ArrowRight, BadgeCheck, Lightbulb } from 'lucide-react';
 import { projects } from '../constants/portfolio';
 import BottomSheet from '../components/BottomSheet';
 import { Link, useLocation } from 'react-router-dom';
-import { SEOHead } from '../components/SEOHead';
-import { SEOContent } from '../components/SEOContent';
+import { SEOHead } from '../seo/SEOHead';
+import { SEOContent } from '../seo/SEOContent';
 import {
   buildBreadcrumbSchema,
   buildAllProjectsSchema,

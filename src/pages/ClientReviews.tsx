@@ -9,8 +9,8 @@ import {
   Star as StarIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEOHead } from '../components/SEOHead';
-import { SEOContent } from '../components/SEOContent';
+import { SEOHead } from '../seo/SEOHead';
+import { SEOContent } from '../seo/SEOContent';
 import { buildReviewSchema, buildBreadcrumbSchema } from '../utils/schema';
 import { clients, getClientStats } from '../constants/clientsReviews';
 import type { ClientReview } from '../constants/clientsReviews';

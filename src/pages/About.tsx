@@ -11,8 +11,8 @@ import {
   Globe2,
   Briefcase,
 } from "lucide-react";
-import { SEOHead } from "../components/SEOHead";
-import { SEOContent } from "../components/SEOContent";
+import { SEOHead } from "../seo/SEOHead";
+import { SEOContent } from "../seo/SEOContent";
 import { buildAboutSchema, buildBreadcrumbSchema } from "../utils/schema";
 
 const fadeUp = (delay = 0) => ({
