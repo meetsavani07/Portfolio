@@ -11,7 +11,6 @@ import {
 import { Link } from "react-router-dom";
 import { SEOHead } from "../seo/SEOHead";
 import { SEOContent } from "../seo/SEOContent";
-import CalEmbed from "../components/CalEmbed";
 import { SITE_CONFIG } from "../constants/seo";
 import { buildContactSchema, buildBreadcrumbSchema } from "../utils/schema";
 
@@ -150,8 +149,6 @@ const Contact = () => {
             </p>
           </motion.div>
         )}
-
-        <CalEmbed />
 
         <div className="grid lg:grid-cols-2 gap-12">
           <motion.div
