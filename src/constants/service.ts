@@ -15,7 +15,7 @@ import {
   Presentation,
   PenTool,
   FileText,
-  Layout,
+  LayoutGrid as Layout,
   Palette,
   Framer,
   Figma,
@@ -81,7 +81,7 @@ export const statsGrid = [
     num: `${projectCount}+`,
     label: "Projects Shipped",
   },
-  { num: "5.0", label: "Rating" },
+  { num: "4.7", label: "Rating" },
   { num: "24h", label: "Response" },
   { num: "3×", label: "Revisions" },
 ];
