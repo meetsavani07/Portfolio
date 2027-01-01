@@ -1,15 +1,15 @@
 export const SITE_CONFIG = {
   name: "Meet Savani",
   profession:
-    "Brand Identity Designer | UI/UX Designer | Pitch Deck Designer | Promotional Designer",
+    "Brand & UI/UX Designer | React / Next.js Front-End Developer | Pitch Deck Designer",
   url: "https://meet-savani.netlify.app",
   tagline: "Building brands that drive impact, for founders worldwide",
   description:
-    "Meet Savani is a freelance brand identity designer, UI/UX designer, and pitch deck designer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. Specializing in logo design, brand systems, product design, pitch decks, and promotional design.",
+    "Meet Savani is a brand identity and UI/UX designer and React / Next.js front-end developer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. Specializing in brand systems, product design, pitch decks, and front-end development.",
   email: "savanimeet11@gmail.com",
   phone: "+919824357565",
-  whatsapp: "https://wa.me/9824357565",
-  linkedin: "https://www.linkedin.com/in/meet-savani-30088931b/",
+  whatsapp: "https://wa.me/919824357565",
+  linkedin: "https://www.linkedin.com/in/meet-savani-design/",
   location: {
     // Kept for internal reference only — intentionally not surfaced in
     // page copy, meta tags, or schema. Remote-first, global positioning.
@@ -37,6 +37,9 @@ export const SITE_CONFIG = {
     "design optimization",
     "meet savani designer",
     "remote design consultant",
+    "react developer",
+    "next.js developer",
+    "front-end developer",
   ],
 };
 
@@ -302,7 +305,7 @@ export const SITE_FAQS: FAQItem[] = [
   {
     question: "Who is Meet Savani?",
     answer:
-      "Meet Savani is a freelance brand identity designer, UI/UX designer, and pitch deck designer working with startups, SaaS companies, agencies, and e-commerce brands worldwide. He helps founders build consistent visual identities and digital experiences that convert.",
+      "Meet Savani is a brand identity and UI/UX designer and React / Next.js front-end developer working with startups, SaaS companies, agencies, and e-commerce brands worldwide.",
   },
   {
     question: "What services does Meet Savani offer?",
