@@ -1,81 +1,116 @@
-# 🚀 Project Title & Tagline
-**Portfolio Website**: A React-based personal portfolio website for showcasing projects, skills, and experiences. 📚
+# Meet Savani — Portfolio
 
-## 📖 Description
-The Portfolio Website is a modern, responsive, and interactive web application built using React, Tailwind CSS, and Vite. The website is designed to provide a platform for developers, designers, and other professionals to showcase their work, share their experiences, and demonstrate their skills. With a clean and minimalistic design, the website is easy to navigate and provides a great user experience.
+Personal portfolio website of **Meet Savani**, Brand & UI/UX Designer
+and React / Next.js front-end developer.
 
-The website features a range of projects, including web applications, mobile apps, and design prototypes. Each project is showcased with a brief description, screenshots, and a link to the live demo or GitHub repository. The website also includes a section for skills, where visitors can view the developer's technical skills, programming languages, and tools.
+**Live site:** https://meet-savani.netlify.app/
 
-In addition to showcasing projects and skills, the website also includes a section for experiences, where visitors can view the developer's work experience, education, and certifications. The website is fully responsive and works well on desktop, tablet, and mobile devices.
+Design with intention. Build with purpose.
 
-## 📖 More Details
-The website uses a range of technologies, including React for building the user interface, Tailwind CSS for styling, and Vite for building and deploying the application. The website is also optimized for search engines, with meta tags, titles, and descriptions that help improve visibility and ranking.
+## About
 
-The website's codebase is well-organized and follows best practices, with a clear and consistent naming convention, modular code structure, and thorough documentation. The website is also tested regularly to ensure that it works as expected and is free from bugs and errors.
+I design brand identities and digital products, then build them for the
+web. This site showcases selected work, services, client reviews and
+writing, and lets clients book a free discovery call.
 
-## 📖 Goals and Objectives
-The primary goal of the Portfolio Website is to provide a platform for developers, designers, and other professionals to showcase their work, share their experiences, and demonstrate their skills. The website aims to achieve the following objectives:
+Featured work includes **CoffeA** (brand identity) and
+**Ace Automation** (website / AI automation).
 
-* Provide a clean and minimalistic design that is easy to navigate and provides a great user experience
-* Showcase a range of projects, including web applications, mobile apps, and design prototypes
-* Include a section for skills, where visitors can view the developer's technical skills, programming languages, and tools
-* Include a section for experiences, where visitors can view the developer's work experience, education, and certifications
-* Optimize the website for search engines, with meta tags, titles, and descriptions that help improve visibility and ranking
+## Pages
 
-## ✨ Features
-The following are some of the key features of the Portfolio Website:
-1. **Responsive Design**: The website is fully responsive and works well on desktop, tablet, and mobile devices.
-2. **Project Showcase**: The website features a range of projects, including web applications, mobile apps, and design prototypes.
-3. **Skills Section**: The website includes a section for skills, where visitors can view the developer's technical skills, programming languages, and tools.
-4. **Experiences Section**: The website includes a section for experiences, where visitors can view the developer's work experience, education, and certifications.
-5. **Search Engine Optimization**: The website is optimized for search engines, with meta tags, titles, and descriptions that help improve visibility and ranking.
-6. **Clean and Minimalistic Design**: The website has a clean and minimalistic design that is easy to navigate and provides a great user experience.
-7. **React-based**: The website is built using React, which provides a fast and efficient way to build user interfaces.
-8. **Tailwind CSS**: The website uses Tailwind CSS for styling, which provides a range of pre-built classes and components that make it easy to style the website.
+- **Home** — introduction, featured work carousel, services overview,
+  client reviews
+- **About** — background, skills and tools
+- **Services** — brand identity, UI/UX design, pitch decks and
+  front-end development
+- **Portfolio** — project gallery with case studies
+- **Blog** — articles on branding, UI/UX and design process
+- **Client Reviews** — 4.7-star average rating from 12 clients
+- **Contact** — contact form and free discovery-call booking
 
-## 🧰 Tech Stack Table
+## Tech Stack
+
 | Category | Technology |
 | --- | --- |
-| Frontend | React, Tailwind CSS |
-| Backend | None |
-| Tools | Vite, ESLint, TypeScript |
+| Framework | React 19 |
+| Language | TypeScript |
+| Build tool | Vite 7 |
+| Styling | Tailwind CSS 4, styled-components |
+| Routing | React Router 7 |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| SEO | React Helmet Async, JSON-LD schema, sitemap, llms.txt |
+| Booking | Cal.com embed |
+| Hosting | Netlify |
 
-## 📁 Project Structure
-The project is organized into the following folders:
-* `src`: This folder contains the source code for the website, including React components, CSS styles, and images.
-* `public`: This folder contains static assets, such as images and fonts, that are used by the website.
-* `assets`: This folder contains images and other assets that are used by the website.
-* `components`: This folder contains reusable React components that are used throughout the website.
-* `utils`: This folder contains utility functions that are used by the website.
+## Project Structure
 
-## ⚙️ How to Run
-To run the website, follow these steps:
-1. Clone the repository using Git: `git clone https://github.com/username/portfolio-website.git`
-2. Install the dependencies using npm: `npm install`
-3. Start the development server using Vite: `npm run dev`
-4. Open the website in a web browser: `http://localhost:3000`
-5. To build the website for production, use the following command: `npm run build`
-6. To deploy the website, use the following command: `npm run deploy`
+```
+portfolio/
+├── public/            Static files: icon, robots.txt, sitemap.xml,
+│                      site.webmanifest, llms.txt
+├── src/
+│   ├── assets/        Images and media
+│   ├── components/    Reusable UI components (Navbar, HeroCarousel, …)
+│   ├── constants/     Site data: services, portfolio, blog, reviews, SEO
+│   ├── hooks/         Custom React hooks
+│   ├── pages/         Home, About, Services, Portfolio, Blog,
+│   │                  ClientReviews, Contact, Privacy, Terms
+│   ├── seo/           SEO head and content components
+│   ├── utils/         Helpers and schema
+│   ├── App.tsx        App entry and routes
+│   ├── main.tsx       React entry point
+│   └── index.css      Global styles
+├── index.html         HTML entry with meta and structured data
+└── package.json
+```
 
-## 🧪 Testing Instructions
-To test the website, follow these steps:
-1. Run the tests using Jest: `npm run test`
-2. Run the linter using ESLint: `npm run lint`
-3. Test the website manually by opening it in a web browser and navigating through the different pages and features.
+## Getting Started
 
-## 📸 Screenshots
-![home](https://github.com/user-attachments/assets/2d3f1479-b4ff-47de-8603-1bf2367bd87d)
+### Prerequisites
 
+- Node.js 18 or newer
+- npm
 
+### Install and run
 
+```bash
+git clone https://github.com/meetsavani07/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
+```
 
-## 📦 API Reference
-The website does not have a public API. However, the website uses the following APIs internally:
-* `getProjectStats`: This API is used to retrieve project statistics, such as the number of projects, views, and likes.
-* `getRecentProjects`: This API is used to retrieve a list of recent projects, including the project title, description, and image.
+Open the local URL Vite prints in your browser (usually
+http://localhost:5173).
 
-## 👤 Author
-The website was built by [Meet Savani](https://github.com/meetsavani07).
+### Scripts
 
-## 📝 License
-The website is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Design
+
+- Monochrome dark theme: near-black `#0A0A0A` / `#0F0F0F` backgrounds,
+  light `#E1E1E1` text
+- Rounded dark-glass buttons with inner white shadow
+- Responsive layout for desktop, tablet and mobile
+- Homepage hero with a 3D coverflow carousel of featured work
+
+## Connect
+
+- **Website:** https://meet-savani.netlify.app/
+- **LinkedIn:** https://www.linkedin.com/in/meet-savani-design/
+- **Behance:** https://www.behance.net/meetsavani07
+- **Book a free discovery call:**
+  https://cal.com/meet-savani/free-discovery-call
+- **WhatsApp:** https://wa.me/919824357565
+
+## License
+
+This project is for personal portfolio use. The design, content and
+images belong to Meet Savani and may not be reused without permission.
