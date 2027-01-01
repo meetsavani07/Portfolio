@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import {
   marqueeItems1,
   marqueeItems2,
@@ -8,28 +8,38 @@ import {
   afterMetrics,
   // statsGrid,
   marqueeImages,
-} from "../constants/service";
-import Marquee from "react-fast-marquee";
-import { Fingerprint, LayoutDashboard, Megaphone, Presentation, Code as Code2, TrendingUp, ArrowRight, Quote } from "lucide-react";
+} from '../constants/service';
+import Marquee from 'react-fast-marquee';
+import {
+  Fingerprint,
+  LayoutDashboard,
+  Megaphone,
+  Presentation,
+  Code as Code2,
+  TrendingUp,
+  ArrowRight,
+  Quote,
+} from 'lucide-react';
+
 
 import image1 from "../assets/Gallery/Concept Work/Branding/FJALL/FJALL2.png";
 import image2 from "../assets/Gallery/Ace Automation/Ace Automation Mockup.png";
 import image3 from "../assets/myImage/Pitck Deck.png";
 
-import { SEOHead } from "../seo/SEOHead";
-import { SEOContent } from "../seo/SEOContent";
-import { SERVICES_SEO, SERVICE_FAQS } from "../constants/seo";
+import { SEOHead } from '../seo/SEOHead';
+import { SEOContent } from '../seo/SEOContent';
+import { SERVICES_SEO, SERVICE_FAQS } from '../constants/seo';
 import {
   buildBreadcrumbSchema,
   buildAllServicesSchema,
   buildFAQSchema,
-} from "../utils/schema";
+} from '../utils/schema';
 
 const E_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 const Card = ({
   children,
-  className = "",
+  className = '',
   onClick,
 }: {
   children: React.ReactNode;
@@ -41,7 +51,7 @@ const Card = ({
     className={`
       relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl border border-white/10
       overflow-hidden h-full text-justify
-      ${onClick ? "cursor-pointer" : ""}
+      ${onClick ? 'cursor-pointer' : ''}
       ${className}
     `}
   >
@@ -82,7 +92,7 @@ const Services = () => {
   const prefersRM = useReducedMotion();
 
   const goTo = (category: string) =>
-    navigate("/portfolio", { state: { category } });
+    navigate('/portfolio', { state: { category } });
 
   const fadeUp = (delay = 0) => ({
     initial: { opacity: 0, y: prefersRM ? 0 : 22 },
@@ -93,23 +103,23 @@ const Services = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Portfolio showcase"
+        title="Services — Brand, UI/UX & React / Next.js Development | Meet Savani"
         description="Professional design and development services by Meet Savani for startups, SaaS, agencies, and businesses worldwide. Brand identity design, UI/UX design, pitch deck design, promotional design, front-end development, and design optimization."
         keywords={[
-          "design services",
-          "brand identity design",
-          "ui ux design",
-          "pitch deck design",
-          "promotional design",
-          "front-end development",
-          "design optimization",
-          "freelance brand designer",
+          'design services',
+          'brand identity design',
+          'ui ux design',
+          'pitch deck design',
+          'promotional design',
+          'front-end development',
+          'design optimization',
+          'freelance brand designer',
         ]}
         canonicalPath="/services"
         jsonLd={[
           buildBreadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
           ]),
           ...buildAllServicesSchema(),
           buildFAQSchema(Object.values(SERVICE_FAQS).flat()),
@@ -178,7 +188,7 @@ const Services = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
               {/* Brand Identity — no portfolio category, not clickable */}
               <motion.div {...fadeUp(0.2)} className="min-h-105">
-                <Card onClick={() => goTo("Branding")}>
+                <Card onClick={() => goTo('Branding')}>
                   <div className="p-6 sm:p-8 flex flex-col h-full">
                     <CardHeader
                       num="01"
@@ -200,7 +210,7 @@ const Services = () => {
 
               {/* UI/UX — whole card navigates to UI/UX Design category */}
               <motion.div {...fadeUp(0.25)} className="min-h-105">
-                <Card onClick={() => goTo("UI/UX Design")}>
+                <Card onClick={() => goTo('UI/UX Design')}>
                   <div className="p-6 sm:p-8 flex flex-col h-full">
                     <CardHeader
                       num="02"
@@ -224,7 +234,7 @@ const Services = () => {
             {/* Row 2: Promotional — whole card navigates to Promotional Design */}
             <motion.div {...fadeUp(0.3)}>
               <div
-                onClick={() => goTo("Promotional Design")}
+                onClick={() => goTo('Promotional Design')}
                 className="relative shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl border border-white/10 overflow-hidden cursor-pointer hover:border-white/16 transition-colors duration-200"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
@@ -260,7 +270,7 @@ const Services = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
               {/* Pitch Deck — whole card navigates to Pitch Deck Design */}
               <motion.div {...fadeUp(0.35)}>
-                <Card onClick={() => goTo("Pitch Deck Design")}>
+                <Card onClick={() => goTo('Pitch Deck Design')}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 h-full">
                     <div className="p-6 sm:p-8 flex flex-col">
                       <CardHeader
@@ -286,7 +296,7 @@ const Services = () => {
 
               {/* Front-End Development — whole card navigates to UI/UX Design */}
               <motion.div {...fadeUp(0.4)}>
-                <Card onClick={() => goTo("UI/UX Design")}>
+                <Card onClick={() => goTo('UI/UX Design')}>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 h-full">
                     <div className="p-6 sm:p-8 flex flex-col">
                       <CardHeader
@@ -322,7 +332,9 @@ const Services = () => {
                                 fill="none"
                                 stroke="#22c55e"
                                 strokeWidth="4"
-                                strokeDasharray={`${2 * Math.PI * 22 * 0.94} ${2 * Math.PI * 22 * 0.22}`}
+                                strokeDasharray={`${2 * Math.PI * 22 * 0.94} ${
+                                  2 * Math.PI * 22 * 0.22
+                                }`}
                                 strokeLinecap="round"
                               />
                             </svg>
@@ -363,7 +375,7 @@ const Services = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
               {/* Design Optimization — whole card navigates to UI/UX Design */}
               <motion.div {...fadeUp(0.45)} className="lg:col-span-2">
-                <Card onClick={() => goTo("UI/UX Design")}>
+                <Card onClick={() => goTo('UI/UX Design')}>
                   <div className="p-6 sm:p-8 h-full">
                     <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 h-full items-center">
                       {/* Left Content */}
@@ -492,14 +504,14 @@ const Services = () => {
                   className="shadow-inner shadow-white/20 bg-[#0A0A0A] rounded-3xl relative overflow-hidden p-6 min-h-70 flex flex-col justify-between"
                   style={{
                     background:
-                      "linear-gradient(160deg, #0b1f0f 0%, #0A0A0A 70%)",
+                      'linear-gradient(160deg, #0b1f0f 0%, #0A0A0A 70%)',
                   }}
                 >
                   <div
                     className="absolute bottom-0 right-0 w-40 h-40 rounded-full pointer-events-none"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%)",
+                        'radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%)',
                     }}
                   />
 

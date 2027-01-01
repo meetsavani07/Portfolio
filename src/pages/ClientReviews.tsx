@@ -400,7 +400,7 @@ const ClientReviews = () => {
   return (
     <>
       <SEOHead
-        title="Meet Savani — Design Portfolio"
+        title="Client Reviews — Meet Savani, Brand & UI/UX Designer"
         description="Read client reviews and testimonials for Meet Savani, a brand identity and UI/UX designer working with clients worldwide. 5-star rated by startups, agencies, and businesses for brand identity, UI/UX, pitch deck, and promotional design work."
         keywords={[
           'client reviews meet savani',
@@ -421,7 +421,7 @@ const ClientReviews = () => {
       <SEOContent as="section">
         <h1>Client Reviews — Meet Savani, Brand & UI/UX Designer</h1>
         <p>
-          Meet Savani has earned a 5.0-star average rating from clients
+          Meet Savani has earned a 4.7-star average rating from 12 clients
           worldwide. Read testimonials from startups, agencies, SaaS companies,
           and e-commerce brands who have worked with Meet Savani for brand
           identity design, UI/UX design, pitch deck design, and promotional

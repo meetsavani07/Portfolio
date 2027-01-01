@@ -58,7 +58,7 @@ const Contact = () => {
       icon: <Linkedin size={20} />,
       title: "LinkedIn",
       description: "Connect professionally",
-      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+      href: "https://www.linkedin.com/in/meet-savani-design/",
     },
   ];
 
@@ -70,7 +70,7 @@ const Contact = () => {
     <>
       <SEOHead
         title="Contact Meet Savani — Brand & UI/UX Designer for Startups Worldwide"
-        description="Contact Meet Savani for brand identity design, UI/UX design, pitch deck design, and promotional design projects. Remote-first, working with startups and businesses worldwide."
+        description="Contact Meet Savani for brand identity design, UI/UX design, pitch deck design, and React / Next.js front-end development. Remote-first, working with startups and businesses worldwide."
         keywords={['contact brand designer', 'hire ui ux designer', 'freelance brand designer contact', 'brand identity designer contact', 'ui ux designer contact']}
         canonicalPath="/contact"
         jsonLd={[

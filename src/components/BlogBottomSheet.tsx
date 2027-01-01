@@ -4,8 +4,8 @@ import {
   type PanInfo,
   useDragControls,
   useReducedMotion,
-} from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+} from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
 import {
   X,
   Calendar,
@@ -15,25 +15,25 @@ import {
   ChevronDown,
   Plus,
   Minus,
-} from "lucide-react";
-import type { BlogArticle } from "../constants/blog";
-import defaultImage from "../assets/Gallery/none.png";
-import { ContentBlock } from "./BlogComponents";
+} from 'lucide-react';
+import type { BlogArticle } from '../constants/blog';
+import defaultImage from '../assets/Gallery/none.png';
+import { ContentBlock } from './BlogComponents';
 
 const E_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 const sheetAnim = {
-  type: "tween" as const,
+  type: 'tween' as const,
   duration: 0.55,
   ease: [0.32, 0.72, 0, 1] as [number, number, number, number],
 };
 const closeAnim = {
-  type: "tween" as const,
+  type: 'tween' as const,
   duration: 0.45,
   ease: [0.4, 0, 1, 1] as [number, number, number, number],
 };
 
-type SectionId = "overview" | "article" | "faq";
+type SectionId = 'overview' | 'article' | 'faq';
 
 interface BlogBottomSheetProps {
   isOpen: boolean;
@@ -54,8 +54,8 @@ const SheetProgress: React.FC<{
       const max = scrollHeight - clientHeight;
       setPct(max > 0 ? scrollTop / max : 0);
     };
-    el.addEventListener("scroll", update, { passive: true });
-    return () => el.removeEventListener("scroll", update);
+    el.addEventListener('scroll', update, { passive: true });
+    return () => el.removeEventListener('scroll', update);
   }, [scrollRef]);
 
   return (
@@ -65,7 +65,7 @@ const SheetProgress: React.FC<{
     >
       <motion.div
         className="h-full bg-white/50 origin-left"
-        style={{ scaleX: pct, transformOrigin: "left" }}
+        style={{ scaleX: pct, transformOrigin: 'left' }}
       />
     </div>
   );
@@ -84,7 +84,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
   const dragControls = useDragControls();
 
   const [isDesktop, setIsDesktop] = useState(false);
-  const [activeSection, setActiveSection] = useState<SectionId>("overview");
+  const [activeSection, setActiveSection] = useState<SectionId>('overview');
   const [scrolled, setScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -93,26 +93,26 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 1024);
     check();
-    window.addEventListener("resize", check);
-    document.body.style.overflow = isOpen ? "hidden" : "unset";
+    window.addEventListener('resize', check);
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
     return () => {
-      window.removeEventListener("resize", check);
-      document.body.style.overflow = "unset";
+      window.removeEventListener('resize', check);
+      document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
 
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === 'Escape') handleClose();
     };
-    if (isOpen) document.addEventListener("keydown", fn);
-    return () => document.removeEventListener("keydown", fn);
+    if (isOpen) document.addEventListener('keydown', fn);
+    return () => document.removeEventListener('keydown', fn);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
-      setActiveSection("overview");
+      setActiveSection('overview');
       setScrolled(false);
       setOpenFaq(0);
       scrollRef.current?.scrollTo({ top: 0 });
@@ -129,7 +129,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
 
   const handleDrag = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(true);
     setDragY(info.offset.y > 0 ? info.offset.y : info.offset.y * 0.08);
@@ -137,7 +137,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
 
   const handleDragEnd = (
     _e: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo,
+    info: PanInfo
   ) => {
     setIsDragging(false);
     if (info.offset.y > 180 || info.velocity.y > 900) handleClose();
@@ -147,30 +147,30 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
   if (!article) return null;
 
   const sections: { id: SectionId; label: string; eyebrow: string }[] = [
-    { id: "overview", label: "Overview", eyebrow: "01 — Overview" },
-    { id: "article", label: "Article", eyebrow: "02 — Full Article" },
-    { id: "faq", label: "FAQ", eyebrow: "03 — FAQ" },
+    { id: 'overview', label: 'Overview', eyebrow: '01 — Overview' },
+    { id: 'article', label: 'Article', eyebrow: '02 — Full Article' },
+    { id: 'faq', label: 'FAQ', eyebrow: '03 — FAQ' },
   ];
 
   const metaItems = [
-    { icon: Layers, label: "Category", value: article.category },
+    { icon: Layers, label: 'Category', value: article.category },
     {
       icon: Gauge,
-      label: "Difficulty",
+      label: 'Difficulty',
       value: article.difficulty,
     },
     {
       icon: User,
-      label: "Author",
+      label: 'Author',
       value: article.author.name,
     },
     {
       icon: Calendar,
-      label: "Date",
-      value: new Date(article.date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
+      label: 'Date',
+      value: new Date(article.date).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
       }),
     },
   ];
@@ -180,8 +180,6 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
     animate: { opacity: 1, y: 0 },
     transition: { delay, duration: prefersRM ? 0.01 : 0.45, ease: E_OUT },
   });
-
-
 
   return (
     <AnimatePresence mode="wait">
@@ -196,7 +194,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
             transition={{ duration: 0.4 }}
             style={{
               background:
-                "radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.88) 70%)",
+                'radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.88) 70%)',
             }}
             onClick={handleClose}
           />
@@ -204,24 +202,24 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
           <div className="fixed inset-0 z-520 flex items-end lg:items-center justify-center px-0 lg:px-6">
             <motion.div
               key="sheet"
-              drag={isDesktop ? false : "y"}
+              drag={isDesktop ? false : 'y'}
               dragControls={dragControls}
               dragListener={false}
               dragConstraints={{ top: 0 }}
               dragElastic={{ top: 0.05, bottom: 0.3 }}
               onDrag={handleDrag}
               onDragEnd={handleDragEnd}
-              initial={{ y: "100%", opacity: 0 }}
+              initial={{ y: '100%', opacity: 0 }}
               animate={{
-                y: isDragging ? Math.max(0, dragY) : isClosing ? "100%" : 0,
+                y: isDragging ? Math.max(0, dragY) : isClosing ? '100%' : 0,
                 opacity: 1,
               }}
-              exit={{ y: "100%", opacity: 0, transition: closeAnim }}
+              exit={{ y: '100%', opacity: 0, transition: closeAnim }}
               transition={isClosing ? closeAnim : sheetAnim}
               className={`w-full bg-[#080808] border border-white/9 overflow-hidden ${
                 isDesktop
-                  ? "max-w-6xl rounded-3xl max-h-[92vh] shadow-[0_0_120px_rgba(0,0,0,0.9)]"
-                  : "rounded-t-[28px] max-h-[96vh] shadow-[0_-32px_80px_rgba(0,0,0,0.7)]"
+                  ? 'max-w-6xl rounded-3xl max-h-[92vh] shadow-[0_0_120px_rgba(0,0,0,0.9)]'
+                  : 'rounded-t-[28px] max-h-[96vh] shadow-[0_-32px_80px_rgba(0,0,0,0.7)]'
               }`}
             >
               {/* TOP BAR */}
@@ -251,7 +249,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                   aria-label="Close article preview"
                   whileHover={{
                     scale: 1.1,
-                    backgroundColor: "rgba(255,255,255,0.1)",
+                    backgroundColor: 'rgba(255,255,255,0.1)',
                   }}
                   whileTap={{ scale: 0.92 }}
                   className="w-8 h-8 rounded-full border border-white/10 bg-white/4 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
@@ -265,25 +263,23 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
               {/* SCROLLABLE BODY */}
               <div
                 ref={scrollRef}
-                onScroll={(e) =>
-                  setScrolled(e.currentTarget.scrollTop > 10)
-                }
+                onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 10)}
                 className={`overflow-y-auto overflow-x-hidden ${
                   isDesktop
-                    ? "max-h-[calc(92vh-52px)]"
-                    : "max-h-[calc(96vh-52px)]"
+                    ? 'max-h-[calc(92vh-52px)]'
+                    : 'max-h-[calc(96vh-52px)]'
                 }`}
               >
                 {/* HERO */}
                 <div
                   className="relative overflow-hidden"
-                  style={{ height: isDesktop ? "26rem" : "16rem" }}
+                  style={{ height: isDesktop ? '26rem' : '16rem' }}
                 >
                   <img
                     src={article.coverImage || defaultImage}
                     alt={article.title}
                     className="absolute inset-0 w-full h-full object-cover object-center"
-                    style={{ filter: "brightness(0.42)" }}
+                    style={{ filter: 'brightness(0.42)' }}
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-[#080808] via-[#080808]/20 to-transparent pointer-events-none" />
                   <div className="absolute inset-0 bg-linear-to-r from-[#080808]/60 via-transparent to-transparent pointer-events-none" />
@@ -366,8 +362,8 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                         onClick={() => setActiveSection(s.id)}
                         className={`relative px-4 py-2 rounded-xl text-[12px] font-semibold font-mono tracking-wider transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                           activeSection === s.id
-                            ? "bg-white text-[#080808] shadow-sm"
-                            : "text-gray-500 hover:text-gray-300"
+                            ? 'bg-white text-[#080808] shadow-sm'
+                            : 'text-gray-500 hover:text-gray-300'
                         }`}
                       >
                         {s.label}
@@ -398,7 +394,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                           />
                         </div>
 
-                        {s.id === "overview" && (
+                        {s.id === 'overview' && (
                           <div>
                             <p className="text-gray-300 font-merriweather text-[13px] sm:text-sm lg:text-base leading-[1.9] lg:leading-[1.85] mb-6">
                               {article.description}
@@ -416,7 +412,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                           </div>
                         )}
 
-                        {s.id === "article" && (
+                        {s.id === 'article' && (
                           <div>
                             {article.content.map((block, i) => (
                               <ContentBlock key={i} block={block} />
@@ -424,7 +420,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                           </div>
                         )}
 
-                        {s.id === "faq" && (
+                        {s.id === 'faq' && (
                           <div className="space-y-3">
                             {article.faq.map((faq, i) => {
                               const isOpen = openFaq === i;
@@ -465,7 +461,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                                           opacity: 0,
                                         }}
                                         animate={{
-                                          height: "auto",
+                                          height: 'auto',
                                           opacity: 1,
                                         }}
                                         exit={{
@@ -474,7 +470,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                                         }}
                                         transition={{
                                           duration: 0.3,
-                                          ease: "easeInOut",
+                                          ease: 'easeInOut',
                                         }}
                                       >
                                         <p className="px-4 pb-4 text-sm text-gray-400 font-merriweather leading-relaxed">
@@ -489,7 +485,7 @@ const BlogBottomSheet: React.FC<BlogBottomSheetProps> = ({
                           </div>
                         )}
                       </motion.div>
-                    ) : null,
+                    ) : null
                   )}
                 </AnimatePresence>
 

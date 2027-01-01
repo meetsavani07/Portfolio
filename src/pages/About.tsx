@@ -1,19 +1,12 @@
-import type React from "react";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import avatar from "../assets/myImage/main.png";
-import { skills, tools, journey } from "../constants/about";
-import {
-  Mail,
-  MessageSquareText,
-  Linkedin,
-  ArrowRight,
-  Globe2,
-  Briefcase,
-} from "lucide-react";
-import { SEOHead } from "../seo/SEOHead";
-import { SEOContent } from "../seo/SEOContent";
-import { buildAboutSchema, buildBreadcrumbSchema } from "../utils/schema";
+import type React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import avatar from '../assets/myImage/main.png';
+import { skills, tools, journey } from '../constants/about';
+import { Mail, MessageSquareText, Linkedin, ArrowRight, Globe as Globe2, Briefcase } from 'lucide-react';
+import { SEOHead } from '../seo/SEOHead';
+import { SEOContent } from '../seo/SEOContent';
+import { buildAboutSchema, buildBreadcrumbSchema } from '../utils/schema';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -25,22 +18,22 @@ const About: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="Portfolio | Meet Savani"
-        description="Meet Savani is a freelance brand identity designer and UI/UX designer working with startups, SaaS companies, and brands worldwide. Learn about his design journey, skills, tools, and experience."
+        title="About Meet Savani — Brand & UI/UX Designer + React / Next.js Developer"
+        description="Meet Savani is a brand identity and UI/UX designer and React / Next.js front-end developer working with startups, SaaS companies, and brands worldwide. Learn about his journey, skills, tools, and experience."
         keywords={[
-          "about meet savani",
-          "brand identity designer",
-          "ui ux designer",
-          "freelance designer",
-          "designer portfolio",
+          'about meet savani',
+          'brand identity designer',
+          'ui ux designer',
+          'freelance designer',
+          'designer portfolio',
         ]}
         canonicalPath="/about"
         ogType="profile"
         jsonLd={[
           buildAboutSchema(),
           buildBreadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
           ]),
         ]}
       />
@@ -59,8 +52,8 @@ const About: React.FC = () => {
           working with startups, SaaS companies, and brands worldwide. He
           specializes in creating cohesive brand identities, intuitive user
           interfaces, persuasive pitch decks, and high-impact promotional
-          designs. His design skills include {skills.join(", ")}, and he works
-          with tools including {tools.join(", ")}. He works remotely with
+          designs. His design skills include {skills.join(', ')}, and he works
+          with tools including {tools.join(', ')}. He works remotely with
           clients across the globe.
         </p>
       </SEOContent>
@@ -80,7 +73,7 @@ const About: React.FC = () => {
             {/* Changed from h1 → h2: the true page H1 lives in the hidden
               SEOContent block above so there's exactly one H1 per page */}
             <h2 className="text-3xl sm:text-4xl lg:text-[3rem] text-[#F8F8F8] font-playfair font-black mb-4">
-              Let Me Introduce{" "}
+              Let Me Introduce{' '}
               <span className="text-gray-400 font-transcity font-normal sm:tracking-wider">
                 Myself
               </span>
@@ -132,19 +125,19 @@ const About: React.FC = () => {
                 <div className="flex items-center gap-3 mb-6">
                   {[
                     {
-                      href: "mailto:savanimeet11@gmail.com",
+                      href: 'mailto:savanimeet11@gmail.com',
                       icon: Mail,
-                      label: "Email Meet Savani",
+                      label: 'Email Meet Savani',
                     },
                     {
-                      href: "https://wa.me/9824357565",
+                      href: 'https://wa.me/919824357565',
                       icon: MessageSquareText,
-                      label: "WhatsApp Meet Savani",
+                      label: 'WhatsApp Meet Savani',
                     },
                     {
-                      href: "https://www.linkedin.com/in/meet-savani-30088931b/",
+                      href: 'https://www.linkedin.com/in/meet-savani-design/',
                       icon: Linkedin,
-                      label: "LinkedIn profile",
+                      label: 'LinkedIn profile',
                     },
                   ].map(({ href, icon: Icon, label }) => (
                     <a
@@ -171,7 +164,7 @@ const About: React.FC = () => {
                     >
                       <motion.div
                         className="absolute inset-0 bg-linear-to-r from-transparent via-gray-200/30 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100"
-                        animate={{ x: ["-100%", "100%"] }}
+                        animate={{ x: ['-100%', '100%'] }}
                         transition={{
                           duration: 1.5,
                           repeat: Infinity,

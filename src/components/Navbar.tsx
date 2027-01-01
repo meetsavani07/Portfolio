@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Info, Briefcase, Grid3x3, MessageSquare, PenTool, Phone, MessageCircle, Linkedin, Mail } from 'lucide-react';
+import { Hop as Home, Info, Briefcase, Grid3x3, MessageSquare, PenTool, Phone, MessageCircle, Linkedin, Mail } from 'lucide-react';
 import {
   motion,
   AnimatePresence,
@@ -107,10 +107,11 @@ const Navbar = () => {
                   <Link
                     to={link.path}
                     title={link.label}
-                    className={`relative flex items-center justify-center lg:justify-start gap-1.5 px-3 lg:px-4 py-2 rounded-full text-xs font-inter tracking-wide transition-colors duration-200 ${active
-                      ? 'text-[#0c0c0c]'
-                      : 'text-gray-400 hover:text-[#E1E1E1]'
-                      }`}
+                    className={`relative flex items-center justify-center lg:justify-start gap-1.5 px-3 lg:px-4 py-2 rounded-full text-xs font-inter tracking-wide transition-colors duration-200 ${
+                      active
+                        ? 'text-[#0c0c0c]'
+                        : 'text-gray-400 hover:text-[#E1E1E1]'
+                    }`}
                   >
                     {active && (
                       <motion.span
@@ -194,7 +195,7 @@ const Navbar = () => {
             transition={{ delay: 0.55, duration: 0.5 }}
             className="flex items-center gap-1.5 shrink-0 pl-1"
           >
-            <ContraHireButton />
+            <ContraHireButton />           
             {socials.map((social) => {
               const Icon = social.icon;
               const commonProps = {
@@ -410,8 +411,9 @@ const Navbar = () => {
                   >
                     <Icon
                       size={20}
-                      className={`transition-colors duration-200 ${active ? 'text-white' : 'text-gray-500'
-                        }`}
+                      className={`transition-colors duration-200 ${
+                        active ? 'text-white' : 'text-gray-500'
+                      }`}
                     />
                   </motion.div>
 
@@ -423,8 +425,7 @@ const Navbar = () => {
                       className="absolute inset-0 rounded-full border border-white/20"
                     />
                   )}
-                </Link>                 </motion.div>);
-          })}                        </motion.div>
+                </Link>                 </motion.div>               );             })}                        </motion.div>
       </div>
     </>
   );

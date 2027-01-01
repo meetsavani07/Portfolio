@@ -8,7 +8,7 @@ Sitemap: https://meet-savani.netlify.app/sitemap.xml
 
 # About
 
-Meet Savani is a freelance Graphic Designer specializing in creating premium visual experiences for startups, businesses, agencies, and personal brands.
+Meet Savani is a brand identity and UI/UX designer and React / Next.js front-end developer creating premium visual experiences for startups, businesses, agencies, and personal brands worldwide.
 
 Primary focus areas include:
 

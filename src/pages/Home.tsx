@@ -1,40 +1,21 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import {
-  Monitor,
-  ArrowRight,
-  TrendingUp,
-  BarChart3,
-  Target,
-  CheckCircle2,
-  Circle,
-} from "lucide-react";
+import { Monitor, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { projects } from "../constants/portfolio";
 import { SITE_CONFIG, OG_IMAGE } from "../constants/seo";
+import HeroCarousel from "../components/HeroCarousel";
 
 const Home: React.FC = () => {
-  const projectCount = projects.filter(
-    (p) => p.category !== "Concept Work",
-  ).length;
-
-  const process = [
-    { label: "Discovery & Brief", done: true },
-    { label: "Concept & Direction", done: true },
-    { label: "Design & Iteration", done: false, active: true },
-    { label: "Handoff & Support", done: false, active: false },
-  ];
-
   return (
     <>
       <Helmet>
-        <title>Meet Savani — Portfolio showcase</title>
+        <title>Meet Savani — Brand & UI/UX Designer + React / Next.js Developer</title>
         <meta name="description" content={SITE_CONFIG.description} />
         <link rel="canonical" href={`${SITE_CONFIG.url}/`} />
         <meta
           property="og:title"
-          content={`${SITE_CONFIG.name} — Brand Identity & UI/UX Designer for Startups Worldwide`}
+          content={`${SITE_CONFIG.name} — Brand & UI/UX Designer + React / Next.js Developer for Startups Worldwide`}
         />
         <meta property="og:description" content={SITE_CONFIG.description} />
         <meta property="og:url" content={`${SITE_CONFIG.url}/`} />
@@ -49,7 +30,7 @@ const Home: React.FC = () => {
         id="home"
         className="min-h-screen flex items-center relative overflow-hidden bg-[#090A09]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 py-12 sm:py-16 lg:py-20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 pt-28 sm:pt-24 lg:pt-24 pb-28 sm:pb-16 lg:pb-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* ── LEFT CONTENT ── */}
             <motion.div
@@ -171,116 +152,13 @@ const Home: React.FC = () => {
               </motion.div>
             </motion.div>
 
-            {/* ── RIGHT CONTENT (dashboard-style, same layout as reference) ── */}
+            {/* ── RIGHT CONTENT — 3D coverflow project carousel ── */}
             <motion.div
               initial={{ x: 50, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="flex flex-col gap-3 sm:gap-4"
             >
-              {/* Status bar */}
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between"
-              >
-                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <motion.div
-                    animate={{ scale: [1, 1.3, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="w-2 h-2 bg-green-500 rounded-full shrink-0"
-                  />
-                  <span className="text-xs sm:text-sm font-semibold text-white truncate">
-                    Currently Designing
-                  </span>
-                  <span className="hidden sm:inline-block px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] text-gray-400 shrink-0">
-                    Remote · Worldwide
-                  </span>
-                </div>
-                <span className="px-3 py-1 bg-green-500/10 border border-green-500/30 rounded-full text-[10px] sm:text-xs text-green-400 font-medium shrink-0">
-                  Accepting New Clients
-                </span>
-              </motion.div>
-
-              {/* Stat cards */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                {[
-                  {
-                    icon: TrendingUp,
-                    value: `${projectCount}+`,
-                    label: "Projects Shipped",
-                  },
-                  { icon: BarChart3, value: "5.0", label: "Client Rating" },
-                  { icon: Target, value: "6", label: "Core Services" },
-                ].map(({ icon: Icon, value, label }, i) => (
-                  <motion.div
-                    key={label}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7 + i * 0.1 }}
-                    className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl p-3 sm:p-4"
-                  >
-                    <Icon size={16} className="text-gray-500 mb-2" />
-                    <div className="text-lg sm:text-xl font-black text-white mb-0.5">
-                      {value}
-                    </div>
-                    <div className="text-[10px] sm:text-xs text-gray-400 leading-tight">
-                      {label}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Process card */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1 }}
-                className="shadow-inner shadow-white/25 bg-[#0A0A0A] rounded-2xl p-4 sm:p-5"
-              >
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <h4 className="text-sm sm:text-base font-semibold text-white">
-                    How I Work
-                  </h4>
-                  <span className="text-[10px] sm:text-xs text-gray-500">
-                    4-step process
-                  </span>
-                </div>
-                <div className="space-y-2.5 sm:space-y-3">
-                  {process.map((step) => (
-                    <div key={step.label} className="flex items-center gap-2.5">
-                      {step.done ? (
-                        <CheckCircle2
-                          size={16}
-                          className="text-green-500 shrink-0"
-                        />
-                      ) : (
-                        <Circle
-                          size={16}
-                          className={`shrink-0 ${step.active ? "text-white" : "text-gray-600"}`}
-                        />
-                      )}
-                      <span
-                        className={`text-xs sm:text-sm ${
-                          step.done
-                            ? "text-gray-500 line-through"
-                            : step.active
-                              ? "text-white font-medium"
-                              : "text-gray-600"
-                        }`}
-                      >
-                        {step.label}
-                      </span>
-                      {step.active && (
-                        <span className="ml-auto px-2 py-0.5 bg-white/5 border border-white/10 rounded-full text-[10px] text-gray-300">
-                          Active
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
+              <HeroCarousel />
             </motion.div>
           </div>
         </div>

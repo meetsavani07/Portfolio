@@ -620,7 +620,9 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
                                 )
                               }
                               aria-label="Next image"
-                              disabled={activeImage === galleryImages.length - 1}
+                              disabled={
+                                activeImage === galleryImages.length - 1
+                              }
                               className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                             >
                               <ArrowRight size={13} className="text-white" />
